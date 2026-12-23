@@ -4,589 +4,655 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071522">
-<meta name="description" content="ROF AERO - التواصل حق للجميع">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg">
-<title>ROF AERO - روف إيرو</title>
+<meta name="theme-color" content="#080d19">
+<title>ROF AERO</title>
 
 <style>
-:root{
- --bg:#071522;
- --card:#102638;
- --text:#f4f9fc;
- --muted:#b2c5d0;
- --accent:#38d6cb;
- --border:#29485c;
-}
 *{box-sizing:border-box}
 body{
- margin:0;
- background:linear-gradient(150deg,#071522,#102b40);
- color:var(--text);
- font-family:Arial,Tahoma,sans-serif;
+ margin:0;background:#080d19;color:#f4f7ff;
+ font-family:Tahoma,Arial,sans-serif;
  min-height:100vh;
+ background-image:
+ radial-gradient(circle at 10% 10%,#17345a 0,transparent 35%),
+ radial-gradient(circle at 90% 80%,#291b4a 0,transparent 35%);
 }
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 header{
- background:#071522;
- padding:17px;
- border-bottom:1px solid var(--border);
- position:sticky;
- top:0;
- z-index:10;
+ position:sticky;top:0;z-index:10;
+ background:#080d19ed;backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff18;
+ padding:13px 17px;display:flex;
+ justify-content:space-between;align-items:center
 }
-.brand{
- display:flex;
- align-items:center;
- gap:12px;
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#35d9ee,#587bff);
+ color:#06101c;font-weight:bold;font-size:23px
 }
-.logo{
- width:48px;
- height:48px;
- border-radius:15px;
- background:linear-gradient(135deg,#38d6cb,#4389ef);
- color:#071522;
- display:grid;
- place-items:center;
- font-size:26px;
- font-weight:bold;
+.logo strong{font-size:20px;letter-spacing:1px}
+.logo small{display:block;color:#94a9c5;font-size:9px;margin-top:4px}
+.status{font-size:10px;color:#60e8b3}
+main{max-width:1000px;margin:auto;padding:20px 15px 60px}
+.page{display:none}
+.page.active{display:block;animation:show .25s ease}
+@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{
+ padding:27px 21px;border-radius:25px;
+ background:linear-gradient(120deg,#173354,#1a1d40,#29204b);
+ border:1px solid #ffffff18;margin-bottom:25px;
 }
-.brand h1{margin:0;font-size:21px}
-.brand small{color:var(--muted)}
-main{
- max-width:900px;
- margin:auto;
- padding:16px 13px 100px;
+.hero h1{font-size:27px;margin:0 0 12px}
+.hero p{color:#c1cce0;font-size:13px;line-height:2;margin:0}
+.tag{
+ display:inline-block;margin-top:16px;padding:8px 13px;
+ border-radius:20px;background:#35d9ee20;color:#35d9ee;
+ font-size:11px
 }
-.welcome{
- background:linear-gradient(130deg,#12384a,#10243b);
- border:1px solid var(--border);
- border-radius:20px;
- padding:20px;
- margin-bottom:17px;
+.heading{display:flex;justify-content:space-between;align-items:center;margin:25px 3px 15px}
+.heading h2{font-size:19px;margin:0}
+.heading span{font-size:10px;color:#93a4bd}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{
+ width:100%;min-height:165px;text-align:right;color:white;
+ border:1px solid #ffffff16;border-radius:22px;padding:17px;
+ background:linear-gradient(145deg,#1a2b45,#101827);
+ box-shadow:0 12px 25px #0005,inset 0 1px #ffffff12;
+ display:flex;flex-direction:column;align-items:flex-start;
+ position:relative;overflow:hidden;transition:.2s
 }
-.welcome h2{margin:0 0 10px}
-.welcome p{color:var(--muted);line-height:1.8;margin:0}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
+.card:active{transform:scale(.96)}
+.card:hover{border-color:#35d9ee88;transform:translateY(-3px)}
+.card:after{
+ content:"";position:absolute;left:-35px;bottom:-55px;
+ width:110px;height:110px;border-radius:50%;
+ background:var(--glow,#35d9ee);opacity:.12;filter:blur(15px)
 }
-.tile{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:17px;
- padding:17px 12px;
- color:white;
- text-align:right;
- min-height:125px;
- cursor:pointer;
- font-family:inherit;
- transition:.15s;
+.card-icon{
+ width:49px;height:49px;border-radius:16px;
+ display:grid;place-items:center;font-size:25px;
+ background:#35d9ee20;margin-bottom:13px
 }
-.tile:active{transform:scale(.97)}
-.tile .icon{font-size:30px;display:block}
-.tile strong{display:block;font-size:16px;margin:8px 0}
-.tile small{color:var(--muted);line-height:1.6}
-.panel{
- display:none;
- background:var(--card);
- border:1px solid var(--border);
- border-radius:18px;
- padding:17px;
- margin-top:16px;
+.card h3{font-size:15px;margin:0 0 8px}
+.card p{font-size:11px;color:#a8b7cd;line-height:1.8;margin:0}
+.arrow{position:absolute;left:16px;top:18px;color:#35d9ee;font-size:20px}
+.back{
+ padding:11px 16px;border:1px solid #ffffff20;
+ border-radius:12px;background:#ffffff0c;color:white;
+ margin-bottom:18px
 }
-.panel.active{display:block}
-.panel h2{margin-top:0}
-.desc{color:var(--muted);line-height:1.8}
-button.action{
- border:0;
- border-radius:12px;
- background:var(--accent);
- color:#06202a;
- padding:13px 16px;
- font-size:15px;
- font-weight:bold;
- margin:5px 3px;
- cursor:pointer;
+.panel-title{
+ padding:20px;border-radius:20px;
+ background:linear-gradient(120deg,#173354,#211e43);
+ border:1px solid #ffffff18;margin-bottom:17px
 }
-button.secondary{
- background:#294c65;
- color:white;
+.panel-title h2{margin:0 0 9px;font-size:21px}
+.panel-title p{color:#b2c2d8;font-size:12px;line-height:1.9;margin:0}
+.box{
+ padding:17px;border-radius:19px;
+ background:#111d30;border:1px solid #ffffff13;
+ margin-bottom:14px
 }
-input,textarea{
- width:100%;
- padding:13px;
- margin:8px 0;
- border-radius:11px;
- border:1px solid var(--border);
- background:#081b2a;
- color:white;
- font:inherit;
+.box h3{font-size:15px;margin:0 0 13px}
+.action{
+ border:0;border-radius:12px;padding:12px 16px;
+ background:linear-gradient(110deg,#35d9ee,#8bbcff);
+ color:#07121f;font-weight:bold;margin:4px 2px
 }
-textarea{min-height:100px}
-video{
- width:100%;
- background:#000;
- border-radius:14px;
- margin-top:12px;
- max-height:350px;
+.secondary{background:#263751;color:white;border:1px solid #ffffff19}
+.field{
+ width:100%;padding:13px;margin:6px 0;
+ border-radius:12px;border:1px solid #ffffff20;
+ background:#091321;color:white;outline:none
 }
-.status{
- background:#081b2a;
- border-radius:11px;
- padding:12px;
- margin:10px 0;
- color:var(--muted);
- overflow-wrap:anywhere;
+.field:focus{border-color:#35d9ee}
+textarea.field{min-height:90px;resize:vertical}
+.result{
+ background:#091321;border-radius:12px;padding:13px;
+ margin-top:10px;min-height:48px;
+ color:#dcecff;font-size:13px;line-height:1.9;
+ white-space:pre-wrap;overflow-wrap:anywhere
 }
-.big-message{
- background:white;
- color:#071522;
- padding:20px;
- border-radius:14px;
- font-size:27px;
- min-height:90px;
- line-height:1.7;
+.note{font-size:11px;color:#9aabc2;line-height:1.9}
+video{width:100%;max-height:300px;background:#000;border-radius:15px;margin-top:12px;display:none}
+.avatar{
+ min-height:270px;border-radius:18px;
+ background:radial-gradient(circle,#304c70,#080e1b 70%);
+ display:grid;place-items:center;overflow:hidden
 }
-nav{
- position:fixed;
- bottom:0;
- right:0;
- left:0;
- background:#071522;
- border-top:1px solid var(--border);
- display:flex;
- justify-content:space-around;
- padding:12px 5px;
- z-index:20;
-}
-nav button{
- color:white;
- background:none;
- border:0;
- font-size:13px;
- padding:8px;
- cursor:pointer;
-}
-footer{
- text-align:center;
- color:var(--muted);
- padding:20px;
- font-size:12px;
-}
-.large{font-size:1.2em}
-.high-contrast{
- filter:contrast(1.5);
-}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(3,1fr)}
+#avatarCanvas{width:100%;height:270px;display:block}
+.map{width:100%;height:330px;border:0;border-radius:15px;margin-top:12px}
+footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
+@media(max-width:380px){
+ .cards{gap:9px}.card{padding:13px;min-height:160px}
+ .card h3{font-size:13px}.hero h1{font-size:23px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
- <div class="brand">
-  <div class="logo">R</div>
-  <div>
-   <h1>روف إيرو ROF AERO</h1>
-   <small>التواصل حق للجميع</small>
-  </div>
+ <div class="logo">
+  <div class="logo-icon">R</div>
+  <div><strong>ROF AERO</strong><small>SMART ACCESSIBILITY</small></div>
  </div>
+ <span class="status">● النظام جاهز</span>
 </header>
 
 <main>
 
-<section class="welcome" id="welcome">
- <h2>أهلاً بيك في روف إيرو ❤️</h2>
- <p>تطبيق مساعد يجمع خدمات التواصل وإمكانية الوصول للصم والمكفوفين وضعاف السمع والبصر.</p>
+<!-- الصفحة الرئيسية -->
+<section class="page active" id="home">
+ <div class="hero">
+  <h1>التكنولوجيا للجميع ❤️</h1>
+  <p>منصة ROF AERO للتواصل والمساعدة والتنقل. خدمات ذكية لدعم استقلالية الأشخاص ذوي الإعاقة وتسهيل حياتهم اليومية.</p>
+  <span class="tag">ROF AERO • ACCESS FOR EVERYONE</span>
+ </div>
+
+ <div class="heading"><h2>اختر الخدمة</h2><span>اضغط على الكارت</span></div>
+
+ <div class="cards">
+  <button class="card" data-page="sign">
+   <span class="arrow">←</span><div class="card-icon">🤟</div>
+   <h3>لغة الإشارة</h3><p>الكاميرا والتواصل بلغة الإشارة.</p>
+  </button>
+  <button class="card" data-page="hearing">
+   <span class="arrow">←</span><div class="card-icon">🦻</div>
+   <h3>الصم وضعاف السمع</h3><p>تحويل الكلام المسموع إلى نص.</p>
+  </button>
+  <button class="card" data-page="blind">
+   <span class="arrow">←</span><div class="card-icon">👁️</div>
+   <h3>فاقدو البصر</h3><p>الموقع والمساعدة الصوتية والتنقل.</p>
+  </button>
+  <button class="card" data-page="mobility">
+   <span class="arrow">←</span><div class="card-icon">♿</div>
+   <h3>ذوو الإعاقة الحركية</h3><p>الإملاء الصوتي وأدوات المساعدة.</p>
+  </button>
+  <button class="card" data-page="live">
+   <span class="arrow">←</span><div class="card-icon">🌐</div>
+   <h3>LIVE TALK 3D</h3><p>محادثة بين الصوت والنص والشخصية.</p>
+  </button>
+  <button class="card" data-page="map">
+   <span class="arrow">←</span><div class="card-icon">🗺️</div>
+   <h3>الخريطة والتنقل</h3><p>تحديد الموقع وعرض الخريطة.</p>
+  </button>
+  <button class="card" data-page="help">
+   <span class="arrow">←</span><div class="card-icon">🆘</div>
+   <h3>طلب المساعدة</h3><p>تجهيز ومشاركة رسالة استغاثة.</p>
+  </button>
+  <button class="card" data-page="settings">
+   <span class="arrow">←</span><div class="card-icon">⚙️</div>
+   <h3>الإعدادات</h3><p>تخصيص تجربة الاستخدام.</p>
+  </button>
+ </div>
 </section>
 
-<div class="grid" id="mainCards">
-
-<button class="tile" data-open="sign">
- <span class="icon">🤟</span>
- <strong>معمل لغة الإشارة</strong>
- <small>تشغيل الكاميرا وتجربة الإشارات</small>
-</button>
-
-<button class="tile" data-open="deaf">
- <span class="icon">🗣️</span>
- <strong>مساعد الصم وضعاف السمع</strong>
- <small>تحويل الكلام إلى نص وصوت</small>
-</button>
-
-<button class="tile" data-open="blind">
- <span class="icon">👁️</span>
- <strong>مساعد المكفوفين</strong>
- <small>قراءة النصوص من الصور</small>
-</button>
-
-<button class="tile" data-open="communication">
- <span class="icon">💬</span>
- <strong>التواصل السريع</strong>
- <small>رسائل مكتوبة وصوتية</small>
-</button>
-
-<button class="tile" data-open="location">
- <span class="icon">📍</span>
- <strong>الموقع والخريطة</strong>
- <small>تحديد موقعك وحفظ الأماكن</small>
-</button>
-
-<button class="tile" data-open="settings">
- <span class="icon">⚙️</span>
- <strong>الإعدادات</strong>
- <small>تكبير النص وتحسين الرؤية</small>
-</button>
-
-</div>
-
-<section class="panel" id="sign">
- <h2>🤟 معمل لغة الإشارة</h2>
- <p class="desc">شغّل كاميرا الموبايل لتصوير اليدين. هذه نسخة أولية للكاميرا، وليست مترجماً فعلياً للغة الإشارة المصرية.</p>
- <button class="action" id="cameraStart">📷 تشغيل الكاميرا</button>
- <button class="action secondary" id="cameraStop">إيقاف الكاميرا</button>
- <video id="camera" autoplay playsinline muted></video>
- <div class="status" id="cameraStatus">الكاميرا متوقفة.</div>
- <p class="desc">التعرف الحقيقي على الإشارات وشخصية 3D يحتاجان إلى نموذج ذكاء اصطناعي مدرّب وبيانات إشارة مصرية.</p>
+<!-- لغة الإشارة -->
+<section class="page" id="sign">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🤟 لغة الإشارة</h2><p>تشغيل الكاميرا وتجربة التواصل النصي والصوتي.</p></div>
+ <div class="box">
+  <h3>كاميرا الإشارة</h3>
+  <button class="action" id="cameraStart">تشغيل الكاميرا</button>
+  <button class="action secondary" id="cameraStop">إيقاف الكاميرا</button>
+  <video id="signVideo" autoplay playsinline muted></video>
+  <div class="result" id="cameraResult">الكاميرا متوقفة.</div>
+  <p class="note">الكاميرا هنا للمعاينة. التعرف الحقيقي على الإشارات يحتاج نموذج ذكاء اصطناعي مدرب على لغة الإشارة المصرية.</p>
+ </div>
+ <div class="box">
+  <h3>قاموس تجريبي</h3>
+  <select class="field" id="signChoice">
+   <option>مرحبا</option><option>شكراً</option><option>أحتاج مساعدة</option><option>نعم</option><option>لا</option>
+  </select>
+  <button class="action" id="signPlay">تجربة العبارة</button>
+  <div class="result" id="signOutput">اختر عبارة من القائمة.</div>
+ </div>
+ <div class="box">
+  <h3>تحويل النص إلى صوت</h3>
+  <textarea class="field" id="signText" placeholder="اكتب هنا..."></textarea>
+  <button class="action" data-speak="signText">استمع للنص</button>
+ </div>
 </section>
 
-<section class="panel" id="deaf">
- <h2>🗣️ مساعد الصم وضعاف السمع</h2>
- <p class="desc">اضغط بدء الاستماع لتحويل الكلام إلى نص إذا كان المتصفح يدعم ذلك.</p>
- <button class="action" id="listenStart">🎙️ بدء الاستماع</button>
- <button class="action secondary" id="listenStop">إيقاف الاستماع</button>
- <textarea id="speechText" placeholder="الكلام سيظهر هنا"></textarea>
- <hr>
- <h3>تحويل النص إلى صوت</h3>
- <textarea id="speakText" placeholder="اكتب الكلام هنا"></textarea>
- <button class="action" id="speakButton">🔊 تشغيل الصوت</button>
+<!-- الصم وضعاف السمع -->
+<section class="page" id="hearing">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🦻 الصم وضعاف السمع</h2><p>تحويل الكلام المسموع إلى نص ظاهر على الشاشة.</p></div>
+ <div class="box">
+  <h3>التعرف على الكلام</h3>
+  <button class="action" data-listen="hearingOutput">🎙️ ابدأ الاستماع</button>
+  <button class="action secondary" data-stop>إيقاف</button>
+  <div class="result" id="hearingOutput">الكلام سيظهر هنا.</div>
+ </div>
+ <div class="box">
+  <h3>اكتب رسالة للطرف الآخر</h3>
+  <textarea class="field" id="hearingText" placeholder="اكتب رسالتك..."></textarea>
+  <button class="action" data-speak="hearingText">🔊 نطق الرسالة</button>
+ </div>
 </section>
 
-<section class="panel" id="blind">
- <h2>👁️ مساعد المكفوفين وضعاف البصر</h2>
- <p class="desc">اختر صورة تحتوي على نص لمحاولة قراءته.</p>
- <input type="file" id="ocrFile" accept="image/*">
- <button class="action" id="ocrButton">قراءة الصورة</button>
- <textarea id="ocrText" placeholder="النص المستخرج سيظهر هنا"></textarea>
- <button class="action secondary" id="ocrSpeak">🔊 قراءة النص صوتياً</button>
- <div class="status" id="ocrStatus">جاهز.</div>
+<!-- فاقدو البصر -->
+<section class="page" id="blind">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>👁️ خدمات فاقدي البصر</h2><p>تحديد الموقع وقراءة المعلومات صوتياً.</p></div>
+ <div class="box">
+  <h3>تحديد موقعي</h3>
+  <button class="action" data-location>📍 تحديد الموقع</button>
+  <div class="result" id="blindLocation">لم يتم تحديد الموقع.</div>
+  <button class="action secondary" id="readLocation">قراءة الموقع صوتياً</button>
+ </div>
+ <div class="box">
+  <h3>المساعد الصوتي</h3>
+  <button class="action" data-listen="blindOutput">🎙️ تحدث الآن</button>
+  <div class="result" id="blindOutput">سيظهر الكلام هنا.</div>
+  <button class="action secondary" data-speak="blindOutput">قراءة النص</button>
+ </div>
+ <div class="box">
+  <h3>النظارات الذكية</h3>
+  <p class="note">سيتم دعم النظارات والأجهزة المتوافقة حسب نوع الجهاز ووسيلة الاتصال التي يوفرها المصنع.</p>
+ </div>
 </section>
 
-<section class="panel" id="communication">
- <h2>💬 التواصل السريع</h2>
- <p class="desc">اكتب رسالة واعرضها للشخص أمامك بخط كبير أو اقرأها بصوت.</p>
- <textarea id="messageInput" placeholder="اكتب رسالتك هنا"></textarea>
- <button class="action" id="messageShow">عرض الرسالة</button>
- <button class="action secondary" id="messageSpeak">قراءة الرسالة</button>
- <div class="big-message" id="messageOutput">رسالتك هتظهر هنا</div>
+<!-- الإعاقة الحركية -->
+<section class="page" id="mobility">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>♿ ذوو الإعاقة الحركية</h2><p>أدوات صوتية للمساعدة في الكتابة والتواصل.</p></div>
+ <div class="box">
+  <h3>الإملاء الصوتي</h3>
+  <button class="action" data-listen="mobilityText">🎙️ ابدأ الإملاء</button>
+  <button class="action secondary" data-stop>إيقاف</button>
+  <textarea class="field" id="mobilityText" placeholder="النص سيظهر هنا..."></textarea>
+ </div>
+ <div class="box">
+  <h3>أوامر صوتية تجريبية</h3>
+  <button class="action" data-listen="mobilityCommand">استمع للأمر</button>
+  <div class="result" id="mobilityCommand">قل: افتح الخريطة أو افتح الرئيسية.</div>
+  <button class="action secondary" id="runCommand">تنفيذ الأمر</button>
+ </div>
 </section>
 
-<section class="panel" id="location">
- <h2>📍 موقعي والخريطة</h2>
- <p class="desc">حدد موقعك باستخدام GPS وافتحه على الخريطة.</p>
- <button class="action" id="gpsButton">تحديد موقعي</button>
- <div class="status" id="gpsResult">لم يتم تحديد الموقع بعد.</div>
- <input id="placeName" placeholder="اسم المكان الذي تريد حفظه">
- <button class="action secondary" id="savePlace">حفظ المكان</button>
- <div class="status" id="savedPlaces">لا توجد أماكن محفوظة.</div>
+<!-- المحادثة ثلاثية الأبعاد -->
+<section class="page" id="live">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🌐 ROF AERO LIVE TALK 3D</h2><p>واجهة تجريبية للتواصل بين الشخص السامع والشخص الذي يستخدم لغة الإشارة.</p></div>
+ <div class="box">
+  <h3>الشخصية ثلاثية الأبعاد</h3>
+  <div class="avatar"><canvas id="avatarCanvas"></canvas></div>
+  <button class="action" id="avatarMove">👋 حركة تجريبية</button>
+  <button class="action secondary" id="avatarReset">إعادة الشخصية</button>
+  <select class="field" id="avatarGender">
+   <option value="male">شخصية ذكر</option>
+   <option value="female">شخصية أنثى</option>
+  </select>
+  <p class="note">الشخصية الحالية نموذج بصري تجريبي وليست مترجماً فعلياً للغة الإشارة.</p>
+ </div>
+ <div class="box">
+  <h3>تحدث وسيظهر كلامك مكتوباً</h3>
+  <button class="action" data-listen="liveOutput">🎙️ ابدأ التحدث</button>
+  <button class="action secondary" data-stop>إيقاف</button>
+  <div class="result" id="liveOutput">النص سيظهر هنا.</div>
+  <button class="action" id="moveAfterSpeech">تحريك الشخصية</button>
+ </div>
+ <div class="box">
+  <h3>اكتب رسالة للطرف الآخر</h3>
+  <textarea class="field" id="liveReply" placeholder="اكتب رسالتك..."></textarea>
+  <button class="action" id="sendReply">إرسال ونطق الرسالة</button>
+  <div class="result" id="liveHistory">سجل المحادثة.</div>
+ </div>
+ <div class="box">
+  <h3>كاميرا لغة الإشارة</h3>
+  <button class="action" id="liveCameraStart">تشغيل الكاميرا</button>
+  <button class="action secondary" id="liveCameraStop">إيقاف الكاميرا</button>
+  <video id="liveVideo" autoplay playsinline muted></video>
+  <p class="note">التعرف الحقيقي على الإشارات يحتاج نموذجاً مدرباً وقاموساً موثقاً.</p>
+ </div>
 </section>
 
-<section class="panel" id="settings">
- <h2>⚙️ إعدادات الوصول</h2>
- <button class="action" id="fontButton">تكبير أو تصغير النص</button>
- <button class="action secondary" id="contrastButton">تبديل التباين</button>
- <p class="desc">يمكنك تفعيل TalkBack من إعدادات إمكانية الوصول في هاتف Android.</p>
+<!-- الخريطة -->
+<section class="page" id="map">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🗺️ الخريطة والتنقل</h2><p>عرض الخريطة وتحديد موقعك الحالي.</p></div>
+ <div class="box">
+  <button class="action" data-location>تحديد موقعي</button>
+  <button class="action secondary" id="openMap">فتح في خرائط Google</button>
+  <div class="result" id="mapOutput">الخريطة جاهزة.</div>
+  <iframe class="map" id="mapFrame" title="الخريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=31.1%2C26.2%2C32.0%2C26.9&layer=mapnik"></iframe>
+ </div>
 </section>
 
-<footer>ROF AERO © 2026</footer>
+<!-- طلب المساعدة -->
+<section class="page" id="help">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🆘 طلب المساعدة</h2><p>تجهيز رسالة ومشاركة موقعك مع شخص تثق به.</p></div>
+ <div class="box">
+  <h3>رسالة المساعدة</h3>
+  <textarea class="field" id="helpText">أحتاج إلى المساعدة. برجاء التواصل معي.</textarea>
+  <button class="action" id="addHelpLocation">إضافة موقعي</button>
+  <div class="result" id="helpOutput">لم تتم إضافة الموقع.</div>
+  <button class="action" id="shareHelp">مشاركة الرسالة</button>
+ </div>
+ <p class="note">هذه الميزة لا تتصل تلقائياً بخدمات الطوارئ. في الخطر الفوري اتصل بالطوارئ المحلية.</p>
+</section>
 
+<!-- الإعدادات -->
+<section class="page" id="settings">
+ <button class="back" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>⚙️ الإعدادات</h2><p>تخصيص تجربة الاستخدام.</p></div>
+ <div class="box">
+  <h3>حجم الخط</h3>
+  <button class="action" id="fontPlus">تكبير الخط +</button>
+  <button class="action secondary" id="fontMinus">تصغير الخط −</button>
+  <button class="action secondary" id="fontReset">إعادة الحجم</button>
+ </div>
+ <div class="box">
+  <h3>اختبار الصوت</h3>
+  <button class="action" id="testVoice">تجربة الصوت</button>
+ </div>
+</section>
+
+<footer>ROF AERO © 2026 — التكنولوجيا للجميع</footer>
 </main>
 
-<nav>
- <button id="homeButton">⌂ الرئيسية</button>
- <button data-open="communication">💬 التواصل</button>
- <button data-open="location">📍 موقعي</button>
- <button data-open="settings">⚙️ الإعدادات</button>
-</nav>
-
 <script>
-"use strict";
+/* التنقل: ربط الكروت والأزرار مباشرة */
+const pages = document.querySelectorAll(".page");
 
-let cameraStream = null;
-let speechRecognition = null;
-let currentPosition = null;
-
-const $ = id => document.getElementById(id);
-
-function openPanel(id){
- const panel = $(id);
- if(!panel) return;
-
- document.querySelectorAll(".panel").forEach(section=>{
-  section.classList.remove("active");
- });
-
- panel.classList.add("active");
- $("welcome").style.display = "none";
- $("mainCards").style.display = "none";
-
+function openPage(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+ pages.forEach(p=>p.classList.remove("active"));
+ target.classList.add("active");
  window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="live") initAvatar();
 }
 
-function goHome(){
- document.querySelectorAll(".panel").forEach(section=>{
-  section.classList.remove("active");
- });
-
- $("welcome").style.display = "block";
- $("mainCards").style.display = "grid";
-
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.addEventListener("click",function(event){
- const button = event.target.closest("[data-open]");
- if(!button) return;
-
- const id = button.getAttribute("data-open");
- openPanel(id);
+document.addEventListener("click",function(e){
+ const card=e.target.closest("[data-page]");
+ if(card){openPage(card.dataset.page);return;}
+ if(e.target.closest("[data-home]")){stopCamera();openPage("home");}
 });
 
-$("homeButton").addEventListener("click",goHome);
+document.querySelectorAll("[data-listen]").forEach(btn=>{
+ btn.addEventListener("click",()=>startListening(btn.dataset.listen));
+});
+document.querySelectorAll("[data-stop]").forEach(btn=>{
+ btn.addEventListener("click",stopListening);
+});
+document.querySelectorAll("[data-speak]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const el=document.getElementById(btn.dataset.speak);
+  if(el)speak(el.value||el.textContent);
+ });
+});
 
-async function startCamera(){
- const status = $("cameraStatus");
-
- if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-  status.textContent = "الكاميرا غير مدعومة. افتح التطبيق من رابط HTTPS باستخدام Chrome.";
-  return;
- }
-
- try{
-  cameraStream = await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:"user"},
-   audio:false
-  });
-
-  $("camera").srcObject = cameraStream;
-  status.textContent = "الكاميرا تعمل بنجاح.";
- }catch(error){
-  status.textContent = "تعذر فتح الكاميرا. راجع إذن الكاميرا في المتصفح.";
- }
-}
-
-function stopCamera(){
- if(cameraStream){
-  cameraStream.getTracks().forEach(track=>track.stop());
-  cameraStream=null;
- }
- $("camera").srcObject=null;
- $("cameraStatus").textContent="الكاميرا متوقفة.";
-}
-
-$("cameraStart").addEventListener("click",startCamera);
-$("cameraStop").addEventListener("click",stopCamera);
-
-function startListening(){
- const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-
- if(!SpeechAPI){
-  alert("التعرف على الكلام غير مدعوم في هذا المتصفح. جرّب Chrome.");
-  return;
- }
-
- try{
-  speechRecognition = new SpeechAPI();
-  speechRecognition.lang="ar-EG";
-  speechRecognition.continuous=true;
-  speechRecognition.interimResults=true;
-
-  speechRecognition.onresult = event=>{
-   let result="";
-   for(let i=0;i<event.results.length;i++){
-    result+=event.results[i][0].transcript+" ";
-   }
-   $("speechText").value=result;
-  };
-
-  speechRecognition.onerror = event=>{
-   $("speechText").value+="\nحدث خطأ: "+event.error;
-  };
-
-  speechRecognition.start();
- }catch(error){
-  alert("تعذر بدء الاستماع. حاول مرة أخرى.");
- }
-}
-
-function stopListening(){
- if(speechRecognition){
-  speechRecognition.stop();
-  speechRecognition=null;
- }
-}
-
-$("listenStart").addEventListener("click",startListening);
-$("listenStop").addEventListener("click",stopListening);
-
-function speakText(text){
- if(!text || !text.trim()){
-  alert("اكتب النص الأول.");
-  return;
- }
-
- if(!window.speechSynthesis){
-  alert("تحويل النص إلى صوت غير مدعوم.");
-  return;
- }
-
+/* الصوت */
+let recognition=null;
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("الصوت غير مدعوم في المتصفح.");return;}
  speechSynthesis.cancel();
-
- const utterance = new SpeechSynthesisUtterance(text);
- utterance.lang="ar-EG";
- speechSynthesis.speak(utterance);
+ const u=new SpeechSynthesisUtterance(String(text||""));
+ u.lang="ar-EG";u.rate=.9;
+ speechSynthesis.speak(u);
 }
 
-$("speakButton").addEventListener("click",()=>{
- speakText($("speakText").value);
-});
-
-$("ocrSpeak").addEventListener("click",()=>{
- speakText($("ocrText").value);
-});
-
-$("messageShow").addEventListener("click",()=>{
- $("messageOutput").textContent =
-  $("messageInput").value || "لا توجد رسالة";
-});
-
-$("messageSpeak").addEventListener("click",()=>{
- speakText($("messageInput").value);
-});
-
-async function readImage(){
- const file=$("ocrFile").files[0];
-
- if(!file){
-  $("ocrStatus").textContent="اختار صورة الأول.";
-  return;
- }
-
- $("ocrStatus").textContent="جاري تحميل محرك القراءة...";
-
- try{
-  if(!window.Tesseract){
-   await new Promise((resolve,reject)=>{
-    const script=document.createElement("script");
-    script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    script.onload=resolve;
-    script.onerror=reject;
-    document.head.appendChild(script);
-   });
+function startListening(targetId){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("التعرف الصوتي غير مدعوم. جرب Chrome.");return;}
+ stopListening();
+ const rec=new SR();
+ recognition=rec;
+ rec.lang="ar-EG";
+ rec.continuous=true;
+ rec.interimResults=true;
+ rec.onresult=e=>{
+  let text="";
+  for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";
+  const el=document.getElementById(targetId);
+  if(el){
+   if("value" in el)el.value=text.trim();
+   else el.textContent=text.trim();
   }
-
-  $("ocrStatus").textContent="جاري قراءة الصورة...";
-
-  const result=await Tesseract.recognize(file,"ara+eng");
-  $("ocrText").value=result.data.text;
-  $("ocrStatus").textContent="انتهت القراءة. راجع النص لاحتمال وجود أخطاء.";
-
- }catch(error){
-  $("ocrStatus").textContent="تعذرت القراءة. تأكد من الإنترنت وجرب صورة أوضح.";
- }
+ };
+ rec.onerror=e=>console.log("Speech error",e.error);
+ rec.onend=()=>{if(rec===recognition)recognition=null;};
+ try{rec.start();}catch(e){alert("تعذر تشغيل الميكروفون.");}
+}
+function stopListening(){
+ if(recognition){try{recognition.stop();}catch(e){}recognition=null;}
 }
 
-$("ocrButton").addEventListener("click",readImage);
-
-function locateMe(){
- if(!navigator.geolocation){
-  $("gpsResult").textContent="GPS غير مدعوم في المتصفح.";
-  return;
- }
-
- $("gpsResult").textContent="جاري تحديد موقعك...";
-
- navigator.geolocation.getCurrentPosition(position=>{
-  currentPosition={
-   lat:position.coords.latitude,
-   lon:position.coords.longitude
-  };
-
-  const lat=currentPosition.lat;
-  const lon=currentPosition.lon;
-
-  $("gpsResult").innerHTML=
-   "تم تحديد موقعك:<br>"+
-   lat.toFixed(6)+", "+lon.toFixed(6)+
-   '<br><a target="_blank" rel="noopener" style="color:#38d6cb" href="https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=17/'+lat+'/'+lon+'">افتح موقعي على الخريطة</a>';
-
- },()=>{
-  $("gpsResult").textContent="تعذر تحديد الموقع. فعّل إذن الموقع وGPS.";
- },{
-  enableHighAccuracy:true,
-  timeout:15000
- });
-}
-
-$("gpsButton").addEventListener("click",locateMe);
-
-function savePlace(){
- if(!currentPosition){
-  alert("حدد موقعك الأول.");
-  return;
- }
-
- const places=JSON.parse(localStorage.getItem("rof_aero_places")||"[]");
-
- places.push({
-  name:$("placeName").value.trim()||"مكان محفوظ",
-  lat:currentPosition.lat,
-  lon:currentPosition.lon
- });
-
- localStorage.setItem("rof_aero_places",JSON.stringify(places));
- renderPlaces();
-}
-
-function renderPlaces(){
- const places=JSON.parse(localStorage.getItem("rof_aero_places")||"[]");
-
- if(!places.length){
-  $("savedPlaces").textContent="لا توجد أماكن محفوظة.";
-  return;
- }
-
- $("savedPlaces").textContent=places.map(place=>
-  "📍 "+place.name+" — "+
-  place.lat.toFixed(5)+", "+
-  place.lon.toFixed(5)
- ).join("\n");
-}
-
-$("savePlace").addEventListener("click",savePlace);
-
-$("fontButton").addEventListener("click",()=>{
- document.body.classList.toggle("large");
-});
-
-$("contrastButton").addEventListener("click",()=>{
- document.body.classList.toggle("high-contrast");
-});
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(error=>{
-   console.log("Service Worker error:",error);
+/* الكاميرا */
+let stream=null;
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error("الكاميرا غير مدعومة.");
+  if(!stream)stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+  ["signVideo","liveVideo"].forEach(id=>{
+   const v=document.getElementById(id);
+   if(v){v.srcObject=stream;v.style.display="block";v.play().catch(()=>{});}
   });
- });
+  const out=document.getElementById("cameraResult");
+  if(out)out.textContent="الكاميرا تعمل الآن.";
+ }catch(e){
+  alert("تعذر تشغيل الكاميرا. تأكد من إذن الكاميرا وأن الموقع يعمل عبر HTTPS.");
+ }
 }
+function stopCamera(){
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+ ["signVideo","liveVideo"].forEach(id=>{
+  const v=document.getElementById(id);
+  if(v){v.srcObject=null;v.style.display="none";}
+ });
+ const out=document.getElementById("cameraResult");
+ if(out)out.textContent="الكاميرا متوقفة.";
+}
+document.getElementById("cameraStart").onclick=startCamera;
+document.getElementById("cameraStop").onclick=stopCamera;
+document.getElementById("liveCameraStart").onclick=startCamera;
+document.getElementById("liveCameraStop").onclick=stopCamera;
 
-renderPlaces();
+/* قاموس الإشارات التجريبي */
+document.getElementById("signPlay").onclick=()=>{
+ const phrase=document.getElementById("signChoice").value;
+ document.getElementById("signOutput").textContent=
+ "العبارة المختارة: "+phrase+"\nحركة تجريبية فقط وليست ترجمة موثقة.";
+ speak(phrase);
+ animateAvatar();
+};
+
+/* الموقع */
+let lat=null,lon=null;
+function locate(){
+ if(!navigator.geolocation){alert("تحديد الموقع غير مدعوم.");return;}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  lat=pos.coords.latitude;lon=pos.coords.longitude;
+  const msg="خط العرض: "+lat.toFixed(6)+"\nخط الطول: "+lon.toFixed(6);
+  ["blindLocation","mapOutput"].forEach(id=>{
+   const el=document.getElementById(id);if(el)el.textContent=msg;
+  });
+  const d=.008;
+  const frame=document.getElementById("mapFrame");
+  frame.src="https://www.openstreetmap.org/export/embed.html?bbox="+
+   (lon-d)+","+(lat-d)+","+(lon+d)+","+(lat+d)+
+   "&layer=mapnik&marker="+lat+","+lon;
+ },err=>alert("تعذر تحديد الموقع: "+err.message),
+ {enableHighAccuracy:true,timeout:15000});
+}
+document.querySelectorAll("[data-location]").forEach(b=>b.onclick=locate);
+document.getElementById("readLocation").onclick=()=>{
+ speak(document.getElementById("blindLocation").textContent);
+};
+document.getElementById("openMap").onclick=()=>{
+ if(lat===null){locate();return;}
+ window.open("https://www.google.com/maps?q="+lat+","+lon,"_blank");
+};
+
+/* طلب المساعدة */
+document.getElementById("addHelpLocation").onclick=()=>{
+ if(!navigator.geolocation){alert("الموقع غير مدعوم.");return;}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  lat=pos.coords.latitude;lon=pos.coords.longitude;
+  const link="https://www.google.com/maps?q="+lat+","+lon;
+  document.getElementById("helpText").value+="\nموقعي: "+link;
+  document.getElementById("helpOutput").textContent="تمت إضافة موقعك للرسالة.";
+ },()=>alert("تعذر تحديد الموقع."));
+};
+document.getElementById("shareHelp").onclick=async()=>{
+ const text=document.getElementById("helpText").value;
+ if(navigator.share){
+  try{await navigator.share({title:"طلب مساعدة",text});}catch(e){}
+ }else{
+  try{await navigator.clipboard.writeText(text);alert("تم نسخ الرسالة.");}
+  catch(e){alert(text);}
+ }
+};
+
+/* LIVE TALK */
+document.getElementById("sendReply").onclick=()=>{
+ const input=document.getElementById("liveReply");
+ const value=input.value.trim();
+ if(!value){alert("اكتب رسالة أولاً.");return;}
+ const history=document.getElementById("liveHistory");
+ const div=document.createElement("div");
+ div.textContent="أنت: "+value;
+ div.style.cssText="padding:10px;margin:7px 0;background:#20344e;border-radius:10px";
+ history.appendChild(div);
+ input.value="";
+ speak(value);
+};
+document.getElementById("moveAfterSpeech").onclick=animateAvatar;
+
+/* الشخصية ثلاثية الأبعاد - Three.js */
+let renderer=null,scene=null,camera=null,model=null,animating=false;
+function initAvatar(){
+ if(renderer)return;
+ const canvas=document.getElementById("avatarCanvas");
+ if(!canvas||!window.THREE)return;
+ const T=THREE;
+ scene=new T.Scene();
+ camera=new T.PerspectiveCamera(35,1,.1,100);
+ camera.position.set(0,1,5.4);
+ renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene.add(new T.AmbientLight(0xffffff,1.5));
+ const light=new T.DirectionalLight(0xffffff,2);
+ light.position.set(3,5,5);scene.add(light);
+ buildAvatar();
+ resizeAvatar();
+ window.addEventListener("resize",resizeAvatar);
+ drawAvatar();
+}
+function resizeAvatar(){
+ if(!renderer)return;
+ const canvas=renderer.domElement;
+ const w=canvas.clientWidth||320,h=270;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+function buildAvatar(){
+ if(!scene)return;
+ const T=THREE;
+ if(model)scene.remove(model);
+ const g=new T.Group();
+ const female=document.getElementById("avatarGender").value==="female";
+ const skin=new T.MeshStandardMaterial({color:0xdca982});
+ const shirt=new T.MeshStandardMaterial({color:0x347fbd});
+ const pants=new T.MeshStandardMaterial({color:0x202c49});
+ const hair=new T.MeshStandardMaterial({color:female?0x24152a:0x191b20});
+ const eye=new T.MeshStandardMaterial({color:0x171717});
+ function ball(x,y,z,sx,sy,sz,mat){
+  const m=new T.Mesh(new T.SphereGeometry(1,24,18),mat);
+  m.position.set(x,y,z);m.scale.set(sx,sy,sz);g.add(m);return m;
+ }
+ function cylinder(x,y,z,rt,rb,h,mat){
+  const m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,18),mat);
+  m.position.set(x,y,z);g.add(m);return m;
+ }
+ ball(0,.25,0,.48,.62,.27,shirt);
+ ball(0,1.18,0,.36,.4,.32,skin);
+ ball(0,1.55,0,.37,.16,.35,hair);
+ if(female){
+  ball(-.37,1.18,0,.09,.4,.12,hair);
+  ball(.37,1.18,0,.09,.4,.12,hair);
+ }else ball(0,1.42,0,.36,.12,.34,hair);
+ ball(-.13,1.22,.29,.035,.045,.025,eye);
+ ball(.13,1.22,.29,.035,.045,.025,eye);
+ ball(0,1.06,.3,.08,.025,.02,skin);
+ cylinder(-.28,-.42,0,.13,.15,.65,pants);
+ cylinder(.28,-.42,0,.13,.15,.65,pants);
+ const left=new T.Group(),right=new T.Group();
+ left.position.set(-.43,.65,0);right.position.set(.43,.65,0);
+ [left,right].forEach((arm)=>{
+  const upper=new T.Mesh(new T.CylinderGeometry(.09,.12,.43,16),shirt);
+  upper.position.y=-.22;arm.add(upper);
+  const lower=new T.Mesh(new T.CylinderGeometry(.065,.085,.4,16),skin);
+  lower.position.y=-.62;arm.add(lower);
+  const hand=new T.Mesh(new T.SphereGeometry(.1,16,12),skin);
+  hand.position.y=-.86;arm.add(hand);
+  g.add(arm);
+ });
+ g.userData.left=left;g.userData.right=right;
+ scene.add(g);model=g;
+}
+function drawAvatar(){
+ if(!renderer)return;
+ requestAnimationFrame(drawAvatar);
+ if(model){
+  model.rotation.y=Math.sin(Date.now()*.0005)*.05;
+  if(animating){
+   const t=Date.now()*.008;
+   model.userData.left.rotation.z=Math.sin(t)*.8;
+   model.userData.right.rotation.z=-Math.sin(t)*.8;
+  }
+ }
+ renderer.render(scene,camera);
+}
+function animateAvatar(){
+ initAvatar();if(!model)return;
+ animating=true;
+ setTimeout(()=>{
+  animating=false;
+  if(model){
+   model.userData.left.rotation.z=0;
+   model.userData.right.rotation.z=0;
+  }
+ },2500);
+}
+function resetAvatar(){
+ if(!scene){initAvatar();return;}
+ animating=false;buildAvatar();
+}
+document.getElementById("avatarMove").onclick=animateAvatar;
+document.getElementById("avatarReset").onclick=resetAvatar;
+document.getElementById("avatarGender").onchange=resetAvatar;
+
+/* أوامر صوتية */
+document.getElementById("runCommand").onclick=()=>{
+ const text=document.getElementById("mobilityCommand").textContent;
+ if(text.includes("الخريطة"))openPage("map");
+ else if(text.includes("الرئيسية"))openPage("home");
+ else alert("الأوامر المتاحة: افتح الخريطة أو افتح الرئيسية.");
+};
+
+/* الإعدادات */
+let font=14;
+function applyFont(){
+ document.querySelectorAll(".card p,.box p,.result").forEach(el=>el.style.fontSize=font+"px");
+}
+document.getElementById("fontPlus").onclick=()=>{font=Math.min(24,font+2);applyFont();};
+document.getElementById("fontMinus").onclick=()=>{font=Math.max(12,font-2);applyFont();};
+document.getElementById("fontReset").onclick=()=>{font=14;applyFont();};
+document.getElementById("testVoice").onclick=()=>speak("مرحباً بك في تطبيق روف إيرو");
+
+/* تهيئة أولية */
+window.addEventListener("load",()=>{
+ console.log("ROF AERO READY");
+});
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </body>
 </html>
