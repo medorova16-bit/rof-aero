@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#080d19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ROF AERO">
+<meta name="apple-mobile-web-app-title" content="ضي">
 <link rel="manifest" id="pwaManifest">
-<title>ROF AERO — Smart Accessibility</title>
+<title>ضي — التكنولوجيا للجميع</title>
 
 <style>
 :root{
@@ -315,6 +315,38 @@ video{
 .contact-info strong{display:block;font-size:calc(14px * var(--font-scale))}
 .contact-info span{color:var(--muted);font-size:calc(12px * var(--font-scale));direction:ltr;display:inline-block}
 
+/* لوحة العبارات السريعة بخط ضخم (AAC) */
+.aac-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px;
+}
+.aac-btn{
+ background:#173354;color:#f4f7ff;border:1px solid #35d9ee44;
+ border-radius:15px;padding:15px 12px;text-align:center;
+ font-size:calc(13.5px * var(--font-scale));font-weight:bold;
+ line-height:1.5;transition:.15s;
+}
+.aac-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.big-modal{
+ position:fixed;inset:0;z-index:200;background:#060b16f5;
+ display:none;flex-direction:column;align-items:center;justify-content:center;
+ padding:28px;text-align:center;gap:24px;
+}
+.big-modal.open{display:flex}
+.big-modal-text{
+ font-size:clamp(30px,8vw,64px);font-weight:bold;line-height:1.45;
+ color:#ffffff;max-width:900px;word-break:break-word;
+}
+.med-summary{
+ background:#251822;border:1px solid #ff6b7a55;border-radius:14px;
+ padding:13px;color:#ffe6ea;font-size:calc(13.5px * var(--font-scale));
+ line-height:1.9;margin-top:10px;white-space:pre-wrap;
+}
+body.high-contrast .aac-btn,
+body.high-contrast .med-summary,
+body.high-contrast .big-modal{
+ background:#000 !important;border-color:#ffe600 !important;color:#fff !important;
+}
+
 /* قرية المكفوف 3D والتجول الافتراضي */
 .village-wrap{
  position:relative;border-radius:18px;overflow:hidden;
@@ -503,8 +535,8 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <body>
 <header>
  <div class="logo">
-  <div class="logo-icon" aria-hidden="true">R</div>
-  <div><strong>ROF AERO</strong><small>SMART ACCESSIBILITY</small></div>
+  <div class="logo-icon" aria-hidden="true">ض</div>
+  <div><strong>ضي</strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
   <button class="icon-btn" type="button" id="quickContrast" aria-label="تبديل وضع التباين العالي">◐ تباين عالٍ</button>
@@ -518,9 +550,9 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <section class="page active" id="home" aria-label="الصفحة الرئيسية">
  <div class="hero">
   <h1>التكنولوجيا للجميع ❤️</h1>
-  <p>منصة ROF AERO للتواصل والمساعدة والتنقل. خدمات ذكية لدعم استقلالية الأشخاص ذوي الإعاقة وتسهيل حياتهم اليومية في مكان واحد.</p>
+  <p>منصة ضي للتواصل والمساعدة والتنقل. خدمات ذكية لدعم استقلالية الأشخاص ذوي الإعاقة وتسهيل حياتهم اليومية في مكان واحد.</p>
   <div class="hero-footer">
-   <span class="tag">ROF AERO • ACCESS FOR EVERYONE</span>
+   <span class="tag">ضي • نور للجميع</span>
    <button class="sos-quick" type="button" id="quickSosBtn" aria-label="طلب مساعدة سريعة">🆘 استغاثة سريعة</button>
   </div>
  </div>
@@ -619,6 +651,11 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   <div class="result" id="hearingOutput" aria-live="polite">الكلام سيظهر هنا.</div>
  </div>
  <div class="box">
+  <h3>⚡ لوحة العبارات السريعة بخط ضخم (AAC)</h3>
+  <p class="note" style="margin-top:0">اضغط على أي عبارة لنطقها فوراً وعرضها بحجم ضخم يقرأه الطرف الآخر بسهولة.</p>
+  <div class="aac-grid" id="aacGrid"></div>
+ </div>
+ <div class="box">
   <h3>اكتب رسالة للطرف الآخر</h3>
   <textarea class="field" id="hearingText" placeholder="اكتب رسالتك..."></textarea>
   <button class="action" type="button" data-speak="hearingText">🔊 نطق الرسالة</button>
@@ -688,7 +725,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <!-- المحادثة ثلاثية الأبعاد -->
 <section class="page" id="live" aria-label="قسم المحادثة ثلاثية الأبعاد">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🌐 ROF AERO LIVE TALK 3D</h2><p>واجهة تجريبية للتواصل بين الشخص السامع والشخص الذي يستخدم لغة الإشارة.</p></div>
+ <div class="panel-title"><h2>🌐 ضي — LIVE TALK 3D</h2><p>واجهة تجريبية للتواصل بين الشخص السامع والشخص الذي يستخدم لغة الإشارة.</p></div>
  <div class="box">
   <h3>الشخصية ثلاثية الأبعاد</h3>
   <div class="avatar">
@@ -777,6 +814,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <button class="action" type="button" id="startBlindNav">🎙️ بدء التوجيه الصوتي</button>
    <button class="action secondary" type="button" id="stopBlindNav">⏹ إيقاف التوجيه</button>
    <button class="action secondary" type="button" id="speakNavNow">📢 اقرأ المسافة والاتجاه</button>
+   <button class="action secondary" type="button" id="toggleCompassBtn">🧭 تفعيل البوصلة (يمين/يسار)</button>
   </div>
   <div class="stat-row">
    <div class="stat-pill"><small>المسافة المتبقية</small><strong id="navDistance">—</strong></div>
@@ -856,6 +894,29 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   <button class="action" type="button" id="addContactBtn">➕ حفظ جهة الاتصال</button>
   <div class="contact-list" id="contactList"></div>
   <p class="note">تُحفظ الأرقام محلياً داخل متصفحك فقط ولا تُرسل لأي خادم خارجي. لفتح واتساب بشكل سليم يُفضّل إدخال الرقم مع رمز الدولة (مثل 2010... لمصر).</p>
+ </div>
+
+ <div class="box">
+  <h3>🩺 بطاقة الطوارئ الطبية</h3>
+  <p class="note" style="margin-top:0">تُحفظ بياناتك الطبية على جهازك فقط ليسهل عرضها للمسعف أو إضافتها لرسالة الاستغاثة عند الحاجة.</p>
+  <div class="grid-2">
+   <input class="field" type="text" id="medName" placeholder="الاسم الكامل">
+   <select class="field" id="medBlood" aria-label="فصيلة الدم">
+    <option value="">فصيلة الدم (غير محددة)</option>
+    <option value="A+">A+</option><option value="A-">A-</option>
+    <option value="B+">B+</option><option value="B-">B-</option>
+    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+    <option value="O+">O+</option><option value="O-">O-</option>
+   </select>
+  </div>
+  <input class="field" type="text" id="medConditions" placeholder="الأمراض المزمنة أو الحساسية (مثال: سكري، حساسية بنسلين)">
+  <input class="field" type="text" id="medMeds" placeholder="الأدوية المهمة">
+  <div class="btn-row">
+   <button class="action" type="button" id="saveMedBtn">💾 حفظ البطاقة الطبية</button>
+   <button class="action secondary" type="button" id="addMedToSosBtn">➕ إضافتها لرسالة SOS</button>
+   <button class="action secondary" type="button" id="speakMedBtn">🔊 قراءة البطاقة صوتياً</button>
+  </div>
+  <div class="med-summary" id="medSummary">لم تُحفظ بيانات طبية بعد.</div>
  </div>
 
  <p class="note">هذه الميزة لا تتصل تلقائياً بخدمات الطوارئ. في الخطر الفوري اتصل بالطوارئ المحلية مباشرة.</p>
@@ -962,18 +1023,46 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  <div class="box">
   <h3>تثبيت التطبيق على الهاتف (PWA)</h3>
   <div class="btn-row">
-   <button class="action" type="button" id="installPwaBtn">📲 تثبيت ROF AERO</button>
+   <button class="action" type="button" id="installPwaBtn">📲 تثبيت تطبيق ضي</button>
    <button class="action secondary" type="button" id="testVoice">🔊 تجربة الصوت</button>
   </div>
   <div class="result" id="pwaStatus">ملف التعريف (Manifest) مفعّل. يمكنك إضافة التطبيق للشاشة الرئيسية من قائمة المتصفح.</div>
-  <p class="note">يعمل هذا الملف محلياً للمعاينة وحفظ الإعدادات وجهات الطوارئ دون إنترنت. عند استضافته على HTTPS مع ملف `sw.js` يتم تفعيل التخزين الكامل للعمل بدون اتصال.</p>
+  <p class="note" id="swRegisterNote">عند استضافة `day_accessibility.html` مع ملف `sw.js` على HTTPS يتم تفعيل التخزين الكامل للعمل بدون إنترنت تلقائياً.</p>
+ </div>
+
+ <div class="box">
+  <h3>📦 نقل ونسخ احتياطي للأماكن وخط السير (JSON)</h3>
+  <p class="note" style="margin-top:0">صدّر كل أماكنك المحفوظة، وخريطة القرية 3D، وخط السير، وجهات الطوارئ في ملف واحد لتنقله لتليفون المكفوف أو تحتفظ بنسخة منه.</p>
+  <div class="btn-row">
+   <button class="action" type="button" id="exportBackupBtn">⬇️ تصدير النسخة الاحتياطية</button>
+   <label class="action secondary" for="importBackupInput" style="cursor:pointer">⬆️ استيراد ملف JSON</label>
+   <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none">
+  </div>
+  <div class="result" id="backupStatus">جاهز لتصدير أو استيراد بياناتك محلياً.</div>
+ </div>
+
+ <div class="box">
+  <h3>🤖 جاهزية الخطوة الكبيرة (AI & Offline)</h3>
+  <div class="stat-row">
+   <div class="stat-pill"><small>ملف Service Worker</small><strong>sw.js جاهز</strong></div>
+   <div class="stat-pill"><small>تتبع الإشارات</small><strong>مهيأ لـ MediaPipe</strong></div>
+   <div class="stat-pill"><small>رؤية العوائق</small><strong>مهيأ لـ Vision AI</strong></div>
+  </div>
  </div>
 </section>
 
-<footer>ROF AERO © 2026 — التكنولوجيا للجميع</footer>
+<footer>ضي © 2026 — التكنولوجيا للجميع</footer>
 </main>
 
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<div class="big-modal" id="bigTextModal" role="dialog" aria-modal="true" aria-label="عرض العبارة بخط ضخم">
+ <div class="big-modal-text" id="bigModalText"></div>
+ <div class="btn-row">
+  <button class="action" type="button" id="bigModalSpeak">🔊 نطق مرة أخرى</button>
+  <button class="action secondary" type="button" id="bigModalClose">إغلاق</button>
+ </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -986,12 +1075,12 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    '<stop offset="0%" stop-color="#35d9ee"/><stop offset="100%" stop-color="#587bff"/>' +
    '</linearGradient></defs>' +
    '<rect width="192" height="192" rx="44" fill="url(#g)"/>' +
-   '<text x="96" y="128" font-family="Arial,sans-serif" font-weight="bold" font-size="108" text-anchor="middle" fill="#06101c">R</text>' +
+   '<text x="96" y="128" font-family="Arial,sans-serif" font-weight="bold" font-size="108" text-anchor="middle" fill="#06101c">ض</text>' +
    '</svg>'
   );
   const manifest = {
-   name: "ROF AERO — Smart Accessibility",
-   short_name: "ROF AERO",
+   name: "ضي — التكنولوجيا للجميع",
+   short_name: "ضي",
    description: "منصة شاملة للتواصل والمساعدة والتنقل لذوي الإعاقة",
    dir: "rtl",
    lang: "ar",
@@ -1012,7 +1101,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
  e.preventDefault();
  deferredInstallPrompt = e;
  const st = document.getElementById("pwaStatus");
- if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت ROF AERO».";
+ if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت تطبيق ضي».";
 });
 
 document.getElementById("installPwaBtn").addEventListener("click", async () => {
@@ -1021,7 +1110,7 @@ document.getElementById("installPwaBtn").addEventListener("click", async () => {
   const choice = await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
   if (choice && choice.outcome === "accepted") {
-   showToast("تم تثبيت تطبيق ROF AERO بنجاح.", "success");
+   showToast("تم تثبيت تطبيق ضي بنجاح.", "success");
   }
  } else {
   showToast("للتثبيت: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).");
@@ -2911,10 +3000,240 @@ document.getElementById("vSaveRoute").addEventListener("click", () => {
 
 renderVillageChips();
 
+/* ====== لوحة العبارات السريعة بخط ضخم (AAC) ====== */
+const aacPhrases = [
+ "أنا أصم، من فضلك اكتب لي",
+ "ممكن تساعدني؟",
+ "أنا بخير، شكراً لك",
+ "أحتاج ماء من فضلك",
+ "أين أقرب حمام؟",
+ "الحساب من فضلك",
+ "من فضلك اتصل بأهلي",
+ "أحتاج طبيب أو إسعاف"
+];
+
+function openBigModal(text) {
+ document.getElementById("bigModalText").textContent = text;
+ document.getElementById("bigTextModal").classList.add("open");
+ speak(text);
+}
+
+(function initAacBoard() {
+ const grid = document.getElementById("aacGrid");
+ if (!grid) return;
+ aacPhrases.forEach(phrase => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "aac-btn";
+  btn.textContent = phrase;
+  btn.addEventListener("click", () => openBigModal(phrase));
+  grid.appendChild(btn);
+ });
+})();
+
+document.getElementById("bigModalSpeak").addEventListener("click", () => {
+ speak(document.getElementById("bigModalText").textContent);
+});
+document.getElementById("bigModalClose").addEventListener("click", () => {
+ document.getElementById("bigTextModal").classList.remove("open");
+});
+
+/* ====== بطاقة الطوارئ الطبية ====== */
+const MED_KEY = "rof_aero_medical_card";
+let medCard = { name: "", blood: "", conditions: "", meds: "" };
+
+try {
+ const saved = JSON.parse(localStorage.getItem(MED_KEY) || "null");
+ if (saved && typeof saved === "object") medCard = { ...medCard, ...saved };
+} catch (e) {}
+
+function formatMedCardText() {
+ const lines = [];
+ if (medCard.name) lines.push("الاسم: " + medCard.name);
+ if (medCard.blood) lines.push("فصيلة الدم: " + medCard.blood);
+ if (medCard.conditions) lines.push("الحالة / الحساسية: " + medCard.conditions);
+ if (medCard.meds) lines.push("الأدوية: " + medCard.meds);
+ return lines.length ? lines.join("\n") : "";
+}
+
+function renderMedCard() {
+ document.getElementById("medName").value = medCard.name || "";
+ document.getElementById("medBlood").value = medCard.blood || "";
+ document.getElementById("medConditions").value = medCard.conditions || "";
+ document.getElementById("medMeds").value = medCard.meds || "";
+ const txt = formatMedCardText();
+ document.getElementById("medSummary").textContent = txt || "لم تُحفظ بيانات طبية بعد.";
+}
+
+document.getElementById("saveMedBtn").addEventListener("click", () => {
+ medCard = {
+  name: document.getElementById("medName").value.trim(),
+  blood: document.getElementById("medBlood").value,
+  conditions: document.getElementById("medConditions").value.trim(),
+  meds: document.getElementById("medMeds").value.trim()
+ };
+ try { localStorage.setItem(MED_KEY, JSON.stringify(medCard)); } catch (e) {}
+ renderMedCard();
+ showToast("تم حفظ بطاقة الطوارئ الطبية محلياً.", "success");
+});
+
+document.getElementById("addMedToSosBtn").addEventListener("click", () => {
+ const txt = formatMedCardText();
+ if (!txt) {
+  showToast("احفظ البيانات الطبية أولاً لإضافتها للرسالة.", "error");
+  return;
+ }
+ const helpField = document.getElementById("helpText");
+ const clean = helpField.value.replace(/\n*--- بيانات طبية ---[\s\S]*$/m, "").trim();
+ helpField.value = clean + "\n\n--- بيانات طبية ---\n" + txt;
+ renderContacts();
+ showToast("تمت إضافة بطاقتك الطبية لرسالة الاستغاثة.", "success");
+});
+
+document.getElementById("speakMedBtn").addEventListener("click", () => {
+ const txt = formatMedCardText();
+ if (!txt) { showToast("لا توجد بيانات طبية محفوظة بعد.", "error"); return; }
+ speak("بطاقة الطوارئ الطبية. " + txt.replace(/\n/g, ". "));
+});
+renderMedCard();
+
+/* ====== البوصلة الحية (يمين / يسار / قدام) ====== */
+let compassEnabled = false;
+let deviceHeading = null;
+
+function relativeTurnAr(targetBearing, currentHeading) {
+ const diff = (targetBearing - currentHeading + 360) % 360;
+ if (diff <= 25 || diff >= 335) return "كمّل للأمام مباشرة";
+ if (diff > 25 && diff <= 65) return "لف يمين قليلاً";
+ if (diff > 65 && diff <= 125) return "لف يمين";
+ if (diff > 125 && diff <= 235) return "التفت للخلف";
+ if (diff > 235 && diff <= 295) return "لف يسار";
+ return "لف يسار قليلاً";
+}
+
+function handleOrientation(e) {
+ if (!compassEnabled) return;
+ let h = null;
+ if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
+ else if (typeof e.alpha === "number") h = (360 - e.alpha) % 360;
+ if (h === null) return;
+ deviceHeading = h;
+ if (navDest && lat !== null && lon !== null) {
+  const brg = bearingDeg(lat, lon, navDest.lat, navDest.lon);
+  const turn = relativeTurnAr(brg, deviceHeading);
+  document.getElementById("navDirection").textContent = turn;
+ }
+}
+
+document.getElementById("toggleCompassBtn").addEventListener("click", async () => {
+ const btn = document.getElementById("toggleCompassBtn");
+ if (compassEnabled) {
+  compassEnabled = false;
+  window.removeEventListener("deviceorientation", handleOrientation);
+  btn.textContent = "🧭 تفعيل البوصلة (يمين/يسار)";
+  showToast("تم إيقاف البوصلة الحية.");
+  return;
+ }
+ try {
+  if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+   const perm = await DeviceOrientationEvent.requestPermission();
+   if (perm !== "granted") {
+    showToast("تم رفض إذن حساس البوصلة.", "error");
+    return;
+   }
+  }
+  compassEnabled = true;
+  window.addEventListener("deviceorientation", handleOrientation, true);
+  btn.textContent = "🧭 إيقاف البوصلة الحية";
+  showToast("تم تفعيل البوصلة الحية — ستظهر التوجيهات (يمين/يسار/قدام).", "success");
+  speak("تم تفعيل البوصلة الحية");
+ } catch (e) {
+  showToast("حساس البوصلة غير متاح على هذا الجهاز.", "error");
+ }
+});
+
+/* ====== تصدير واستيراد النسخة الاحتياطية (JSON) ====== */
+document.getElementById("exportBackupBtn").addEventListener("click", () => {
+ const payload = {
+  app: "ضي (Day Accessibility)",
+  exportedAt: new Date().toISOString(),
+  savedPlaces,
+  villagePlaces,
+  villageRoute,
+  emergencyContacts,
+  medCard
+ };
+ const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = "day_accessibility_backup.json";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+ document.getElementById("backupStatus").textContent = "تم تصدير النسخة الاحتياطية بنجاح (day_accessibility_backup.json).";
+ showToast("تم تحميل ملف النسخة الاحتياطية.", "success");
+});
+
+document.getElementById("importBackupInput").addEventListener("change", (e) => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = () => {
+  try {
+   const data = JSON.parse(String(reader.result || "{}"));
+   if (Array.isArray(data.savedPlaces)) {
+    savedPlaces = data.savedPlaces;
+    persistPlaces();
+    renderSavedPlaces();
+   }
+   if (Array.isArray(data.villagePlaces) && data.villagePlaces.length) {
+    villagePlaces = data.villagePlaces;
+    try { localStorage.setItem(VILLAGE_PLACES_KEY, JSON.stringify(villagePlaces)); } catch (err) {}
+    rebuildVillageBuildings();
+   }
+   if (Array.isArray(data.villageRoute)) {
+    villageRoute = data.villageRoute;
+    try { localStorage.setItem(VILLAGE_ROUTE_KEY, JSON.stringify(villageRoute)); } catch (err) {}
+    rebuildVillageRouteMesh();
+   }
+   if (Array.isArray(data.emergencyContacts)) {
+    emergencyContacts = data.emergencyContacts.slice(0, 3);
+    saveContacts();
+    renderContacts();
+   }
+   if (data.medCard && typeof data.medCard === "object") {
+    medCard = { ...medCard, ...data.medCard };
+    try { localStorage.setItem(MED_KEY, JSON.stringify(medCard)); } catch (err) {}
+    renderMedCard();
+   }
+   document.getElementById("backupStatus").textContent = "تم استيراد جميع البيانات والأماكن وخط السير بنجاح.";
+   showToast("تم استعادة النسخة الاحتياطية بنجاح.", "success");
+  } catch (err) {
+   showToast("ملف JSON غير صالح.", "error");
+  }
+ };
+ reader.readAsText(file);
+ e.target.value = "";
+});
+
+/* ====== تسجيل Service Worker للعمل بدون إنترنت على HTTPS ====== */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./sw.js")
+   .then(() => {
+    const n = document.getElementById("swRegisterNote");
+    if (n) n.textContent = "✓ تم تفعيل Service Worker (sw.js) — التطبيق يعمل الآن بدون إنترنت.";
+   })
+   .catch(() => {});
+ });
+}
+
 applyFont(); });
 document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
 document.getElementById("fontReset").addEventListener("click", () => { fontSize = 14; applyFont(); });
-document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق روف إيرو"));
+document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق ضي"));
 
 applyFont();
 </script>
