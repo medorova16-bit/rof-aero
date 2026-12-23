@@ -1,9 +1,14 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ROF AERO">
+<link rel="manifest" id="pwaManifest">
 <title>ROF AERO — Smart Accessibility</title>
 
 <style>
@@ -37,9 +42,70 @@ body{
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
  outline:2px solid var(--cyan);
  outline-offset:2px;
+}
+
+/* وضع التباين العالي */
+body.high-contrast{
+ --bg:#000000;
+ --surface:#0c0c0c;
+ --surface-2:#000000;
+ --border:#ffe600;
+ --cyan:#ffe600;
+ --blue:#ffe600;
+ --green:#00ff88;
+ --amber:#ffe600;
+ --red:#ff4d4d;
+ --text:#ffffff;
+ --muted:#e5e5e5;
+ background-image:none;
+}
+body.high-contrast header,
+body.high-contrast .hero,
+body.high-contrast .panel-title,
+body.high-contrast .card,
+body.high-contrast .box,
+body.high-contrast .result,
+body.high-contrast .field,
+body.high-contrast .phrase-card,
+body.high-contrast .contact-card{
+ background:#000000 !important;
+ border:2px solid #ffe600 !important;
+ box-shadow:none !important;
+}
+body.high-contrast .card:after{display:none}
+body.high-contrast .action{
+ background:#ffe600 !important;
+ color:#000000 !important;
+ border:2px solid #ffe600 !important;
+}
+body.high-contrast .secondary{
+ background:#000000 !important;
+ color:#ffe600 !important;
+ border:2px solid #ffe600 !important;
+}
+body.high-contrast .logo-icon{
+ background:#ffe600 !important;
+ color:#000000 !important;
+}
+body.high-contrast .tag,
+body.high-contrast .chip.active{
+ background:#ffe600 !important;
+ color:#000000 !important;
+}
+body.high-contrast .toast{
+ background:#000000 !important;
+ border:2px solid #ffe600 !important;
+ color:#ffffff !important;
+}
+
+/* تقليل الحركة */
+body.reduce-motion *,
+body.reduce-motion .page.active{
+ animation:none !important;
+ transition:none !important;
 }
 
 header{
@@ -47,7 +113,7 @@ header{
  background:#080d19ed;
  backdrop-filter:blur(15px);
  border-bottom:1px solid #ffffff18;
- padding:13px 17px;
+ padding:12px 16px;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -60,8 +126,19 @@ header{
  background:linear-gradient(135deg,var(--cyan),var(--blue));
  color:#06101c;font-weight:bold;font-size:23px;
 }
-.logo strong{font-size:20px;letter-spacing:1px}
-.logo small{display:block;color:#94a9c5;font-size:9px;margin-top:4px}
+.logo strong{font-size:19px;letter-spacing:1px}
+.logo small{display:block;color:#94a9c5;font-size:9px;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{
+ background:#ffffff10;
+ color:var(--text);
+ border:1px solid #ffffff22;
+ border-radius:99px;
+ padding:6px 11px;
+ font-size:11px;
+ white-space:nowrap;
+}
+.icon-btn:hover{border-color:var(--cyan)}
 .status{
  font-size:11px;color:var(--green);
  white-space:nowrap;
@@ -69,27 +146,42 @@ header{
  border:1px solid #60e8b333;
  padding:5px 10px;border-radius:99px;
 }
+.status.offline{
+ color:var(--amber);
+ background:#ffcb6b1a;
+ border-color:#ffcb6b44;
+}
 
-main{max-width:1000px;margin:auto;padding:20px 15px 72px}
+main{max-width:1000px;margin:auto;padding:20px 15px 76px}
 .page{display:none}
 .page.active{display:block;animation:show .25s ease}
 @keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 .hero{
- padding:27px 21px;border-radius:25px;
+ padding:25px 21px;border-radius:25px;
  background:linear-gradient(120deg,#173354,#1a1d40,#29204b);
  border:1px solid #ffffff18;
- margin-bottom:25px;
+ margin-bottom:22px;
 }
 .hero h1{font-size:calc(27px * var(--font-scale));margin:0 0 12px;line-height:1.4}
 .hero p{color:#c1cce0;font-size:calc(13.5px * var(--font-scale));line-height:2;margin:0}
+.hero-footer{
+ margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+}
 .tag{
- display:inline-block;margin-top:16px;padding:8px 13px;
+ display:inline-block;padding:7px 13px;
  border-radius:20px;background:#35d9ee20;color:var(--cyan);
  font-size:11px;letter-spacing:.3px;
 }
+.sos-quick{
+ background:linear-gradient(110deg,#ff4f64,#ff8a65);
+ color:#fff;border:0;border-radius:99px;
+ padding:9px 16px;font-weight:bold;
+ font-size:calc(12.5px * var(--font-scale));
+}
+.sos-quick:hover{filter:brightness(1.08)}
 
-.heading{display:flex;justify-content:space-between;align-items:center;margin:25px 3px 15px;gap:8px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 15px;gap:8px}
 .heading h2{font-size:calc(19px * var(--font-scale));margin:0}
 .heading span{font-size:11px;color:#93a4bd}
 
@@ -145,11 +237,11 @@ main{max-width:1000px;margin:auto;padding:20px 15px 72px}
 
 .btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .action{
- border:0;border-radius:12px;padding:11px 16px;
+ border:0;border-radius:12px;padding:10px 15px;
  background:linear-gradient(110deg,var(--cyan),#8bbcff);
  color:#07121f;font-weight:bold;
  font-size:calc(13px * var(--font-scale));
- transition:.15s;
+ transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
 }
 .action:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .action:active{transform:scale(.97)}
@@ -157,6 +249,11 @@ main{max-width:1000px;margin:auto;padding:20px 15px 72px}
  background:#263751;color:white;
  border:1px solid #ffffff19;font-weight:normal;
 }
+.danger{
+ background:#3b1b24;color:#ffadb6;border:1px solid #ff6b7a44;font-weight:normal;
+}
+.wa-btn{background:#1faa59;color:#fff}
+.sms-btn{background:#2d6cdf;color:#fff}
 
 .field{
  width:100%;padding:13px;margin:6px 0 10px;
@@ -166,6 +263,9 @@ main{max-width:1000px;margin:auto;padding:20px 15px 72px}
 }
 .field:focus{border-color:var(--cyan)}
 textarea.field{min-height:92px;resize:vertical;line-height:1.7}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.grid-2{grid-template-columns:1fr}}
 
 .result{
  background:var(--surface-2);border-radius:12px;padding:13px;
@@ -181,6 +281,90 @@ video{
  border-radius:15px;margin-top:12px;display:none;
  object-fit:cover;
 }
+
+/* فلاتر القاموس وكروته */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{
+ border:1px solid #ffffff24;background:#091321;color:#dcecff;
+ border-radius:99px;padding:7px 14px;font-size:calc(12px * var(--font-scale));
+}
+.chip.active{
+ background:var(--cyan);color:#06101c;border-color:var(--cyan);font-weight:bold;
+}
+.phrase-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;
+}
+.phrase-card{
+ background:var(--surface-2);border:1px solid #ffffff16;
+ border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:8px;
+}
+.phrase-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phrase-emoji{font-size:24px}
+.phrase-cat{
+ font-size:10px;padding:3px 8px;border-radius:99px;
+ background:#35d9ee1a;color:var(--cyan);
+}
+.phrase-title{font-weight:bold;font-size:calc(14px * var(--font-scale));margin:0}
+.phrase-desc{font-size:calc(11.5px * var(--font-scale));color:var(--muted);line-height:1.7;margin:0}
+
+/* جهات اتصال الطوارئ */
+.contact-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.contact-card{
+ background:var(--surface-2);border:1px solid #ffffff16;
+ border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:10px;
+}
+.contact-info strong{display:block;font-size:calc(14px * var(--font-scale))}
+.contact-info span{color:var(--muted);font-size:calc(12px * var(--font-scale));direction:ltr;display:inline-block}
+
+/* بوت المشي الصوتي والأماكن المحفوظة */
+.bot-box{
+ background:linear-gradient(145deg,#12243d,#111d30);
+ border:1px solid #35d9ee44;
+}
+.bot-chat{
+ background:var(--surface-2);border:1px solid #ffffff12;
+ border-radius:14px;padding:12px;margin:10px 0;
+ max-height:230px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:8px;
+}
+.bot-msg{
+ padding:9px 12px;border-radius:12px;
+ font-size:calc(13px * var(--font-scale));line-height:1.7;
+ max-width:92%;
+}
+.bot-msg.bot{
+ background:#173354;color:#eaf6ff;
+ align-self:flex-start;border-bottom-right-radius:3px;
+}
+.bot-msg.user{
+ background:#35d9ee26;color:#d6fbff;
+ align-self:flex-end;border-bottom-left-radius:3px;
+}
+.place-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.place-card{
+ background:var(--surface-2);border:1px solid #ffffff16;
+ border-radius:15px;padding:12px;
+ display:flex;flex-direction:column;gap:8px;
+}
+.place-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.place-head strong{font-size:calc(14px * var(--font-scale))}
+.place-coords{color:var(--cyan);font-size:11px;direction:ltr;white-space:nowrap}
+.place-note{color:var(--muted);font-size:calc(12px * var(--font-scale));line-height:1.6}
+body.high-contrast .bot-msg.bot,
+body.high-contrast .bot-msg.user,
+body.high-contrast .place-card,
+body.high-contrast .bot-chat{
+ background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important;
+}
+
+/* مؤشرات جاهزية AI */
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stat-pill{
+ background:var(--surface-2);border:1px solid #ffffff14;border-radius:12px;
+ padding:10px;text-align:center;
+}
+.stat-pill small{display:block;color:var(--muted);font-size:10.5px}
+.stat-pill strong{display:block;color:var(--cyan);font-size:calc(13px * var(--font-scale));margin-top:4px}
 
 .avatar{
  min-height:270px;border-radius:18px;
@@ -206,10 +390,28 @@ video{
 
 .map{width:100%;height:330px;border:0;border-radius:15px;margin-top:12px;background:#091321}
 
+.toggle-row{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:12px;background:var(--surface-2);border:1px solid #ffffff12;
+ border-radius:13px;margin-top:8px;
+}
+.toggle-row label{font-size:calc(13.5px * var(--font-scale))}
+.switch-input{width:20px;height:20px;accent-color:var(--cyan);cursor:pointer}
+
 .font-badge{
  display:inline-block;padding:6px 12px;border-radius:99px;
  background:#35d9ee18;color:var(--cyan);
  font-size:12px;margin-top:10px;
+}
+.shortcut-list{
+ display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+}
+.kbd-item{
+ background:var(--surface-2);border:1px solid #ffffff1a;border-radius:10px;
+ padding:6px 10px;font-size:11.5px;color:var(--muted);
+}
+.kbd-item kbd{
+ color:var(--cyan);font-family:monospace;font-weight:bold;margin-left:5px;
 }
 
 .toast-container{
@@ -241,6 +443,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  .card{padding:13px;min-height:160px}
  .card h3{font-size:calc(13.5px * var(--font-scale))}
  .hero h1{font-size:calc(23px * var(--font-scale))}
+ .stat-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -248,88 +451,96 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <body>
 <header>
  <div class="logo">
-  <div class="logo-icon">R</div>
+  <div class="logo-icon" aria-hidden="true">R</div>
   <div><strong>ROF AERO</strong><small>SMART ACCESSIBILITY</small></div>
  </div>
- <span class="status" id="systemStatus">● النظام جاهز</span>
+ <div class="header-actions">
+  <button class="icon-btn" type="button" id="quickContrast" aria-label="تبديل وضع التباين العالي">◐ تباين عالٍ</button>
+  <span class="status" id="systemStatus" role="status" aria-live="polite">● النظام جاهز</span>
+ </div>
 </header>
 
 <main>
 
 <!-- الصفحة الرئيسية -->
-<section class="page active" id="home">
+<section class="page active" id="home" aria-label="الصفحة الرئيسية">
  <div class="hero">
   <h1>التكنولوجيا للجميع ❤️</h1>
-  <p>منصة ROF AERO للتواصل والمساعدة والتنقل. خدمات ذكية لدعم استقلالية الأشخاص ذوي الإعاقة وتسهيل حياتهم اليومية.</p>
-  <span class="tag">ROF AERO • ACCESS FOR EVERYONE</span>
+  <p>منصة ROF AERO للتواصل والمساعدة والتنقل. خدمات ذكية لدعم استقلالية الأشخاص ذوي الإعاقة وتسهيل حياتهم اليومية في مكان واحد.</p>
+  <div class="hero-footer">
+   <span class="tag">ROF AERO • ACCESS FOR EVERYONE</span>
+   <button class="sos-quick" type="button" id="quickSosBtn" aria-label="طلب مساعدة سريعة">🆘 استغاثة سريعة</button>
+  </div>
  </div>
 
  <div class="heading"><h2>اختر الخدمة</h2><span>اضغط على الكارت</span></div>
 
  <div class="cards">
-  <button class="card" type="button" data-page="sign">
-   <span class="arrow">←</span><div class="card-icon">🤟</div>
-   <h3>لغة الإشارة</h3><p>الكاميرا والتواصل بلغة الإشارة.</p>
+  <button class="card" type="button" data-page="sign" aria-label="لغة الإشارة">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🤟</div>
+   <h3>لغة الإشارة</h3><p>الكاميرا وقاموس العبارات اليومية.</p>
   </button>
-  <button class="card" type="button" data-page="hearing">
-   <span class="arrow">←</span><div class="card-icon">🦻</div>
+  <button class="card" type="button" data-page="hearing" aria-label="الصم وضعاف السمع">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🦻</div>
    <h3>الصم وضعاف السمع</h3><p>تحويل الكلام المسموع إلى نص.</p>
   </button>
-  <button class="card" type="button" data-page="blind">
-   <span class="arrow">←</span><div class="card-icon">👁️</div>
-   <h3>فاقدو البصر</h3><p>الموقع والمساعدة الصوتية والتنقل.</p>
+  <button class="card" type="button" data-page="blind" aria-label="فاقدو البصر">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">👁️</div>
+   <h3>فاقدو البصر</h3><p>الموقع وفحص الإضاءة والمساعد الصوتي.</p>
   </button>
-  <button class="card" type="button" data-page="mobility">
-   <span class="arrow">←</span><div class="card-icon">♿</div>
+  <button class="card" type="button" data-page="mobility" aria-label="ذوو الإعاقة الحركية">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">♿</div>
    <h3>ذوو الإعاقة الحركية</h3><p>الإملاء الصوتي والأوامر الصوتية.</p>
   </button>
-  <button class="card" type="button" data-page="live">
-   <span class="arrow">←</span><div class="card-icon">🌐</div>
+  <button class="card" type="button" data-page="live" aria-label="محادثة ثلاثية الأبعاد">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🌐</div>
    <h3>LIVE TALK 3D</h3><p>محادثة بين الصوت والنص والشخصية.</p>
   </button>
-  <button class="card" type="button" data-page="map">
-   <span class="arrow">←</span><div class="card-icon">🗺️</div>
+  <button class="card" type="button" data-page="map" aria-label="الخريطة والتنقل">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🗺️</div>
    <h3>الخريطة والتنقل</h3><p>تحديد الموقع وعرض الخريطة.</p>
   </button>
-  <button class="card" type="button" data-page="help">
-   <span class="arrow">←</span><div class="card-icon">🆘</div>
-   <h3>طلب المساعدة</h3><p>تجهيز ومشاركة رسالة استغاثة.</p>
+  <button class="card" type="button" data-page="help" aria-label="طلب المساعدة والطوارئ">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🆘</div>
+   <h3>طلب المساعدة</h3><p>جهات طوارئ محفوظة ورسالة SOS.</p>
   </button>
-  <button class="card" type="button" data-page="settings">
-   <span class="arrow">←</span><div class="card-icon">⚙️</div>
-   <h3>الإعدادات</h3><p>تخصيص حجم الخط والصوت.</p>
+  <button class="card" type="button" data-page="settings" aria-label="الإعدادات">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">⚙️</div>
+   <h3>الإعدادات</h3><p>التباين العالي والخط وتثبيت التطبيق.</p>
   </button>
  </div>
 </section>
 
 <!-- لغة الإشارة -->
-<section class="page" id="sign">
+<section class="page" id="sign" aria-label="قسم لغة الإشارة">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🤟 لغة الإشارة</h2><p>تشغيل الكاميرا وتجربة التواصل النصي والصوتي.</p></div>
+ <div class="panel-title"><h2>🤟 لغة الإشارة</h2><p>معاينة الكاميرا مع قاموس عملي للعبارات المصرية اليومية ووصف الحركة لكل إشارة.</p></div>
  <div class="box">
-  <h3>كاميرا الإشارة</h3>
+  <h3>كاميرا الإشارة وجاهزية AI</h3>
   <div class="btn-row">
    <button class="action" type="button" id="cameraStart">تشغيل الكاميرا</button>
    <button class="action secondary" type="button" id="cameraStop">إيقاف الكاميرا</button>
   </div>
   <video id="signVideo" autoplay playsinline muted></video>
   <div class="result" id="cameraResult">الكاميرا متوقفة.</div>
-  <p class="note">الكاميرا هنا للمعاينة. التعرف الحقيقي على الإشارات يحتاج نموذج ذكاء اصطناعي مدرب على لغة الإشارة المصرية.</p>
+  <div class="stat-row">
+   <div class="stat-pill"><small>حالة البث</small><strong id="camStreamState">غير نشط</strong></div>
+   <div class="stat-pill"><small>دقة الصورة</small><strong id="camResolution">—</strong></div>
+   <div class="stat-pill"><small>تكامل AI</small><strong>جاهز لـ MediaPipe</strong></div>
+  </div>
+  <p class="note">المعاينة جاهزة للربط مع نموذج تتبع اليد (MediaPipe Hands / TensorFlow.js) المدرّب على لغة الإشارة المصرية.</p>
  </div>
  <div class="box">
-  <h3>قاموس تجريبي</h3>
-  <select class="field" id="signChoice" aria-label="اختر عبارة">
-   <option>مرحبا</option>
-   <option>شكراً</option>
-   <option>أحتاج مساعدة</option>
-   <option>نعم</option>
-   <option>لا</option>
-  </select>
-  <div class="btn-row">
-   <button class="action" type="button" id="signPlay">تجربة العبارة</button>
-   <button class="action secondary" type="button" id="signOpenLive">عرض الشخصية 3D</button>
+  <h3>قاموس العبارات اليومية</h3>
+  <div class="chips" id="phraseFilters" role="tablist" aria-label="تصنيف العبارات">
+   <button class="chip active" type="button" data-cat="all">الكل</button>
+   <button class="chip" type="button" data-cat="تحيات">تحيات</button>
+   <button class="chip" type="button" data-cat="طوارئ">طوارئ</button>
+   <button class="chip" type="button" data-cat="مستشفى">مستشفى وصيدلية</button>
+   <button class="chip" type="button" data-cat="مواصلات">مواصلات</button>
   </div>
-  <div class="result" id="signOutput">اختر عبارة من القائمة.</div>
+  <div class="phrase-grid" id="phraseGrid"></div>
+  <div class="result" id="signOutput">اختر أي عبارة لعرض وصف الإشارة ونطقها صوتياً أو تحريك الشخصية ثلاثية الأبعاد.</div>
  </div>
  <div class="box">
   <h3>تحويل النص إلى صوت</h3>
@@ -339,9 +550,9 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 </section>
 
 <!-- الصم وضعاف السمع -->
-<section class="page" id="hearing">
+<section class="page" id="hearing" aria-label="قسم الصم وضعاف السمع">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🦻 الصم وضعاف السمع</h2><p>تحويل الكلام المسموع إلى نص ظاهر على الشاشة.</p></div>
+ <div class="panel-title"><h2>🦻 الصم وضعاف السمع</h2><p>تحويل الكلام المسموع إلى نص ظاهر بوضوح على الشاشة.</p></div>
  <div class="box">
   <h3>التعرف على الكلام</h3>
   <div class="btn-row">
@@ -349,7 +560,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <button class="action secondary" type="button" data-stop>إيقاف</button>
    <button class="action secondary" type="button" data-clear="hearingOutput">مسح النص</button>
   </div>
-  <div class="result" id="hearingOutput">الكلام سيظهر هنا.</div>
+  <div class="result" id="hearingOutput" aria-live="polite">الكلام سيظهر هنا.</div>
  </div>
  <div class="box">
   <h3>اكتب رسالة للطرف الآخر</h3>
@@ -359,16 +570,29 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 </section>
 
 <!-- فاقدو البصر -->
-<section class="page" id="blind">
+<section class="page" id="blind" aria-label="قسم فاقدي البصر">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>👁️ خدمات فاقدي البصر</h2><p>تحديد الموقع وقراءة المعلومات صوتياً.</p></div>
+ <div class="panel-title"><h2>👁️ خدمات فاقدي البصر</h2><p>تحديد الموقع، وصف الإضاءة والألوان بالكاميرا محلياً، والمساعد الصوتي.</p></div>
+ <div class="box">
+  <h3>مساعد الكاميرا الوصفي (معاينة AI محلية)</h3>
+  <div class="btn-row">
+   <button class="action" type="button" id="blindCameraStart">📷 تشغيل الكاميرا</button>
+   <button class="action" type="button" id="analyzeSceneBtn">🔍 وصف الإضاءة واللون صوتياً</button>
+   <button class="action secondary" type="button" id="blindCameraStop">إيقاف</button>
+  </div>
+  <video id="blindVideo" autoplay playsinline muted></video>
+  <canvas id="sceneCanvas" width="64" height="48" style="display:none"></canvas>
+  <div class="result" id="blindSceneOutput" aria-live="polite">شغّل الكاميرا واضغط «وصف الإضاءة واللون صوتياً» لتحليل المشهد محلياً على جهازك.</div>
+  <p class="note">التحليل الحالي يعمل محلياً دون إنترنت لحساب شدة الإضاءة واللون الغالب، وهو مهيأ لإضافة خدمة وصف مشاهد بالذكاء الاصطناعي (Vision AI) لاحقاً.</p>
+ </div>
  <div class="box">
   <h3>تحديد موقعي</h3>
   <div class="btn-row">
    <button class="action" type="button" data-location>📍 تحديد الموقع</button>
    <button class="action secondary" type="button" id="readLocation">🔊 قراءة الموقع صوتياً</button>
+   <button class="action secondary" type="button" id="openBlindNavMap">🧭 فتح خريطة التنقل الصوتي</button>
   </div>
-  <div class="result" id="blindLocation">لم يتم تحديد الموقع.</div>
+  <div class="result" id="blindLocation" aria-live="polite">لم يتم تحديد الموقع.</div>
  </div>
  <div class="box">
   <h3>المساعد الصوتي</h3>
@@ -377,16 +601,12 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <button class="action secondary" type="button" data-stop>إيقاف</button>
    <button class="action secondary" type="button" data-speak="blindOutput">🔊 قراءة النص</button>
   </div>
-  <div class="result" id="blindOutput">سيظهر الكلام هنا.</div>
- </div>
- <div class="box">
-  <h3>النظارات الذكية</h3>
-  <p class="note">سيتم دعم النظارات والأجهزة المتوافقة حسب نوع الجهاز ووسيلة الاتصال التي يوفرها المصنع.</p>
+  <div class="result" id="blindOutput" aria-live="polite">سيظهر الكلام هنا.</div>
  </div>
 </section>
 
 <!-- الإعاقة الحركية -->
-<section class="page" id="mobility">
+<section class="page" id="mobility" aria-label="قسم ذوي الإعاقة الحركية">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>♿ ذوو الإعاقة الحركية</h2><p>أدوات صوتية للمساعدة في الكتابة والتنقل بين الصفحات.</p></div>
  <div class="box">
@@ -405,12 +625,12 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <button class="action secondary" type="button" data-stop>إيقاف</button>
    <button class="action" type="button" id="runCommand">تنفيذ الأمر</button>
   </div>
-  <div class="result" id="mobilityCommand">قل مثلاً: افتح الخريطة، الإشارة، الصم، البصر، المحادثة، المساعدة، الإعدادات، أو الرئيسية.</div>
+  <div class="result" id="mobilityCommand" aria-live="polite">قل مثلاً: افتح الخريطة، الإشارة، الصم، البصر، المحادثة، المساعدة، الإعدادات، أو الرئيسية.</div>
  </div>
 </section>
 
 <!-- المحادثة ثلاثية الأبعاد -->
-<section class="page" id="live">
+<section class="page" id="live" aria-label="قسم المحادثة ثلاثية الأبعاد">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>🌐 ROF AERO LIVE TALK 3D</h2><p>واجهة تجريبية للتواصل بين الشخص السامع والشخص الذي يستخدم لغة الإشارة.</p></div>
  <div class="box">
@@ -436,7 +656,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <button class="action secondary" type="button" data-stop>إيقاف</button>
    <button class="action" type="button" id="moveAfterSpeech">👋 تحريك الشخصية</button>
   </div>
-  <div class="result" id="liveOutput">النص سيظهر هنا.</div>
+  <div class="result" id="liveOutput" aria-live="polite">النص سيظهر هنا.</div>
  </div>
  <div class="box">
   <h3>اكتب رسالة للطرف الآخر</h3>
@@ -462,23 +682,82 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 </section>
 
 <!-- الخريطة -->
-<section class="page" id="map">
+<section class="page" id="map" aria-label="قسم الخريطة والتنقل">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🗺️ الخريطة والتنقل</h2><p>عرض الخريطة وتحديد موقعك الحالي.</p></div>
+ <div class="panel-title"><h2>🗺️ الخريطة والتنقل الصوتي للمكفوفين</h2><p>تحديد الموقع، التوجيه الصوتي نحو وجهتك المحفوظة، وحساب المسافة والاتجاه بالبوصلة.</p></div>
  <div class="box">
+  <h3>🧭 التوجيه الصوتي للمكفوفين (نقطة العودة / وجهة)</h3>
+  <div class="grid-2">
+   <input class="field" type="text" id="navDestName" placeholder="اسم الوجهة (مثال: المنزل / المسجد)">
+   <input class="field" type="text" id="navDestCoords" placeholder="الإحداثيات: 26.23, 31.95" dir="ltr">
+  </div>
+  <div class="btn-row">
+   <button class="action" type="button" id="saveCurrentAsDest">🏠 حفظ موقعي الحالي كوجهة</button>
+   <button class="action secondary" type="button" id="saveManualDest">💾 حفظ الوجهة المدخلة</button>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+   <button class="action" type="button" id="startBlindNav">🎙️ بدء التوجيه الصوتي</button>
+   <button class="action secondary" type="button" id="stopBlindNav">⏹ إيقاف التوجيه</button>
+   <button class="action secondary" type="button" id="speakNavNow">📢 اقرأ المسافة والاتجاه</button>
+  </div>
+  <div class="stat-row">
+   <div class="stat-pill"><small>المسافة المتبقية</small><strong id="navDistance">—</strong></div>
+   <div class="stat-pill"><small>الاتجاه</small><strong id="navDirection">—</strong></div>
+   <div class="stat-pill"><small>دقة GPS</small><strong id="navAccuracy">—</strong></div>
+  </div>
+  <div class="result" id="navOutput" aria-live="assertive">احفظ موقعك الحالي كـ «المنزل» أو أدخل إحداثيات وجهة، ثم اضغط «بدء التوجيه الصوتي».</div>
+  <div class="btn-row" style="margin-top:8px">
+   <button class="action secondary" type="button" id="openWalkingRoute">🚶 فتح مسار المشي في خرائط Google</button>
+  </div>
+ </div>
+ <div class="box bot-box">
+  <h3>🤖 بوت المشي الصوتي للمكفوف</h3>
+  <p class="note" style="margin-top:0">تحدث أو اكتب اسم المكان مثل: «خدني البيت»، «أين الصيدلية»، «أقرب مكان»، «المسافة كام»، أو «أوقف».</p>
+  <div class="bot-chat" id="botChat" aria-live="polite">
+   <div class="bot-msg bot">أهلاً بك! أنا مساعد المشي الصوتي. أضف أسماء أماكنك بالأسفل ثم قل لي أين تريد الذهاب وسأرشدك صوتياً خطوة بخطوة.</div>
+  </div>
+  <div class="chips" id="botQuickPlaces" aria-label="الأماكن السريعة"></div>
+  <div class="btn-row">
+   <input class="field" type="text" id="botInput" placeholder="اكتب مثلاً: خدني للمسجد أو أين الصيدلية" style="flex:1;min-width:190px;margin:0">
+   <button class="action" type="button" id="botSendBtn">إرسال</button>
+   <button class="action secondary" type="button" id="botVoiceBtn">🎙️ اسأل بالصوت</button>
+  </div>
+ </div>
+
+ <div class="box">
+  <h3>📍 تعديل وإضافة أسماء الأماكن</h3>
+  <p class="note" style="margin-top:0">سجّل الأماكن التي يذهب إليها المكفوف (مع وصف مختصر للمساعدة أثناء المشي مثل: الرصيف، العلامة، البوابة).</p>
+  <input type="hidden" id="editPlaceId" value="">
+  <div class="grid-2">
+   <input class="field" type="text" id="placeNameInput" placeholder="اسم المكان (مثال: المسجد / الصيدلية / البيت)">
+   <input class="field" type="text" id="placeCoordsInput" placeholder="الإحداثيات (اختياري): 26.23, 31.95" dir="ltr">
+  </div>
+  <input class="field" type="text" id="placeNoteInput" placeholder="ملاحظة للمشي (مثال: أمام البقالة، الرصيف منخفض، امشِ بمحاذاة السور)">
+  <div class="btn-row">
+   <button class="action" type="button" id="savePlaceBtn">💾 حفظ المكان</button>
+   <button class="action secondary" type="button" id="fillPlaceGpsBtn">📍 استخدام موقعي الحالي للإحداثيات</button>
+   <button class="action secondary" type="button" id="cancelEditPlaceBtn" style="display:none">إلغاء التعديل</button>
+  </div>
+  <input class="field" type="search" id="placeSearchInput" placeholder="🔎 ابحث في أماكنك المحفوظة..." style="margin-top:12px">
+  <div class="place-list" id="savedPlacesList"></div>
+ </div>
+
+ <div class="box">
+  <h3>الخريطة المرئية</h3>
   <div class="btn-row">
    <button class="action" type="button" data-location>📍 تحديد موقعي</button>
    <button class="action secondary" type="button" id="openMap">فتح في خرائط Google</button>
   </div>
-  <div class="result" id="mapOutput">الخريطة جاهزة.</div>
+  <div class="result" id="mapOutput" aria-live="polite">الخريطة جاهزة.</div>
   <iframe class="map" id="mapFrame" title="الخريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=31.1%2C26.2%2C32.0%2C26.9&amp;layer=mapnik"></iframe>
  </div>
 </section>
 
 <!-- طلب المساعدة -->
-<section class="page" id="help">
+<section class="page" id="help" aria-label="قسم طلب المساعدة والطوارئ">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🆘 طلب المساعدة</h2><p>تجهيز رسالة ومشاركة موقعك مع شخص تثق به.</p></div>
+ <div class="panel-title"><h2>🆘 طلب المساعدة</h2><p>احفظ حتى 3 جهات اتصال موثوقة وأرسل لهم موقعك بضغطة واحدة عبر واتساب أو SMS.</p></div>
+
  <div class="box">
   <h3>رسالة المساعدة</h3>
   <textarea class="field" id="helpText">أحتاج إلى المساعدة. برجاء التواصل معي.</textarea>
@@ -486,15 +765,28 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <button class="action" type="button" id="addHelpLocation">📍 إضافة / تحديث موقعي</button>
    <button class="action secondary" type="button" id="shareHelp">📤 مشاركة أو نسخ الرسالة</button>
   </div>
-  <div class="result" id="helpOutput">لم تتم إضافة الموقع بعد.</div>
+  <div class="result" id="helpOutput" aria-live="polite">لم تتم إضافة الموقع بعد.</div>
  </div>
- <p class="note">هذه الميزة لا تتصل تلقائياً بخدمات الطوارئ. في الخطر الفوري اتصل بالطوارئ المحلية.</p>
+
+ <div class="box">
+  <h3>جهات اتصال الطوارئ المحفوظة (حتى 3 أرقام)</h3>
+  <div class="grid-2">
+   <input class="field" type="text" id="contactName" placeholder="الاسم (مثال: أحمد / أمي)">
+   <input class="field" type="tel" id="contactPhone" placeholder="الرقم (مثال: 201012345678)" dir="ltr">
+  </div>
+  <button class="action" type="button" id="addContactBtn">➕ حفظ جهة الاتصال</button>
+  <div class="contact-list" id="contactList"></div>
+  <p class="note">تُحفظ الأرقام محلياً داخل متصفحك فقط ولا تُرسل لأي خادم خارجي. لفتح واتساب بشكل سليم يُفضّل إدخال الرقم مع رمز الدولة (مثل 2010... لمصر).</p>
+ </div>
+
+ <p class="note">هذه الميزة لا تتصل تلقائياً بخدمات الطوارئ. في الخطر الفوري اتصل بالطوارئ المحلية مباشرة.</p>
 </section>
 
 <!-- الإعدادات -->
-<section class="page" id="settings">
+<section class="page" id="settings" aria-label="قسم الإعدادات">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>⚙️ الإعدادات</h2><p>تخصيص تجربة الاستخدام وحجم الخط والصوت.</p></div>
+ <div class="panel-title"><h2>⚙️ الإعدادات وإمكانية الوصول</h2><p>تخصيص حجم الخط والتباين العالي وتثبيت التطبيق على الهاتف.</p></div>
+
  <div class="box">
   <h3>حجم الخط</h3>
   <div class="btn-row">
@@ -504,9 +796,33 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   </div>
   <span class="font-badge" id="fontValue">الحجم الحالي: 14px (100%)</span>
  </div>
+
  <div class="box">
-  <h3>اختبار الصوت</h3>
-  <button class="action" type="button" id="testVoice">🔊 تجربة الصوت</button>
+  <h3>سهولة الوصول وقارئات الشاشة</h3>
+  <div class="toggle-row">
+   <label for="contrastToggle">وضع التباين العالي (High Contrast)</label>
+   <input class="switch-input" type="checkbox" id="contrastToggle">
+  </div>
+  <div class="toggle-row">
+   <label for="motionToggle">تقليل الحركة والتأثيرات (Reduce Motion)</label>
+   <input class="switch-input" type="checkbox" id="motionToggle">
+  </div>
+  <div class="shortcut-list" aria-label="اختصارات لوحة المفاتيح">
+   <span class="kbd-item"><kbd>Alt + H</kbd> الرئيسية</span>
+   <span class="kbd-item"><kbd>Alt + S</kbd> الاستغاثة</span>
+   <span class="kbd-item"><kbd>Alt + M</kbd> الخريطة</span>
+   <span class="kbd-item"><kbd>Alt + C</kbd> التباين العالي</span>
+  </div>
+ </div>
+
+ <div class="box">
+  <h3>تثبيت التطبيق على الهاتف (PWA)</h3>
+  <div class="btn-row">
+   <button class="action" type="button" id="installPwaBtn">📲 تثبيت ROF AERO</button>
+   <button class="action secondary" type="button" id="testVoice">🔊 تجربة الصوت</button>
+  </div>
+  <div class="result" id="pwaStatus">ملف التعريف (Manifest) مفعّل. يمكنك إضافة التطبيق للشاشة الرئيسية من قائمة المتصفح.</div>
+  <p class="note">يعمل هذا الملف محلياً للمعاينة وحفظ الإعدادات وجهات الطوارئ دون إنترنت. عند استضافته على HTTPS مع ملف `sw.js` يتم تفعيل التخزين الكامل للعمل بدون اتصال.</p>
  </div>
 </section>
 
@@ -517,7 +833,58 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ====== إشعارات داخل الصفحة بدلاً من alert ====== */
+/* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
+(function initManifest() {
+ try {
+  const iconSvg = encodeURIComponent(
+   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
+   '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+   '<stop offset="0%" stop-color="#35d9ee"/><stop offset="100%" stop-color="#587bff"/>' +
+   '</linearGradient></defs>' +
+   '<rect width="192" height="192" rx="44" fill="url(#g)"/>' +
+   '<text x="96" y="128" font-family="Arial,sans-serif" font-weight="bold" font-size="108" text-anchor="middle" fill="#06101c">R</text>' +
+   '</svg>'
+  );
+  const manifest = {
+   name: "ROF AERO — Smart Accessibility",
+   short_name: "ROF AERO",
+   description: "منصة شاملة للتواصل والمساعدة والتنقل لذوي الإعاقة",
+   dir: "rtl",
+   lang: "ar",
+   start_url: "./",
+   display: "standalone",
+   background_color: "#080d19",
+   theme_color: "#080d19",
+   icons: [{ src: "data:image/svg+xml," + iconSvg, sizes: "192x192", type: "image/svg+xml" }]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  const link = document.getElementById("pwaManifest");
+  if (link) link.href = URL.createObjectURL(blob);
+ } catch (e) {}
+})();
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+ e.preventDefault();
+ deferredInstallPrompt = e;
+ const st = document.getElementById("pwaStatus");
+ if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت ROF AERO».";
+});
+
+document.getElementById("installPwaBtn").addEventListener("click", async () => {
+ if (deferredInstallPrompt) {
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  if (choice && choice.outcome === "accepted") {
+   showToast("تم تثبيت تطبيق ROF AERO بنجاح.", "success");
+  }
+ } else {
+  showToast("للتثبيت: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).");
+ }
+});
+
+/* ====== إشعارات داخل الصفحة ====== */
 function showToast(msg, type = "info") {
  const container = document.getElementById("toastContainer");
  if (!container) return;
@@ -529,8 +896,24 @@ function showToast(msg, type = "info") {
   el.style.opacity = "0";
   el.style.transition = "opacity .25s ease";
   setTimeout(() => el.remove(), 260);
- }, 3200);
+ }, 3300);
 }
+
+/* ====== حالة الاتصال بالإنترنت ====== */
+const statusEl = document.getElementById("systemStatus");
+function setStatus(text, mode = "ok") {
+ if (!statusEl) return;
+ statusEl.textContent = text;
+ statusEl.classList.toggle("offline", mode === "offline");
+ statusEl.style.color = mode === "busy" ? "#ffcb6b" : mode === "offline" ? "#ffcb6b" : "";
+}
+function updateNetworkBadge() {
+ if (navigator.onLine) setStatus("● النظام جاهز", "ok");
+ else setStatus("● وضع بدون إنترنت", "offline");
+}
+window.addEventListener("online", updateNetworkBadge);
+window.addEventListener("offline", updateNetworkBadge);
+updateNetworkBadge();
 
 /* ====== التنقل وإدارة الصفحات ====== */
 const pages = document.querySelectorAll(".page");
@@ -545,7 +928,7 @@ function openPage(id) {
  pages.forEach(p => p.classList.remove("active"));
  target.classList.add("active");
  currentPageId = id;
- window.scrollTo({ top: 0, behavior: "smooth" });
+ window.scrollTo({ top: 0, behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth" });
 
  if (id === "live") {
   initAvatar();
@@ -566,6 +949,23 @@ document.addEventListener("click", (e) => {
   stopListening();
   openPage("home");
  }
+});
+
+/* اختصارات لوحة المفاتيح */
+document.addEventListener("keydown", (e) => {
+ if (!e.altKey) return;
+ const key = e.key.toLowerCase();
+ if (key === "h") { e.preventDefault(); openPage("home"); }
+ else if (key === "s") { e.preventDefault(); openPage("help"); }
+ else if (key === "m") { e.preventDefault(); openPage("map"); }
+ else if (key === "c") { e.preventDefault(); toggleHighContrast(); }
+});
+
+document.getElementById("quickSosBtn").addEventListener("click", () => {
+ openPage("help");
+ locate((pos) => {
+  updateHelpLocationText(pos);
+ });
 });
 
 document.querySelectorAll("[data-listen]").forEach(btn => {
@@ -595,13 +995,6 @@ document.querySelectorAll("[data-clear]").forEach(btn => {
 
 /* ====== الصوت والتعرف على الكلام ====== */
 let recognition = null;
-const statusEl = document.getElementById("systemStatus");
-
-function setStatus(text, isBusy = false) {
- if (!statusEl) return;
- statusEl.textContent = text;
- statusEl.style.color = isBusy ? "#ffcb6b" : "#60e8b3";
-}
 
 function speak(text) {
  const clean = String(text || "").trim();
@@ -634,7 +1027,7 @@ function startListening(targetId) {
  rec.interimResults = true;
 
  rec.onstart = () => {
-  setStatus("● جارٍ الاستماع...", true);
+  setStatus("● جارٍ الاستماع...", "busy");
   showToast("الميكروفون يعمل الآن — تحدث بوضوح.", "success");
  };
  rec.onresult = (e) => {
@@ -649,19 +1042,19 @@ function startListening(targetId) {
   }
  };
  rec.onerror = (e) => {
-  setStatus("● النظام جاهز");
+  updateNetworkBadge();
   showToast("تعذر التعرف على الصوت: " + e.error, "error");
  };
  rec.onend = () => {
   if (rec === recognition) {
    recognition = null;
-   setStatus("● النظام جاهز");
+   updateNetworkBadge();
   }
  };
  try {
   rec.start();
  } catch (e) {
-  setStatus("● النظام جاهز");
+  updateNetworkBadge();
   showToast("تعذر تشغيل الميكروفون.", "error");
  }
 }
@@ -670,32 +1063,38 @@ function stopListening() {
  if (recognition) {
   try { recognition.stop(); } catch (e) {}
   recognition = null;
-  setStatus("● النظام جاهز");
+  updateNetworkBadge();
  }
 }
 
-/* ====== الكاميرا ====== */
+/* ====== الكاميرا المشتركة + حالة الجاهزية ====== */
 let stream = null;
 
-function setCameraStatus(text) {
+function setCameraStatus(text, isActive = false, width = 0, height = 0) {
  ["cameraResult", "liveCameraResult"].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.textContent = text;
  });
+ const stateEl = document.getElementById("camStreamState");
+ const resEl = document.getElementById("camResolution");
+ if (stateEl) stateEl.textContent = isActive ? "نشط" : "غير نشط";
+ if (resEl) resEl.textContent = (width && height) ? (width + "×" + height) : "—";
 }
 
-async function startCamera() {
+async function startCamera(facing = "user") {
  try {
   if (!navigator.mediaDevices?.getUserMedia) {
    throw new Error("الكاميرا غير مدعومة في هذا المتصفح.");
   }
   if (!stream) {
    stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: "user" },
+    video: { facingMode: facing },
     audio: false
    });
   }
-  ["signVideo", "liveVideo"].forEach(id => {
+  const track = stream.getVideoTracks()[0];
+  const settings = track && track.getSettings ? track.getSettings() : {};
+  ["signVideo", "liveVideo", "blindVideo"].forEach(id => {
    const v = document.getElementById(id);
    if (v) {
     v.srcObject = stream;
@@ -703,10 +1102,10 @@ async function startCamera() {
     v.play().catch(() => {});
    }
   });
-  setCameraStatus("الكاميرا تعمل الآن.");
+  setCameraStatus("الكاميرا تعمل الآن.", true, settings.width || 0, settings.height || 0);
   showToast("تم تشغيل الكاميرا بنجاح.", "success");
  } catch (e) {
-  setCameraStatus("تعذر تشغيل الكاميرا. تأكد من منح الإذن.");
+  setCameraStatus("تعذر تشغيل الكاميرا. تأكد من منح الإذن.", false);
   showToast("تعذر تشغيل الكاميرا. تأكد من إذن الكاميرا واتصال HTTPS.", "error");
  }
 }
@@ -716,38 +1115,129 @@ function stopCamera() {
   stream.getTracks().forEach(t => t.stop());
   stream = null;
  }
- ["signVideo", "liveVideo"].forEach(id => {
+ ["signVideo", "liveVideo", "blindVideo"].forEach(id => {
   const v = document.getElementById(id);
   if (v) {
    v.srcObject = null;
    v.style.display = "none";
   }
  });
- setCameraStatus("الكاميرا متوقفة.");
+ setCameraStatus("الكاميرا متوقفة.", false);
 }
 
-document.getElementById("cameraStart").addEventListener("click", startCamera);
+document.getElementById("cameraStart").addEventListener("click", () => startCamera("user"));
 document.getElementById("cameraStop").addEventListener("click", stopCamera);
-document.getElementById("liveCameraStart").addEventListener("click", startCamera);
+document.getElementById("liveCameraStart").addEventListener("click", () => startCamera("user"));
 document.getElementById("liveCameraStop").addEventListener("click", stopCamera);
+document.getElementById("blindCameraStart").addEventListener("click", () => startCamera("environment"));
+document.getElementById("blindCameraStop").addEventListener("click", stopCamera);
 
-/* ====== قاموس الإشارات التجريبي ====== */
-document.getElementById("signPlay").addEventListener("click", () => {
- const phrase = document.getElementById("signChoice").value;
- document.getElementById("signOutput").textContent =
-  "العبارة المختارة: " + phrase + "\nحركة تجريبية فقط وليست ترجمة موثقة.";
- speak(phrase);
- if (currentPageId === "live") {
-  animateAvatar();
- } else {
-  pendingAvatarWave = true;
-  showToast("تم تشغيل العبارة. اضغط «عرض الشخصية 3D» لمشاهدة الحركة.");
+/* ====== تحليل الإضاءة واللون محلياً لفاقدي البصر ====== */
+function getDominantColorName(r, g, b) {
+ const max = Math.max(r, g, b), min = Math.min(r, g, b);
+ const lum = (r * 0.299 + g * 0.587 + b * 0.114);
+ if (lum < 45) return "داكن جداً / أسود";
+ if (lum > 215 && (max - min) < 25) return "أبيض / ساطع";
+ if ((max - min) < 22) return "رمادي محايد";
+ if (r >= g && r >= b) return (g > 150 && b < 90) ? "أصفر" : (g > 100 && b < 80) ? "برتقالي" : "أحمر";
+ if (g >= r && g >= b) return "أخضر";
+ return (r > 130 && b > 130) ? "بنفسجي" : "أزرق";
+}
+
+document.getElementById("analyzeSceneBtn").addEventListener("click", () => {
+ const video = document.getElementById("blindVideo");
+ const out = document.getElementById("blindSceneOutput");
+ if (!stream || !video || video.readyState < 2) {
+  showToast("شغّل الكاميرا أولاً ليتم تحليل المشهد.", "error");
+  return;
  }
+ const canvas = document.getElementById("sceneCanvas");
+ const ctx = canvas.getContext("2d");
+ ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+ const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+ let rSum = 0, gSum = 0, bSum = 0;
+ const pixels = data.length / 4;
+ for (let i = 0; i < data.length; i += 4) {
+  rSum += data[i];
+  gSum += data[i + 1];
+  bSum += data[i + 2];
+ }
+ const r = Math.round(rSum / pixels);
+ const g = Math.round(gSum / pixels);
+ const b = Math.round(bSum / pixels);
+ const brightness = Math.round(r * 0.299 + g * 0.587 + b * 0.114);
+ const lightLevel = brightness < 60 ? "إضاءة مظلمة أو ضعيفة جداً" : brightness < 130 ? "إضاءة متوسطة" : "إضاءة قوية وواضحة";
+ const colorName = getDominantColorName(r, g, b);
+ const report = "مستوى الإضاءة أمامك: " + lightLevel + " (" + Math.round((brightness / 255) * 100) + "%). اللون الغالب: " + colorName + ".";
+ out.textContent = report;
+ speak(report);
 });
-document.getElementById("signOpenLive").addEventListener("click", () => {
- pendingAvatarWave = true;
- openPage("live");
+
+/* ====== قاموس العبارات المصرية اليومية ====== */
+const signPhrases = [
+ { cat: "تحيات", emoji: "👋", text: "مرحباً / أهلاً", guide: "ارفع اليد اليمنى بجوار الرأس مع فتح الأصابع ولوّح بلطف للجانبين مع ابتسامة." },
+ { cat: "تحيات", emoji: "🙏", text: "شكراً جزيلاً", guide: "المس الذقن بأطراف أصابع اليد المفتوحة ثم حرّكها للأمام باتجاه الشخص الآخر." },
+ { cat: "تحيات", emoji: "👍", text: "نعم / موافق", guide: "أغلق اليد في قبضة مع رفع الإبهام، أو أومئ بالرأس للأسفل والأعلى بوضوح." },
+ { cat: "تحيات", emoji: "✋", text: "لا / انتظر", guide: "حرّك السبابة أو كف اليد المفتوح يميناً ويساراً أمام الصدر." },
+ { cat: "طوارئ", emoji: "🆘", text: "أحتاج مساعدة فوراً", guide: "ضع القبضة اليمنى على الكف الأيسر المفتوح وارفعهما معاً للأعلى بإيقاع متكرر." },
+ { cat: "طوارئ", emoji: "📞", text: "اتصل بالطوارئ", guide: "كوّن رمز الهاتف (الإبهام والخنصر ممدودان) وضعه بجانب الأذن بحركة سريعة." },
+ { cat: "طوارئ", emoji: "⚠️", text: "خطر / احترس", guide: "ارفع اليدين أمام الصدر مع توجيه الكفين للخارج وحركة تحذيرية حازمة." },
+ { cat: "طوارئ", emoji: "🧍", text: "أنا تائه", guide: "أشر إلى نفسك ثم حرّك الكف المفتوح بحركة دائرية تعبر عن البحث عن الاتجاه." },
+ { cat: "مستشفى", emoji: "🏥", text: "أين أقرب مستشفى؟", guide: "ارسم علامة الهلال أو الصليب بسبابتك على الذراع المقابلة ثم أشر للأمام." },
+ { cat: "مستشفى", emoji: "💊", text: "أحتاج دواء من الصيدلية", guide: "حرّك الإبهام والسبابة كأنك تمسك قرص دواء نحو الفم." },
+ { cat: "مستشفى", emoji: "🤕", text: "أشعر بألم هنا", guide: "أشر بيدك إلى موضع الألم مع تعبير وجه واضح يظهر شدة الألم." },
+ { cat: "مستشفى", emoji: "🧑‍⚕️", text: "أريد مقابلة طبيب", guide: "المس معصم اليد اليسرى بأصابع اليد اليمنى كقياس النبض." },
+ { cat: "مواصلات", emoji: "🚌", text: "أين محطة الأتوبيس؟", guide: "أمسك مقوداً وهمياً بيديك مع تحريكهما قليلاً ثم افتح كفيك بسؤال." },
+ { cat: "مواصلات", emoji: "🚕", text: "من فضلك أوصلني لهذا العنوان", guide: "أشر على شاشة الهاتف أو العنوان المكتوب ثم أشر باتجاه الطريق." },
+ { cat: "مواصلات", emoji: "💳", text: "كم سعر التذكرة؟", guide: "افرك أطراف السبابة والوسطى بالإبهام (رمز المال) مع رفع الحاجبين." },
+ { cat: "مواصلات", emoji: "🛑", text: "توقف هنا من فضلك", guide: "ارفع كف اليد اليمنى مفتوحاً للأمام أمام جسمك بثبات." }
+];
+
+let activePhraseCat = "all";
+
+function renderPhrases() {
+ const grid = document.getElementById("phraseGrid");
+ if (!grid) return;
+ const list = activePhraseCat === "all" ? signPhrases : signPhrases.filter(p => p.cat === activePhraseCat);
+ grid.innerHTML = "";
+ list.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "phrase-card";
+  card.innerHTML =
+   '<div class="phrase-top"><span class="phrase-emoji" aria-hidden="true">' + item.emoji + '</span>' +
+   '<span class="phrase-cat">' + item.cat + '</span></div>' +
+   '<p class="phrase-title"></p>' +
+   '<p class="phrase-desc"></p>' +
+   '<div class="btn-row">' +
+   '<button class="action" type="button" data-action="play">🔊 نطق</button>' +
+   '<button class="action secondary" type="button" data-action="avatar">👋 3D</button>' +
+   '</div>';
+  card.querySelector(".phrase-title").textContent = item.text;
+  card.querySelector(".phrase-desc").textContent = item.guide;
+  card.querySelector('[data-action="play"]').addEventListener("click", () => {
+   document.getElementById("signOutput").textContent =
+    item.emoji + " " + item.text + "\nوصف الإشارة: " + item.guide;
+   speak(item.text);
+  });
+  card.querySelector('[data-action="avatar"]').addEventListener("click", () => {
+   document.getElementById("signOutput").textContent =
+    item.emoji + " " + item.text + "\nوصف الإشارة: " + item.guide;
+   pendingAvatarWave = true;
+   openPage("live");
+  });
+  grid.appendChild(card);
+ });
+}
+
+document.getElementById("phraseFilters").addEventListener("click", (e) => {
+ const chip = e.target.closest(".chip");
+ if (!chip) return;
+ document.querySelectorAll("#phraseFilters .chip").forEach(c => c.classList.remove("active"));
+ chip.classList.add("active");
+ activePhraseCat = chip.dataset.cat;
+ renderPhrases();
 });
+renderPhrases();
 
 /* ====== الموقع والخريطة ====== */
 let lat = null, lon = null;
@@ -768,6 +1258,7 @@ function applyLocation(position) {
    (lon - d) + "," + (lat - d) + "," + (lon + d) + "," + (lat + d) +
    "&layer=mapnik&marker=" + lat + "," + lon;
  }
+ renderContacts();
  showToast("تم تحديد موقعك بنجاح.", "success");
 }
 
@@ -801,16 +1292,559 @@ document.getElementById("openMap").addEventListener("click", () => {
  window.open("https://www.google.com/maps?q=" + lat + "," + lon, "_blank");
 });
 
-/* ====== طلب المساعدة (مع منع تكرار رابط الموقع) ====== */
-document.getElementById("addHelpLocation").addEventListener("click", () => {
+/* ====== خريطة التنقل الصوتي للمكفوفين ====== */
+const NAV_DEST_KEY = "rof_aero_nav_destination";
+let navDest = null;
+let navWatchId = null;
+let lastSpokenNavTime = 0;
+
+try {
+ const savedDest = JSON.parse(localStorage.getItem(NAV_DEST_KEY) || "null");
+ if (savedDest && typeof savedDest.lat === "number" && typeof savedDest.lon === "number") {
+  navDest = savedDest;
+  document.getElementById("navDestName").value = savedDest.name || "المنزل";
+  document.getElementById("navDestCoords").value = savedDest.lat.toFixed(6) + ", " + savedDest.lon.toFixed(6);
+ }
+} catch (e) {}
+
+function saveNavDest(dest) {
+ navDest = dest;
+ try { localStorage.setItem(NAV_DEST_KEY, JSON.stringify(dest)); } catch (e) {}
+ document.getElementById("navDestName").value = dest.name;
+ document.getElementById("navDestCoords").value = dest.lat.toFixed(6) + ", " + dest.lon.toFixed(6);
+ document.getElementById("navOutput").textContent = "تم حفظ الوجهة: " + dest.name + " (" + dest.lat.toFixed(5) + ", " + dest.lon.toFixed(5) + ").";
+ speak("تم حفظ الوجهة " + dest.name);
+}
+
+function haversineMeters(lat1, lon1, lat2, lon2) {
+ const R = 6371000;
+ const toRad = deg => deg * Math.PI / 180;
+ const dLat = toRad(lat2 - lat1);
+ const dLon = toRad(lon2 - lon1);
+ const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+ return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function bearingDeg(lat1, lon1, lat2, lon2) {
+ const toRad = deg => deg * Math.PI / 180;
+ const toDeg = rad => rad * 180 / Math.PI;
+ const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+ const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+           Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+ return (toDeg(Math.atan2(y, x)) + 360) % 360;
+}
+
+function compassArabic(deg) {
+ const dirs = ["الشمال", "الشمال الشرقي", "الشرق", "الجنوب الشرقي", "الجنوب", "الجنوب الغربي", "الغرب", "الشمال الغربي"];
+ return dirs[Math.round(deg / 45) % 8];
+}
+
+function formatDistanceAr(m) {
+ if (m < 1000) return Math.round(m) + " متر";
+ return (m / 1000).toFixed(2) + " كم";
+}
+
+function updateNavGuidance(pos, forceSpeak = false) {
+ lat = pos.coords.latitude;
+ lon = pos.coords.longitude;
+ const acc = pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null;
+ document.getElementById("navAccuracy").textContent = acc !== null ? ("±" + acc + " م") : "—";
+
+ const d = 0.008;
+ const frame = document.getElementById("mapFrame");
+ if (frame) {
+  frame.src =
+   "https://www.openstreetmap.org/export/embed.html?bbox=" +
+   (lon - d) + "," + (lat - d) + "," + (lon + d) + "," + (lat + d) +
+   "&layer=mapnik&marker=" + lat + "," + lon;
+ }
+
+ if (!navDest) {
+  const msg = "موقعك محدد بدقة " + (acc !== null ? acc + " متر" : "غير محددة") + ". احفظ وجهة لبدء التوجيه.";
+  document.getElementById("navOutput").textContent = msg;
+  if (forceSpeak) speak(msg);
+  return;
+ }
+
+ const dist = haversineMeters(lat, lon, navDest.lat, navDest.lon);
+ const brg = bearingDeg(lat, lon, navDest.lat, navDest.lon);
+ const dirName = compassArabic(brg);
+ const distText = formatDistanceAr(dist);
+
+ document.getElementById("navDistance").textContent = distText;
+ document.getElementById("navDirection").textContent = dirName;
+
+ let msg = "";
+ if (dist <= 25) {
+  msg = "لقد وصلت تقريباً إلى وجهتك: " + navDest.name + " (المسافة أقل من " + Math.max(5, Math.round(dist)) + " متر).";
+  if (navigator.vibrate) try { navigator.vibrate([150, 80, 150]); } catch (e) {}
+ } else {
+  msg = "الوجهة: " + navDest.name + ". المسافة المتبقية: " + distText + ". الاتجاه نحو " + dirName + ".";
+  if (acc !== null && acc > 50) msg += " تنبيه: دقة GPS ضعيفة حالياً (" + acc + " متر).";
+ }
+ document.getElementById("navOutput").textContent = msg;
+
+ const now = Date.now();
+ if (forceSpeak || (now - lastSpokenNavTime > 12000)) {
+  lastSpokenNavTime = now;
+  speak(msg);
+ }
+}
+
+document.getElementById("openBlindNavMap").addEventListener("click", () => {
+ openPage("map");
+});
+
+document.getElementById("saveCurrentAsDest").addEventListener("click", () => {
  locate((pos) => {
-  const link = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
-  const field = document.getElementById("helpText");
-  const base = field.value.replace(/\n*موقعي:\s*https?:\/\/\S+/g, "").trim();
-  field.value = base + "\nموقعي: " + link;
-  document.getElementById("helpOutput").textContent = "تم تحديث موقعك داخل الرسالة:\n" + link;
+  const name = (document.getElementById("navDestName").value || "").trim() || "المنزل";
+  saveNavDest({ name, lat: pos.coords.latitude, lon: pos.coords.longitude });
  });
 });
+
+document.getElementById("saveManualDest").addEventListener("click", () => {
+ const raw = (document.getElementById("navDestCoords").value || "").trim();
+ const parts = raw.split(/[,\s]+/).map(Number);
+ if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1]) || Math.abs(parts[0]) > 90 || Math.abs(parts[1]) > 180) {
+  showToast("أدخل إحداثيات صحيحة بصيغة: خط العرض, خط الطول", "error");
+  return;
+ }
+ const name = (document.getElementById("navDestName").value || "").trim() || "الوجهة المحددة";
+ saveNavDest({ name, lat: parts[0], lon: parts[1] });
+});
+
+document.getElementById("startBlindNav").addEventListener("click", () => {
+ if (!navigator.geolocation) {
+  showToast("تحديد الموقع غير مدعوم في هذا المتصفح.", "error");
+  return;
+ }
+ if (!navDest) {
+  showToast("احفظ وجهة أولاً ليتم حساب المسافة والاتجاه.", "error");
+  speak("من فضلك احفظ وجهة أولاً قبل بدء التوجيه");
+  return;
+ }
+ if (navWatchId !== null) navigator.geolocation.clearWatch(navWatchId);
+ lastSpokenNavTime = 0;
+ setStatus("● التوجيه الصوتي نشط", "busy");
+ speak("تم بدء التوجيه الصوتي نحو " + navDest.name);
+ navWatchId = navigator.geolocation.watchPosition(
+  pos => updateNavGuidance(pos, false),
+  err => showToast("خطأ GPS: " + err.message, "error"),
+  { enableHighAccuracy: true, timeout: 15000, maximumAge: 3000 }
+ );
+});
+
+document.getElementById("stopBlindNav").addEventListener("click", () => {
+ if (navWatchId !== null) {
+  navigator.geolocation.clearWatch(navWatchId);
+  navWatchId = null;
+  updateNetworkBadge();
+  showToast("تم إيقاف التوجيه الصوتي.");
+  speak("تم إيقاف التوجيه الصوتي");
+ } else {
+  showToast("التوجيه الصوتي متوقف بالفعل.");
+ }
+});
+
+document.getElementById("speakNavNow").addEventListener("click", () => {
+ locate((pos) => updateNavGuidance(pos, true));
+});
+
+document.getElementById("openWalkingRoute").addEventListener("click", () => {
+ if (!navDest) {
+  showToast("احفظ وجهة أولاً لفتح مسار المشي.", "error");
+  return;
+ }
+ window.open("https://www.google.com/maps/dir/?api=1&destination=" + navDest.lat + "," + navDest.lon + "&travelmode=walking", "_blank");
+});
+
+/* ====== إدارة أسماء الأماكن وبوت المشي الصوتي ====== */
+const PLACES_KEY = "rof_aero_saved_places";
+let savedPlaces = [];
+
+try {
+ const loaded = JSON.parse(localStorage.getItem(PLACES_KEY) || "[]");
+ if (Array.isArray(loaded)) savedPlaces = loaded;
+} catch (e) {}
+
+function persistPlaces() {
+ try { localStorage.setItem(PLACES_KEY, JSON.stringify(savedPlaces)); } catch (e) {}
+}
+
+function normalizeAr(str) {
+ return String(str || "")
+  .trim()
+  .toLowerCase()
+  .replace(/[أإآ]/g, "ا")
+  .replace(/ة/g, "ه")
+  .replace(/ى/g, "ي")
+  .replace(/(^|\s)(لل|ال|ل|إلى|الى|عند|في|خدني|وديني|روح|اذهب|فين|أين|مكان|اريد|أريد)/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+}
+
+function appendBotMsg(text, who = "bot", shouldSpeak = false) {
+ const chat = document.getElementById("botChat");
+ if (!chat) return;
+ const div = document.createElement("div");
+ div.className = "bot-msg " + who;
+ div.textContent = text;
+ chat.appendChild(div);
+ chat.scrollTop = chat.scrollHeight;
+ if (shouldSpeak && who === "bot") speak(text);
+}
+
+function renderSavedPlaces() {
+ const list = document.getElementById("savedPlacesList");
+ const quick = document.getElementById("botQuickPlaces");
+ const q = normalizeAr(document.getElementById("placeSearchInput")?.value || "");
+ if (!list || !quick) return;
+
+ list.innerHTML = "";
+ quick.innerHTML = "";
+
+ const filtered = q
+  ? savedPlaces.filter(p => normalizeAr(p.name + " " + (p.note || "")).includes(q))
+  : savedPlaces;
+
+ savedPlaces.slice(0, 6).forEach(p => {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.textContent = "🧭 " + p.name;
+  chip.addEventListener("click", () => startWalkToPlace(p));
+  quick.appendChild(chip);
+ });
+
+ if (!filtered.length) {
+  const empty = document.createElement("div");
+  empty.className = "note";
+  empty.textContent = savedPlaces.length
+   ? "لا يوجد مكان مطابق للبحث."
+   : "لم تضف أي مكان بعد. أضف أول مكان (مثل البيت أو المسجد أو الصيدلية) لاستخدام بوت المشي الصوتي.";
+  list.appendChild(empty);
+  return;
+ }
+
+ filtered.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "place-card";
+  card.innerHTML =
+   '<div class="place-head"><strong></strong><span class="place-coords"></span></div>' +
+   '<div class="place-note"></div>' +
+   '<div class="btn-row">' +
+   '<button class="action" type="button" data-act="go">🧭 امشِ إليه</button>' +
+   '<button class="action secondary" type="button" data-act="edit">✏️ تعديل</button>' +
+   '<button class="action danger" type="button" data-act="del">حذف</button>' +
+   '</div>';
+  card.querySelector("strong").textContent = p.name;
+  card.querySelector(".place-coords").textContent = p.lat.toFixed(5) + ", " + p.lon.toFixed(5);
+  card.querySelector(".place-note").textContent = p.note ? ("ملاحظة المشي: " + p.note) : "بدون ملاحظات إضافية للمشي.";
+  card.querySelector('[data-act="go"]').addEventListener("click", () => startWalkToPlace(p));
+  card.querySelector('[data-act="edit"]').addEventListener("click", () => {
+   document.getElementById("editPlaceId").value = p.id;
+   document.getElementById("placeNameInput").value = p.name;
+   document.getElementById("placeCoordsInput").value = p.lat.toFixed(6) + ", " + p.lon.toFixed(6);
+   document.getElementById("placeNoteInput").value = p.note || "";
+   document.getElementById("cancelEditPlaceBtn").style.display = "inline-flex";
+   document.getElementById("savePlaceBtn").textContent = "✅ حفظ التعديل";
+   document.getElementById("placeNameInput").focus();
+   showToast("جارٍ تعديل المكان: " + p.name);
+  });
+  card.querySelector('[data-act="del"]').addEventListener("click", () => {
+   savedPlaces = savedPlaces.filter(x => x.id !== p.id);
+   persistPlaces();
+   renderSavedPlaces();
+   showToast("تم حذف المكان: " + p.name);
+  });
+  list.appendChild(card);
+ });
+}
+
+function resetPlaceForm() {
+ document.getElementById("editPlaceId").value = "";
+ document.getElementById("placeNameInput").value = "";
+ document.getElementById("placeCoordsInput").value = "";
+ document.getElementById("placeNoteInput").value = "";
+ document.getElementById("cancelEditPlaceBtn").style.display = "none";
+ document.getElementById("savePlaceBtn").textContent = "💾 حفظ المكان";
+}
+
+function parseCoords(raw) {
+ const parts = String(raw || "").trim().split(/[,\s]+/).map(Number);
+ if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1]) || Math.abs(parts[0]) > 90 || Math.abs(parts[1]) > 180) {
+  return null;
+ }
+ return { lat: parts[0], lon: parts[1] };
+}
+
+function startWalkToPlace(place) {
+ saveNavDest({ name: place.name, lat: place.lat, lon: place.lon, note: place.note || "" });
+ const noteText = place.note ? (" ملاحظة للمشي: " + place.note + ".") : "";
+ if (lat !== null && lon !== null) {
+  const dist = haversineMeters(lat, lon, place.lat, place.lon);
+  const brg = bearingDeg(lat, lon, place.lat, place.lon);
+  const msg = "جارٍ توجيهك إلى " + place.name + ". المسافة " + formatDistanceAr(dist) + " باتجاه " + compassArabic(brg) + "." + noteText;
+  appendBotMsg(msg, "bot", true);
+ } else {
+  const msg = "تم اختيار " + place.name + " كوجهة." + noteText + " جارٍ تشغيل GPS لإرشادك خطوة بخطوة.";
+  appendBotMsg(msg, "bot", true);
+ }
+ if (navigator.geolocation) {
+  if (navWatchId !== null) navigator.geolocation.clearWatch(navWatchId);
+  lastSpokenNavTime = 0;
+  setStatus("● التوجيه الصوتي نشط", "busy");
+  navWatchId = navigator.geolocation.watchPosition(
+   pos => updateNavGuidance(pos, false),
+   err => showToast("خطأ GPS: " + err.message, "error"),
+   { enableHighAccuracy: true, timeout: 15000, maximumAge: 3000 }
+  );
+ }
+}
+
+document.getElementById("fillPlaceGpsBtn").addEventListener("click", () => {
+ locate((pos) => {
+  document.getElementById("placeCoordsInput").value =
+   pos.coords.latitude.toFixed(6) + ", " + pos.coords.longitude.toFixed(6);
+  showToast("تم جلب إحداثيات موقعك الحالي.", "success");
+ });
+});
+
+document.getElementById("cancelEditPlaceBtn").addEventListener("click", resetPlaceForm);
+document.getElementById("placeSearchInput").addEventListener("input", renderSavedPlaces);
+
+document.getElementById("savePlaceBtn").addEventListener("click", () => {
+ const editId = document.getElementById("editPlaceId").value;
+ const name = document.getElementById("placeNameInput").value.trim();
+ const note = document.getElementById("placeNoteInput").value.trim();
+ const rawCoords = document.getElementById("placeCoordsInput").value.trim();
+
+ if (!name) {
+  showToast("اكتب اسم المكان أولاً.", "error");
+  return;
+ }
+
+ const finishSave = (coords) => {
+  if (editId) {
+   savedPlaces = savedPlaces.map(p => p.id === editId ? { ...p, name, note, lat: coords.lat, lon: coords.lon } : p);
+   showToast("تم تعديل المكان: " + name, "success");
+   appendBotMsg("تم تحديث مكان «" + name + "» بنجاح.", "bot", false);
+  } else {
+   savedPlaces.unshift({ id: "p_" + Date.now(), name, note, lat: coords.lat, lon: coords.lon });
+   showToast("تم حفظ المكان: " + name, "success");
+   appendBotMsg("تم حفظ مكان جديد باسم «" + name + "». يمكنك الآن قول «خدني " + name + "».", "bot", false);
+  }
+  persistPlaces();
+  resetPlaceForm();
+  renderSavedPlaces();
+ };
+
+ if (rawCoords) {
+  const parsed = parseCoords(rawCoords);
+  if (!parsed) {
+   showToast("الإحداثيات غير صحيحة. مثال: 26.23, 31.95", "error");
+   return;
+  }
+  finishSave(parsed);
+ } else {
+  locate((pos) => finishSave({ lat: pos.coords.latitude, lon: pos.coords.longitude }));
+ }
+});
+
+function handleBotQuery(rawText) {
+ const text = String(rawText || "").trim();
+ if (!text) return;
+ appendBotMsg(text, "user", false);
+
+ const lower = text.toLowerCase();
+ if (lower.includes("أوقف") || lower.includes("اوقف") || lower.includes("قف") || lower.includes("توقف") || lower.includes("ايقاف")) {
+  if (navWatchId !== null) {
+   navigator.geolocation.clearWatch(navWatchId);
+   navWatchId = null;
+   updateNetworkBadge();
+  }
+  appendBotMsg("تم إيقاف التوجيه الصوتي. قل اسم أي مكان عندما تريد المتابعة.", "bot", true);
+  return;
+ }
+
+ if (!savedPlaces.length) {
+  appendBotMsg("لا توجد أماكن محفوظة بعد. أضف أسماء الأماكن من قسم «تعديل وإضافة أسماء الأماكن» بالأسفل.", "bot", true);
+  return;
+ }
+
+ if (lower.includes("اقرب") || lower.includes("أقرب")) {
+  locate((pos) => {
+   let nearest = null, minD = Infinity;
+   savedPlaces.forEach(p => {
+    const d = haversineMeters(pos.coords.latitude, pos.coords.longitude, p.lat, p.lon);
+    if (d < minD) { minD = d; nearest = p; }
+   });
+   if (nearest) startWalkToPlace(nearest);
+  });
+  return;
+ }
+
+ if (lower.includes("مسافة") || lower.includes("مسافه") || lower.includes("كام") || lower.includes("كم")) {
+  if (!navDest) {
+   appendBotMsg("لم تختر وجهة بعد. قل مثلاً: خدني " + savedPlaces[0].name, "bot", true);
+   return;
+  }
+  locate((pos) => updateNavGuidance(pos, true));
+  return;
+ }
+
+ const query = normalizeAr(text);
+ let best = null;
+ savedPlaces.forEach(p => {
+  const n = normalizeAr(p.name);
+  if (!best && (n === query || query.includes(n) || n.includes(query))) best = p;
+ });
+
+ if (best) {
+  startWalkToPlace(best);
+ } else {
+  const names = savedPlaces.slice(0, 5).map(p => p.name).join("، ");
+  appendBotMsg("لم أجد مكاناً بهذا الاسم. الأماكن المحفوظة لديك هي: " + names + ".", "bot", true);
+ }
+}
+
+document.getElementById("botSendBtn").addEventListener("click", () => {
+ const inp = document.getElementById("botInput");
+ handleBotQuery(inp.value);
+ inp.value = "";
+});
+document.getElementById("botInput").addEventListener("keydown", (e) => {
+ if (e.key === "Enter") {
+  e.preventDefault();
+  handleBotQuery(e.target.value);
+  e.target.value = "";
+ }
+});
+document.getElementById("botVoiceBtn").addEventListener("click", () => {
+ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (!SR) {
+  showToast("التعرف الصوتي غير مدعوم هنا. يمكنك الكتابة في مربع البوت.", "error");
+  return;
+ }
+ stopListening();
+ const rec = new SR();
+ recognition = rec;
+ rec.lang = "ar-EG";
+ rec.continuous = false;
+ rec.interimResults = false;
+ rec.onstart = () => {
+  setStatus("● البوت يستمع...", "busy");
+  showToast("تحدث الآن باسم المكان...");
+ };
+ rec.onresult = (e) => {
+  const said = e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "";
+  if (said) handleBotQuery(said);
+ };
+ rec.onerror = (e) => {
+  updateNetworkBadge();
+  showToast("تعذر سماع الصوت: " + e.error, "error");
+ };
+ rec.onend = () => {
+  if (rec === recognition) { recognition = null; updateNetworkBadge(); }
+ };
+ try { rec.start(); } catch (e) { updateNetworkBadge(); }
+});
+
+renderSavedPlaces();
+
+/* ====== طلب المساعدة + جهات اتصال الطوارئ المحفوظة ====== */
+function updateHelpLocationText(pos) {
+ const link = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
+ const field = document.getElementById("helpText");
+ const base = field.value.replace(/\n*موقعي:\s*https?:\/\/\S+/g, "").trim();
+ field.value = base + "\nموقعي: " + link;
+ document.getElementById("helpOutput").textContent = "تم تحديث موقعك داخل الرسالة:\n" + link;
+ renderContacts();
+}
+
+document.getElementById("addHelpLocation").addEventListener("click", () => {
+ locate(updateHelpLocationText);
+});
+
+document.getElementById("helpText").addEventListener("input", () => {
+ renderContacts();
+});
+
+const CONTACTS_KEY = "rof_aero_emergency_contacts";
+let emergencyContacts = [];
+try {
+ const saved = JSON.parse(localStorage.getItem(CONTACTS_KEY) || "[]");
+ if (Array.isArray(saved)) emergencyContacts = saved.slice(0, 3);
+} catch (e) {}
+
+function saveContacts() {
+ try { localStorage.setItem(CONTACTS_KEY, JSON.stringify(emergencyContacts)); } catch (e) {}
+}
+
+function cleanPhone(raw) {
+ return String(raw || "").replace(/[^\d+]/g, "");
+}
+
+function renderContacts() {
+ const list = document.getElementById("contactList");
+ if (!list) return;
+ list.innerHTML = "";
+ if (!emergencyContacts.length) {
+  const empty = document.createElement("div");
+  empty.className = "note";
+  empty.textContent = "لا توجد جهات اتصال محفوظة بعد. أضف رقماً موثوقاً لسهولة الإرسال السريع.";
+  list.appendChild(empty);
+  return;
+ }
+ const sosText = encodeURIComponent((document.getElementById("helpText").value || "").trim());
+ emergencyContacts.forEach((c) => {
+  const waNum = c.phone.replace(/[^\d]/g, "");
+  const card = document.createElement("div");
+  card.className = "contact-card";
+  card.innerHTML =
+   '<div class="contact-info"><strong></strong><span></span></div>' +
+   '<div class="btn-row">' +
+   '<a class="action wa-btn" target="_blank" rel="noopener noreferrer">واتساب</a>' +
+   '<a class="action sms-btn">رسالة SMS</a>' +
+   '<a class="action secondary">اتصال</a>' +
+   '<button class="action danger" type="button">حذف</button>' +
+   '</div>';
+  card.querySelector(".contact-info strong").textContent = c.name;
+  card.querySelector(".contact-info span").textContent = c.phone;
+  card.querySelector(".wa-btn").href = "https://wa.me/" + waNum + "?text=" + sosText;
+  card.querySelector(".sms-btn").href = "sms:" + c.phone + "?body=" + sosText;
+  card.querySelector("a.secondary").href = "tel:" + c.phone;
+  card.querySelector(".danger").addEventListener("click", () => {
+   emergencyContacts = emergencyContacts.filter(item => item.id !== c.id);
+   saveContacts();
+   renderContacts();
+   showToast("تم حذف جهة الاتصال.");
+  });
+  list.appendChild(card);
+ });
+}
+
+document.getElementById("addContactBtn").addEventListener("click", () => {
+ if (emergencyContacts.length >= 3) {
+  showToast("يمكنك حفظ حتى 3 جهات اتصال فقط. احذف رقماً لإضافة غيره.", "error");
+  return;
+ }
+ const nameEl = document.getElementById("contactName");
+ const phoneEl = document.getElementById("contactPhone");
+ const name = nameEl.value.trim();
+ const phone = cleanPhone(phoneEl.value);
+ if (!name || phone.replace(/[^\d]/g, "").length < 7) {
+  showToast("أدخل اسماً ورقم هاتف صحيحاً أولاً.", "error");
+  return;
+ }
+ emergencyContacts.push({ id: "c_" + Date.now(), name, phone });
+ saveContacts();
+ nameEl.value = "";
+ phoneEl.value = "";
+ renderContacts();
+ showToast("تم حفظ جهة اتصال الطوارئ.", "success");
+});
+renderContacts();
 
 function copyFallback(text) {
  const ta = document.createElement("textarea");
@@ -847,11 +1881,8 @@ document.getElementById("shareHelp").addEventListener("click", async () => {
    return;
   } catch (e) {}
  }
- if (copyFallback(text)) {
-  showToast("تم نسخ رسالة المساعدة بنجاح.", "success");
- } else {
-  showToast("تعذر النسخ التلقائي. يمكنك نسخ الرسالة يدوياً.", "error");
- }
+ if (copyFallback(text)) showToast("تم نسخ رسالة المساعدة بنجاح.", "success");
+ else showToast("تعذر النسخ التلقائي. يمكنك نسخ الرسالة يدوياً.", "error");
 });
 
 /* ====== LIVE TALK ====== */
@@ -887,7 +1918,7 @@ document.getElementById("clearHistory").addEventListener("click", () => {
 
 document.getElementById("moveAfterSpeech").addEventListener("click", animateAvatar);
 
-/* ====== الشخصية ثلاثية الأبعاد (Three.js مع إيقاف الحلقة عند مغادرة الصفحة) ====== */
+/* ====== الشخصية ثلاثية الأبعاد (Three.js) ====== */
 let renderer = null, scene = null, camera = null, model = null;
 let animating = false, pendingAvatarWave = false;
 let avatarRafId = null, waveTimerId = null;
@@ -1002,9 +2033,10 @@ function drawAvatar() {
   return;
  }
  avatarRafId = requestAnimationFrame(drawAvatar);
+ const reduced = document.body.classList.contains("reduce-motion");
  if (model) {
-  model.rotation.y = Math.sin(Date.now() * 0.0005) * 0.06;
-  if (animating) {
+  model.rotation.y = reduced ? 0 : Math.sin(Date.now() * 0.0005) * 0.06;
+  if (animating && !reduced) {
    const t = Date.now() * 0.008;
    model.userData.left.rotation.z = Math.sin(t) * 0.8;
    model.userData.right.rotation.z = -Math.sin(t) * 0.8;
@@ -1077,11 +2109,19 @@ document.getElementById("runCommand").addEventListener("click", () => {
  }
 });
 
-/* ====== الإعدادات: حجم الخط الشامل مع الحفظ ====== */
+/* ====== الإعدادات: الخط + التباين العالي + تقليل الحركة ====== */
 let fontSize = 14;
 try {
- const saved = parseInt(localStorage.getItem("rof_aero_font_size") || "", 10);
- if (!isNaN(saved) && saved >= 12 && saved <= 24) fontSize = saved;
+ const savedFont = parseInt(localStorage.getItem("rof_aero_font_size") || "", 10);
+ if (!isNaN(savedFont) && savedFont >= 12 && savedFont <= 24) fontSize = savedFont;
+ if (localStorage.getItem("rof_aero_high_contrast") === "1") {
+  document.body.classList.add("high-contrast");
+  document.getElementById("contrastToggle").checked = true;
+ }
+ if (localStorage.getItem("rof_aero_reduce_motion") === "1") {
+  document.body.classList.add("reduce-motion");
+  document.getElementById("motionToggle").checked = true;
+ }
 } catch (e) {}
 
 function applyFont() {
@@ -1093,21 +2133,27 @@ function applyFont() {
  try { localStorage.setItem("rof_aero_font_size", String(fontSize)); } catch (e) {}
 }
 
-document.getElementById("fontPlus").addEventListener("click", () => {
- fontSize = Math.min(24, fontSize + 2);
- applyFont();
+function toggleHighContrast(forceVal) {
+ const on = typeof forceVal === "boolean" ? forceVal : !document.body.classList.contains("high-contrast");
+ document.body.classList.toggle("high-contrast", on);
+ document.getElementById("contrastToggle").checked = on;
+ try { localStorage.setItem("rof_aero_high_contrast", on ? "1" : "0"); } catch (e) {}
+ showToast(on ? "تم تفعيل وضع التباين العالي." : "تم إيقاف وضع التباين العالي.");
+}
+
+document.getElementById("quickContrast").addEventListener("click", () => toggleHighContrast());
+document.getElementById("contrastToggle").addEventListener("change", (e) => toggleHighContrast(e.target.checked));
+document.getElementById("motionToggle").addEventListener("change", (e) => {
+ const on = e.target.checked;
+ document.body.classList.toggle("reduce-motion", on);
+ try { localStorage.setItem("rof_aero_reduce_motion", on ? "1" : "0"); } catch (e) {}
+ showToast(on ? "تم تقليل الحركة." : "تم تفعيل الحركة الطبيعية.");
 });
-document.getElementById("fontMinus").addEventListener("click", () => {
- fontSize = Math.max(12, fontSize - 2);
- applyFont();
-});
-document.getElementById("fontReset").addEventListener("click", () => {
- fontSize = 14;
- applyFont();
-});
-document.getElementById("testVoice").addEventListener("click", () => {
- speak("مرحباً بك في تطبيق روف إيرو");
-});
+
+document.getElementById("fontPlus").addEventListener("click", () => { fontSize = Math.min(24, fontSize + 2); applyFont(); });
+document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
+document.getElementById("fontReset").addEventListener("click", () => { fontSize = 14; applyFont(); });
+document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق روف إيرو"));
 
 applyFont();
 </script>
