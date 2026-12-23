@@ -1,235 +1,592 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071522">
-<meta name="description" content="روف إيرو - تطبيق مساعد للتواصل وإمكانية الوصول">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>روف إيرو | ROF AERO</title>
+<meta name="description" content="ROF AERO - التواصل حق للجميع">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<title>ROF AERO - روف إيرو</title>
+
 <style>
-:root{--bg:#071522;--panel:#102638;--text:#f2f8fb;--muted:#a8bdc9;--accent:#38d6cb;--line:#244357}
+:root{
+ --bg:#071522;
+ --card:#102638;
+ --text:#f4f9fc;
+ --muted:#b2c5d0;
+ --accent:#38d6cb;
+ --border:#29485c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#071522,#0b1d2d,#102a3c);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh}
-header{padding:16px;background:#071522;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#35d5ca,#4389ef);display:grid;place-items:center;color:#061521;font-weight:900;font-size:24px}
-.brand h1{font-size:21px;margin:0}
+body{
+ margin:0;
+ background:linear-gradient(150deg,#071522,#102b40);
+ color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;
+ min-height:100vh;
+}
+header{
+ background:#071522;
+ padding:17px;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.logo{
+ width:48px;
+ height:48px;
+ border-radius:15px;
+ background:linear-gradient(135deg,#38d6cb,#4389ef);
+ color:#071522;
+ display:grid;
+ place-items:center;
+ font-size:26px;
+ font-weight:bold;
+}
+.brand h1{margin:0;font-size:21px}
 .brand small{color:var(--muted)}
-main{max-width:900px;margin:auto;padding:16px 14px 90px}
-.welcome{padding:20px;border-radius:22px;background:linear-gradient(130deg,#12384a,#10243b);border:1px solid #28536a;margin-bottom:16px}
-.welcome h2{margin:0 0 8px}
-.welcome p,.muted{color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;text-align:right;color:var(--text);min-height:112px;cursor:pointer}
-.tile .ico{font-size:27px}
-.tile strong{display:block;margin-top:8px;font-size:16px}
-.tile span{color:var(--muted);font-size:12px}
-.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;margin-top:14px}
+main{
+ max-width:900px;
+ margin:auto;
+ padding:16px 13px 100px;
+}
+.welcome{
+ background:linear-gradient(130deg,#12384a,#10243b);
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:20px;
+ margin-bottom:17px;
+}
+.welcome h2{margin:0 0 10px}
+.welcome p{color:var(--muted);line-height:1.8;margin:0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.tile{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:17px 12px;
+ color:white;
+ text-align:right;
+ min-height:125px;
+ cursor:pointer;
+ font-family:inherit;
+ transition:.15s;
+}
+.tile:active{transform:scale(.97)}
+.tile .icon{font-size:30px;display:block}
+.tile strong{display:block;font-size:16px;margin:8px 0}
+.tile small{color:var(--muted);line-height:1.6}
+.panel{
+ display:none;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:17px;
+ margin-top:16px;
+}
 .panel.active{display:block}
-.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#05202a;font-weight:800;font-size:15px;cursor:pointer;margin:5px}
-.btn.alt{background:#254a64;color:white}
-input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#081b2a;color:white;font:inherit;margin:7px 0}
-textarea{min-height:90px}
-label{display:block;margin-top:10px;color:var(--muted)}
-video{width:100%;max-height:360px;background:#02080d;border-radius:15px;margin-top:10px}
-.status{padding:10px;border-radius:10px;background:#0a1d2b;color:var(--muted);margin:10px 0}
-.bigmessage{font-size:26px;line-height:1.6;padding:18px;background:#f5fbff;color:#071522;border-radius:14px;min-height:80px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#071522;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px;z-index:6}
-nav button{background:none;border:0;color:white;font:inherit}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.large{font-size:1.22em}
-body.highcontrast{--panel:#000;--text:#fff;--muted:#fff;--line:#fff;--accent:#ffff00}
+.panel h2{margin-top:0}
+.desc{color:var(--muted);line-height:1.8}
+button.action{
+ border:0;
+ border-radius:12px;
+ background:var(--accent);
+ color:#06202a;
+ padding:13px 16px;
+ font-size:15px;
+ font-weight:bold;
+ margin:5px 3px;
+ cursor:pointer;
+}
+button.secondary{
+ background:#294c65;
+ color:white;
+}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:11px;
+ border:1px solid var(--border);
+ background:#081b2a;
+ color:white;
+ font:inherit;
+}
+textarea{min-height:100px}
+video{
+ width:100%;
+ background:#000;
+ border-radius:14px;
+ margin-top:12px;
+ max-height:350px;
+}
+.status{
+ background:#081b2a;
+ border-radius:11px;
+ padding:12px;
+ margin:10px 0;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
+.big-message{
+ background:white;
+ color:#071522;
+ padding:20px;
+ border-radius:14px;
+ font-size:27px;
+ min-height:90px;
+ line-height:1.7;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ right:0;
+ left:0;
+ background:#071522;
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-around;
+ padding:12px 5px;
+ z-index:20;
+}
+nav button{
+ color:white;
+ background:none;
+ border:0;
+ font-size:13px;
+ padding:8px;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:20px;
+ font-size:12px;
+}
+.large{font-size:1.2em}
+.high-contrast{
+ filter:contrast(1.5);
+}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="brand">
-<div class="logo">R</div>
-<div><h1>روف إيرو <span style="color:var(--accent)">ROF AERO</span></h1><small>التواصل حق للجميع</small></div>
-</div>
+ <div class="brand">
+  <div class="logo">R</div>
+  <div>
+   <h1>روف إيرو ROF AERO</h1>
+   <small>التواصل حق للجميع</small>
+  </div>
+ </div>
 </header>
+
 <main>
-<section class="welcome">
-<h2>أهلاً بيك في روف إيرو</h2>
-<p>مساحة مساعدة للتواصل والوصول للمعلومات بطرق تناسب احتياجات مختلفة. اختار الخدمة اللي تحتاجها.</p>
+
+<section class="welcome" id="welcome">
+ <h2>أهلاً بيك في روف إيرو ❤️</h2>
+ <p>تطبيق مساعد يجمع خدمات التواصل وإمكانية الوصول للصم والمكفوفين وضعاف السمع والبصر.</p>
 </section>
 
-<div class="grid">
-<button class="tile" onclick="showPanel('sign')"><div class="ico">🤟</div><strong>معمل لغة الإشارة</strong><span>فتح الكاميرا وتجربة التتبع</span></button>
-<button class="tile" onclick="showPanel('deaf')"><div class="ico">🗣️</div><strong>مساعد الصم وضعاف السمع</strong><span>تحويل الكلام إلى نص والعكس</span></button>
-<button class="tile" onclick="showPanel('blind')"><div class="ico">👁️</div><strong>مساعد المكفوفين</strong><span>قراءة النصوص من الصور</span></button>
-<button class="tile" onclick="showPanel('communicate')"><div class="ico">💬</div><strong>تواصل سريع</strong><span>رسائل بخط كبير أو صوت</span></button>
-<button class="tile" onclick="showPanel('map')"><div class="ico">📍</div><strong>موقعي والخريطة</strong><span>تحديد الموقع وحفظ الأماكن</span></button>
-<button class="tile" onclick="showPanel('settings')"><div class="ico">⚙️</div><strong>إعدادات الوصول</strong><span>تكبير الخط والتباين</span></button>
+<div class="grid" id="mainCards">
+
+<button class="tile" data-open="sign">
+ <span class="icon">🤟</span>
+ <strong>معمل لغة الإشارة</strong>
+ <small>تشغيل الكاميرا وتجربة الإشارات</small>
+</button>
+
+<button class="tile" data-open="deaf">
+ <span class="icon">🗣️</span>
+ <strong>مساعد الصم وضعاف السمع</strong>
+ <small>تحويل الكلام إلى نص وصوت</small>
+</button>
+
+<button class="tile" data-open="blind">
+ <span class="icon">👁️</span>
+ <strong>مساعد المكفوفين</strong>
+ <small>قراءة النصوص من الصور</small>
+</button>
+
+<button class="tile" data-open="communication">
+ <span class="icon">💬</span>
+ <strong>التواصل السريع</strong>
+ <small>رسائل مكتوبة وصوتية</small>
+</button>
+
+<button class="tile" data-open="location">
+ <span class="icon">📍</span>
+ <strong>الموقع والخريطة</strong>
+ <small>تحديد موقعك وحفظ الأماكن</small>
+</button>
+
+<button class="tile" data-open="settings">
+ <span class="icon">⚙️</span>
+ <strong>الإعدادات</strong>
+ <small>تكبير النص وتحسين الرؤية</small>
+</button>
+
 </div>
 
-<section id="sign" class="panel">
-<h2>🤟 معمل لغة الإشارة</h2>
-<p class="muted">افتح الكاميرا لتجربة تصوير اليدين. هذه نسخة أولية لعرض الكاميرا فقط، وليست مترجماً فعلياً للغة الإشارة المصرية.</p>
-<button class="btn" onclick="startCamera()">تشغيل الكاميرا</button>
-<button class="btn alt" onclick="stopCamera()">إيقاف الكاميرا</button>
-<video id="camera" autoplay playsinline muted></video>
-<div id="camstatus" class="status">الكاميرا متوقفة.</div>
-<p class="muted">ترجمة الإشارات وشخصية 3D متحركة تحتاج نموذجاً مدرباً وبيانات إشارة مصرية موثقة.</p>
+<section class="panel" id="sign">
+ <h2>🤟 معمل لغة الإشارة</h2>
+ <p class="desc">شغّل كاميرا الموبايل لتصوير اليدين. هذه نسخة أولية للكاميرا، وليست مترجماً فعلياً للغة الإشارة المصرية.</p>
+ <button class="action" id="cameraStart">📷 تشغيل الكاميرا</button>
+ <button class="action secondary" id="cameraStop">إيقاف الكاميرا</button>
+ <video id="camera" autoplay playsinline muted></video>
+ <div class="status" id="cameraStatus">الكاميرا متوقفة.</div>
+ <p class="desc">التعرف الحقيقي على الإشارات وشخصية 3D يحتاجان إلى نموذج ذكاء اصطناعي مدرّب وبيانات إشارة مصرية.</p>
 </section>
 
-<section id="deaf" class="panel">
-<h2>🗣️ مساعد الصم وضعاف السمع</h2>
-<p class="muted">تحويل الكلام القريب إلى نص حسب دعم المتصفح.</p>
-<button class="btn" onclick="listenSpeech()">🎙️ بدء الاستماع</button>
-<button class="btn alt" onclick="stopListening()">إيقاف</button>
-<textarea id="speechText" placeholder="الكلام المحوّل إلى نص يظهر هنا"></textarea>
-<label>اكتب نصاً لتحويله إلى صوت</label>
-<textarea id="speakText" placeholder="اكتب الرسالة هنا"></textarea>
-<button class="btn" onclick="speak(document.getElementById('speakText').value)">🔊 تشغيل الصوت</button>
+<section class="panel" id="deaf">
+ <h2>🗣️ مساعد الصم وضعاف السمع</h2>
+ <p class="desc">اضغط بدء الاستماع لتحويل الكلام إلى نص إذا كان المتصفح يدعم ذلك.</p>
+ <button class="action" id="listenStart">🎙️ بدء الاستماع</button>
+ <button class="action secondary" id="listenStop">إيقاف الاستماع</button>
+ <textarea id="speechText" placeholder="الكلام سيظهر هنا"></textarea>
+ <hr>
+ <h3>تحويل النص إلى صوت</h3>
+ <textarea id="speakText" placeholder="اكتب الكلام هنا"></textarea>
+ <button class="action" id="speakButton">🔊 تشغيل الصوت</button>
 </section>
 
-<section id="blind" class="panel">
-<h2>👁️ مساعد المكفوفين وضعاف البصر</h2>
-<p class="muted">اختر صورة تحتوي على نص لمحاولة قراءته.</p>
-<input type="file" id="ocrFile" accept="image/*">
-<button class="btn" onclick="readImage()">قراءة النص في الصورة</button>
-<textarea id="ocrText" placeholder="النص المستخرج يظهر هنا"></textarea>
-<button class="btn alt" onclick="speak(document.getElementById('ocrText').value)">🔊 اقرأ النص بصوت</button>
-<div id="ocrStatus" class="status">جاهز.</div>
+<section class="panel" id="blind">
+ <h2>👁️ مساعد المكفوفين وضعاف البصر</h2>
+ <p class="desc">اختر صورة تحتوي على نص لمحاولة قراءته.</p>
+ <input type="file" id="ocrFile" accept="image/*">
+ <button class="action" id="ocrButton">قراءة الصورة</button>
+ <textarea id="ocrText" placeholder="النص المستخرج سيظهر هنا"></textarea>
+ <button class="action secondary" id="ocrSpeak">🔊 قراءة النص صوتياً</button>
+ <div class="status" id="ocrStatus">جاهز.</div>
 </section>
 
-<section id="communicate" class="panel">
-<h2>💬 تواصل سريع</h2>
-<p class="muted">اكتب رسالة واعرضها بخط كبير أو اقرأها بصوت.</p>
-<textarea id="messageInput" placeholder="اكتب رسالتك هنا"></textarea>
-<button class="btn" onclick="displayMessage()">عرض الرسالة</button>
-<button class="btn alt" onclick="speak(document.getElementById('messageInput').value)">قراءة الرسالة</button>
-<div id="messageDisplay" class="bigmessage" aria-live="polite">رسالتك هتظهر هنا</div>
+<section class="panel" id="communication">
+ <h2>💬 التواصل السريع</h2>
+ <p class="desc">اكتب رسالة واعرضها للشخص أمامك بخط كبير أو اقرأها بصوت.</p>
+ <textarea id="messageInput" placeholder="اكتب رسالتك هنا"></textarea>
+ <button class="action" id="messageShow">عرض الرسالة</button>
+ <button class="action secondary" id="messageSpeak">قراءة الرسالة</button>
+ <div class="big-message" id="messageOutput">رسالتك هتظهر هنا</div>
 </section>
 
-<section id="map" class="panel">
-<h2>📍 موقعي والأماكن المهمة</h2>
-<p class="muted">حدد موقعك واحفظ أماكن على هذا الجهاز. الخريطة تحتاج إنترنت.</p>
-<button class="btn" onclick="locateMe()">تحديد موقعي GPS</button>
-<div id="mapCanvas" class="status">اضغط تحديد موقعي.</div>
-<label>اسم المكان</label>
-<input id="placeName" placeholder="مثلاً: البيت أو الوحدة الصحية">
-<button class="btn alt" onclick="savePlace()">حفظ المكان الحالي</button>
-<div id="placesList" class="status">لا توجد أماكن محفوظة بعد.</div>
+<section class="panel" id="location">
+ <h2>📍 موقعي والخريطة</h2>
+ <p class="desc">حدد موقعك باستخدام GPS وافتحه على الخريطة.</p>
+ <button class="action" id="gpsButton">تحديد موقعي</button>
+ <div class="status" id="gpsResult">لم يتم تحديد الموقع بعد.</div>
+ <input id="placeName" placeholder="اسم المكان الذي تريد حفظه">
+ <button class="action secondary" id="savePlace">حفظ المكان</button>
+ <div class="status" id="savedPlaces">لا توجد أماكن محفوظة.</div>
 </section>
 
-<section id="settings" class="panel">
-<h2>⚙️ إعدادات الوصول</h2>
-<button class="btn" onclick="document.body.classList.toggle('large')">تكبير النص</button>
-<button class="btn alt" onclick="document.body.classList.toggle('highcontrast')">تبديل التباين العالي</button>
-<p class="muted">يمكنك أيضاً استخدام TalkBack من إعدادات جهاز Android.</p>
+<section class="panel" id="settings">
+ <h2>⚙️ إعدادات الوصول</h2>
+ <button class="action" id="fontButton">تكبير أو تصغير النص</button>
+ <button class="action secondary" id="contrastButton">تبديل التباين</button>
+ <p class="desc">يمكنك تفعيل TalkBack من إعدادات إمكانية الوصول في هاتف Android.</p>
 </section>
 
-<footer>ROF AERO · إصدار تجريبي أولي</footer>
+<footer>ROF AERO © 2026</footer>
+
 </main>
 
 <nav>
-<button onclick="goHome()">⌂ الرئيسية</button>
-<button onclick="showPanel('communicate')">💬 تواصل</button>
-<button onclick="showPanel('map')">📍 الخريطة</button>
-<button onclick="showPanel('settings')">⚙️ الإعدادات</button>
+ <button id="homeButton">⌂ الرئيسية</button>
+ <button data-open="communication">💬 التواصل</button>
+ <button data-open="location">📍 موقعي</button>
+ <button data-open="settings">⚙️ الإعدادات</button>
 </nav>
 
 <script>
-let mediaStream=null,recognition=null,currentPosition=null;
+"use strict";
 
-function showPanel(id){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
-if(id==='map')renderPlaces();
+let cameraStream = null;
+let speechRecognition = null;
+let currentPosition = null;
+
+const $ = id => document.getElementById(id);
+
+function openPanel(id){
+ const panel = $(id);
+ if(!panel) return;
+
+ document.querySelectorAll(".panel").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ panel.classList.add("active");
+ $("welcome").style.display = "none";
+ $("mainCards").style.display = "none";
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function goHome(){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll(".panel").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ $("welcome").style.display = "block";
+ $("mainCards").style.display = "grid";
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-async function startCamera(){
-const status=document.getElementById('camstatus');
-try{
-mediaStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-document.getElementById('camera').srcObject=mediaStream;
-status.textContent='الكاميرا تعمل. لا يوجد تعرف آلي على معنى الإشارات بعد.';
-}catch(e){status.textContent='تعذر تشغيل الكاميرا. تأكد من الإذن واستخدام HTTPS.';}
-}
-function stopCamera(){
-if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());
-mediaStream=null;
-document.getElementById('camera').srcObject=null;
-document.getElementById('camstatus').textContent='الكاميرا متوقفة.';
-}
-function listenSpeech(){
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){alert('التعرف على الكلام غير مدعوم في هذا المتصفح. جرّب Chrome.');return;}
-recognition=new SR();
-recognition.lang='ar-EG';
-recognition.continuous=true;
-recognition.interimResults=true;
-recognition.onresult=e=>{
-let s='';
-for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';
-document.getElementById('speechText').value=s;
-};
-recognition.onerror=e=>alert('حدث خطأ في الاستماع: '+e.error);
-recognition.start();
-}
-function stopListening(){if(recognition)recognition.stop();}
-function speak(text){
-if(!text||!text.trim())return;
-if(!('speechSynthesis'in window)){alert('تحويل النص لصوت غير مدعوم.');return;}
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text);
-u.lang='ar-EG';
-speechSynthesis.speak(u);
-}
-function displayMessage(){
-document.getElementById('messageDisplay').textContent=document.getElementById('messageInput').value||'لا توجد رسالة';
-}
-async function readImage(){
-const f=document.getElementById('ocrFile').files[0];
-const st=document.getElementById('ocrStatus');
-if(!f){st.textContent='اختار صورة الأول.';return;}
-st.textContent='جاري تحميل محرك القراءة...';
-try{
-if(!window.Tesseract){
-await new Promise((res,rej)=>{
-let s=document.createElement('script');
-s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-s.onload=res;s.onerror=rej;document.head.appendChild(s);
+
+document.addEventListener("click",function(event){
+ const button = event.target.closest("[data-open]");
+ if(!button) return;
+
+ const id = button.getAttribute("data-open");
+ openPanel(id);
 });
+
+$("homeButton").addEventListener("click",goHome);
+
+async function startCamera(){
+ const status = $("cameraStatus");
+
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  status.textContent = "الكاميرا غير مدعومة. افتح التطبيق من رابط HTTPS باستخدام Chrome.";
+  return;
+ }
+
+ try{
+  cameraStream = await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"user"},
+   audio:false
+  });
+
+  $("camera").srcObject = cameraStream;
+  status.textContent = "الكاميرا تعمل بنجاح.";
+ }catch(error){
+  status.textContent = "تعذر فتح الكاميرا. راجع إذن الكاميرا في المتصفح.";
+ }
 }
-st.textContent='جاري قراءة الصورة...';
-let r=await Tesseract.recognize(f,'ara+eng');
-document.getElementById('ocrText').value=r.data.text;
-st.textContent='انتهت القراءة. راجع النص لاحتمال وجود أخطاء.';
-}catch(e){st.textContent='تعذرت القراءة. تأكد من الإنترنت وجرب صورة أوضح.';}
+
+function stopCamera(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ $("camera").srcObject=null;
+ $("cameraStatus").textContent="الكاميرا متوقفة.";
 }
+
+$("cameraStart").addEventListener("click",startCamera);
+$("cameraStop").addEventListener("click",stopCamera);
+
+function startListening(){
+ const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechAPI){
+  alert("التعرف على الكلام غير مدعوم في هذا المتصفح. جرّب Chrome.");
+  return;
+ }
+
+ try{
+  speechRecognition = new SpeechAPI();
+  speechRecognition.lang="ar-EG";
+  speechRecognition.continuous=true;
+  speechRecognition.interimResults=true;
+
+  speechRecognition.onresult = event=>{
+   let result="";
+   for(let i=0;i<event.results.length;i++){
+    result+=event.results[i][0].transcript+" ";
+   }
+   $("speechText").value=result;
+  };
+
+  speechRecognition.onerror = event=>{
+   $("speechText").value+="\nحدث خطأ: "+event.error;
+  };
+
+  speechRecognition.start();
+ }catch(error){
+  alert("تعذر بدء الاستماع. حاول مرة أخرى.");
+ }
+}
+
+function stopListening(){
+ if(speechRecognition){
+  speechRecognition.stop();
+  speechRecognition=null;
+ }
+}
+
+$("listenStart").addEventListener("click",startListening);
+$("listenStop").addEventListener("click",stopListening);
+
+function speakText(text){
+ if(!text || !text.trim()){
+  alert("اكتب النص الأول.");
+  return;
+ }
+
+ if(!window.speechSynthesis){
+  alert("تحويل النص إلى صوت غير مدعوم.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang="ar-EG";
+ speechSynthesis.speak(utterance);
+}
+
+$("speakButton").addEventListener("click",()=>{
+ speakText($("speakText").value);
+});
+
+$("ocrSpeak").addEventListener("click",()=>{
+ speakText($("ocrText").value);
+});
+
+$("messageShow").addEventListener("click",()=>{
+ $("messageOutput").textContent =
+  $("messageInput").value || "لا توجد رسالة";
+});
+
+$("messageSpeak").addEventListener("click",()=>{
+ speakText($("messageInput").value);
+});
+
+async function readImage(){
+ const file=$("ocrFile").files[0];
+
+ if(!file){
+  $("ocrStatus").textContent="اختار صورة الأول.";
+  return;
+ }
+
+ $("ocrStatus").textContent="جاري تحميل محرك القراءة...";
+
+ try{
+  if(!window.Tesseract){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    script.onload=resolve;
+    script.onerror=reject;
+    document.head.appendChild(script);
+   });
+  }
+
+  $("ocrStatus").textContent="جاري قراءة الصورة...";
+
+  const result=await Tesseract.recognize(file,"ara+eng");
+  $("ocrText").value=result.data.text;
+  $("ocrStatus").textContent="انتهت القراءة. راجع النص لاحتمال وجود أخطاء.";
+
+ }catch(error){
+  $("ocrStatus").textContent="تعذرت القراءة. تأكد من الإنترنت وجرب صورة أوضح.";
+ }
+}
+
+$("ocrButton").addEventListener("click",readImage);
+
 function locateMe(){
-const out=document.getElementById('mapCanvas');
-if(!navigator.geolocation){out.textContent='تحديد الموقع غير مدعوم.';return;}
-out.textContent='جاري تحديد الموقع...';
-navigator.geolocation.getCurrentPosition(p=>{
-currentPosition={lat:p.coords.latitude,lon:p.coords.longitude};
-out.innerHTML=`تم تحديد موقعك: ${currentPosition.lat.toFixed(6)}, ${currentPosition.lon.toFixed(6)}<br><a style="color:#38d6cb" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${currentPosition.lat}&mlon=${currentPosition.lon}#map=17/${currentPosition.lat}/${currentPosition.lon}">فتح الموقع على الخريطة</a>`;
-},()=>{out.textContent='تعذر تحديد الموقع. راجع إذن GPS.';},{enableHighAccuracy:true,timeout:15000});
+ if(!navigator.geolocation){
+  $("gpsResult").textContent="GPS غير مدعوم في المتصفح.";
+  return;
+ }
+
+ $("gpsResult").textContent="جاري تحديد موقعك...";
+
+ navigator.geolocation.getCurrentPosition(position=>{
+  currentPosition={
+   lat:position.coords.latitude,
+   lon:position.coords.longitude
+  };
+
+  const lat=currentPosition.lat;
+  const lon=currentPosition.lon;
+
+  $("gpsResult").innerHTML=
+   "تم تحديد موقعك:<br>"+
+   lat.toFixed(6)+", "+lon.toFixed(6)+
+   '<br><a target="_blank" rel="noopener" style="color:#38d6cb" href="https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=17/'+lat+'/'+lon+'">افتح موقعي على الخريطة</a>';
+
+ },()=>{
+  $("gpsResult").textContent="تعذر تحديد الموقع. فعّل إذن الموقع وGPS.";
+ },{
+  enableHighAccuracy:true,
+  timeout:15000
+ });
 }
+
+$("gpsButton").addEventListener("click",locateMe);
+
 function savePlace(){
-if(!currentPosition){alert('حدد موقعك أولاً.');return;}
-let arr=JSON.parse(localStorage.getItem('rof_places')||'[]');
-arr.push({name:document.getElementById('placeName').value||'مكان محفوظ',...currentPosition});
-localStorage.setItem('rof_places',JSON.stringify(arr));
-renderPlaces();
+ if(!currentPosition){
+  alert("حدد موقعك الأول.");
+  return;
+ }
+
+ const places=JSON.parse(localStorage.getItem("rof_aero_places")||"[]");
+
+ places.push({
+  name:$("placeName").value.trim()||"مكان محفوظ",
+  lat:currentPosition.lat,
+  lon:currentPosition.lon
+ });
+
+ localStorage.setItem("rof_aero_places",JSON.stringify(places));
+ renderPlaces();
 }
+
 function renderPlaces(){
-let arr=JSON.parse(localStorage.getItem('rof_places')||'[]');
-document.getElementById('placesList').textContent=arr.length?arr.map(x=>`📍 ${x.name} — ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}`).join('\n'):'لا توجد أماكن محفوظة بعد.';
+ const places=JSON.parse(localStorage.getItem("rof_aero_places")||"[]");
+
+ if(!places.length){
+  $("savedPlaces").textContent="لا توجد أماكن محفوظة.";
+  return;
+ }
+
+ $("savedPlaces").textContent=places.map(place=>
+  "📍 "+place.name+" — "+
+  place.lat.toFixed(5)+", "+
+  place.lon.toFixed(5)
+ ).join("\n");
 }
-if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
-window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+$("savePlace").addEventListener("click",savePlace);
+
+$("fontButton").addEventListener("click",()=>{
+ document.body.classList.toggle("large");
+});
+
+$("contrastButton").addEventListener("click",()=>{
+ document.body.classList.toggle("high-contrast");
+});
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(error=>{
+   console.log("Service Worker error:",error);
+  });
+ });
 }
+
+renderPlaces();
 </script>
+
 </body>
 </html>
