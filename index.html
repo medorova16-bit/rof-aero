@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -316,6 +315,59 @@ video{
 .contact-info strong{display:block;font-size:calc(14px * var(--font-scale))}
 .contact-info span{color:var(--muted);font-size:calc(12px * var(--font-scale));direction:ltr;display:inline-block}
 
+/* قرية المكفوف 3D والتجول الافتراضي */
+.village-wrap{
+ position:relative;border-radius:18px;overflow:hidden;
+ border:1px solid #35d9ee44;background:#0a1526;
+ height:360px;margin-bottom:12px;
+}
+#villageCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.village-hud{
+ position:absolute;top:10px;right:10px;left:10px;
+ display:flex;justify-content:space-between;align-items:flex-start;
+ gap:8px;pointer-events:none;flex-wrap:wrap;
+}
+.hud-pill{
+ background:#080d19d9;border:1px solid #35d9ee55;color:#eef7ff;
+ border-radius:99px;padding:6px 12px;font-size:11.5px;
+ backdrop-filter:blur(6px);
+}
+.village-fallback{
+ display:none;position:absolute;inset:0;place-items:center;
+ text-align:center;padding:18px;color:var(--muted);font-size:13px;
+}
+.route-steps{
+ display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;
+}
+.route-step{
+ background:#173354;color:#e6f6ff;border:1px solid #35d9ee44;
+ border-radius:99px;padding:5px 11px;font-size:12px;
+}
+body.high-contrast .village-wrap{border:2px solid #ffe600 !important}
+body.high-contrast .hud-pill,
+body.high-contrast .route-step{
+ background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important;
+}
+
+/* شريط أمان العصا البيضاء ورادار الأماكن القريبة */
+.safety-banner{
+ padding:12px 15px;border-radius:15px;
+ background:#2b220d;border:1px solid #ffcb6b66;
+ color:#ffe7ad;font-size:calc(12.5px * var(--font-scale));
+ line-height:1.8;margin-bottom:14px;
+}
+.nearby-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.nearby-card{
+ background:var(--surface-2);border:1px solid #ffffff16;
+ border-radius:14px;padding:12px;
+ display:flex;flex-direction:column;gap:8px;
+}
+.nearby-meta{color:var(--cyan);font-size:calc(12px * var(--font-scale))}
+body.high-contrast .safety-banner,
+body.high-contrast .nearby-card{
+ background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important;
+}
+
 /* بوت المشي الصوتي والأماكن المحفوظة */
 .bot-box{
  background:linear-gradient(145deg,#12243d,#111d30);
@@ -504,6 +556,10 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🆘</div>
    <h3>طلب المساعدة</h3><p>جهات طوارئ محفوظة ورسالة SOS.</p>
   </button>
+  <button class="card" type="button" data-page="village" aria-label="تجول افتراضي داخل قرية المكفوف 3D">
+   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🏘️</div>
+   <h3>قرية المكفوف 3D</h3><p>تجول افتراضي ورسم خط السير ثلاثي الأبعاد.</p>
+  </button>
   <button class="card" type="button" data-page="settings" aria-label="الإعدادات">
    <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">⚙️</div>
    <h3>الإعدادات</h3><p>التباين العالي والخط وتثبيت التطبيق.</p>
@@ -685,6 +741,28 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <section class="page" id="map" aria-label="قسم الخريطة والتنقل">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>🗺️ الخريطة والتنقل الصوتي للمكفوفين</h2><p>تحديد الموقع، التوجيه الصوتي نحو وجهتك المحفوظة، وحساب المسافة والاتجاه بالبوصلة.</p></div>
+ <div class="safety-banner" role="note">
+  🦯 <strong>تنبيه أمان مع العصا البيضاء:</strong> هذه الخريطة والتنبيهات الصوتية هي <strong>مساعد إضافي فقط</strong> وليست بديلاً عن العصا البيضاء أو المرافق، لأن دقة GPS تتراوح عادة بين 5 و15 متراً ولا تكشف العوائق الأرضية.
+ </div>
+
+ <div class="box">
+  <h3>📡 رادار الأماكن القريبة حولك (أي بلد — OpenStreetMap)</h3>
+  <p class="note" style="margin-top:0">يكتشف تلقائياً المساجد، الكنائس، الصيدليات، السوبر ماركت، المستشفيات، المخابز، والمطاعم القريبة من موقعك الحالي وينطقها بالترتيب.</p>
+  <div class="grid-2">
+   <select class="field" id="nearbyRadius" aria-label="نطاق البحث">
+    <option value="100">نطاق 100 متر (أقرب المعالم)</option>
+    <option value="200" selected>نطاق 200 متر (موصى به للمشي)</option>
+    <option value="350">نطاق 350 متر</option>
+    <option value="500">نطاق 500 متر</option>
+   </select>
+   <button class="action" type="button" id="scanNearbyBtn" style="justify-content:center">📡 اكتشف الأماكن حولي الآن</button>
+  </div>
+  <div class="btn-row" style="margin-top:6px">
+   <button class="action secondary" type="button" id="speakNearbyBtn">📢 اقرأ الأماكن بالترتيب</button>
+  </div>
+  <div class="result" id="nearbyStatus" aria-live="polite">اضغط «اكتشف الأماكن حولي الآن» لجلب المعالم القريبة من موقعك في أي بلد.</div>
+  <div class="nearby-list" id="nearbyPlacesList"></div>
+ </div>
  <div class="box">
   <h3>🧭 التوجيه الصوتي للمكفوفين (نقطة العودة / وجهة)</h3>
   <div class="grid-2">
@@ -712,7 +790,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  </div>
  <div class="box bot-box">
   <h3>🤖 بوت المشي الصوتي للمكفوف</h3>
-  <p class="note" style="margin-top:0">تحدث أو اكتب اسم المكان مثل: «خدني البيت»، «أين الصيدلية»، «أقرب مكان»، «المسافة كام»، أو «أوقف».</p>
+  <p class="note" style="margin-top:0">تحدث أو اكتب مثل: «حواليا إيه»، «خدني البيت»، «أقرب مكان»، «المسافة كام»، أو «أوقف».</p>
   <div class="bot-chat" id="botChat" aria-live="polite">
    <div class="bot-msg bot">أهلاً بك! أنا مساعد المشي الصوتي. أضف أسماء أماكنك بالأسفل ثم قل لي أين تريد الذهاب وسأرشدك صوتياً خطوة بخطوة.</div>
   </div>
@@ -744,6 +822,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 
  <div class="box">
   <h3>الخريطة المرئية</h3>
+  <div class="btn-row" style="margin-bottom:10px"><button class="action" type="button" data-page="village">🏘️ فتح التجول الافتراضي (قرية المكفوف 3D)</button></div>
   <div class="btn-row">
    <button class="action" type="button" data-location>📍 تحديد موقعي</button>
    <button class="action secondary" type="button" id="openMap">فتح في خرائط Google</button>
@@ -780,6 +859,71 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  </div>
 
  <p class="note">هذه الميزة لا تتصل تلقائياً بخدمات الطوارئ. في الخطر الفوري اتصل بالطوارئ المحلية مباشرة.</p>
+</section>
+
+<!-- قرية المكفوف 3D -->
+<section class="page" id="village" aria-label="تجول افتراضي داخل قرية المكفوف ثلاثية الأبعاد">
+ <button class="back" type="button" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🏘️ قرية المكفوف 3D — تجول افتراضي</h2><p>ارسم خط السير بنفسك بالنقر على أرض القرية أو باختيار المعالم، ثم ابدأ التجول الافتراضي بصوت إرشادي للمكفوف.</p></div>
+
+ <div class="box">
+  <div class="village-wrap">
+   <canvas id="villageCanvas"></canvas>
+   <div class="village-hud">
+    <span class="hud-pill" id="villageModeBadge">الوضع: ✏️ رسم خط السير</span>
+    <span class="hud-pill" id="villageStepBadge">نقاط المسار: 0</span>
+   </div>
+   <div class="village-fallback" id="villageFallback">تعذر تحميل مكتبة Three.js ثلاثية الأبعاد. تأكد من اتصالك بالإنترنت.</div>
+  </div>
+
+  <div class="chips" role="tablist" aria-label="أوضاع التفاعل مع القرية">
+   <button class="chip active" type="button" data-vmode="draw">✏️ رسم خط السير</button>
+   <button class="chip" type="button" data-vmode="add">➕ إضافة مكان بالخريطة</button>
+   <button class="chip" type="button" data-vmode="orbit">🔄 تدوير واستعراض</button>
+  </div>
+
+  <div id="villageAddPanel" style="display:none;margin-bottom:10px">
+   <div class="grid-2">
+    <input class="field" type="text" id="vPlaceName" placeholder="اسم المكان الجديد (مثال: بقالة عم حسن)">
+    <select class="field" id="vPlaceType" aria-label="نوع المبنى">
+     <option value="house">🏠 بيت / مبنى</option>
+     <option value="mosque">🕌 مسجد</option>
+     <option value="church">⛪ كنيسة</option>
+     <option value="market">🛒 سوبر ماركت</option>
+     <option value="pharmacy">💊 صيدلية</option>
+     <option value="hospital">🏥 مستشفى</option>
+     <option value="bus">🚌 محطة</option>
+    </select>
+   </div>
+   <p class="note" style="margin-top:0">اختر الاسم والنوع ثم اضغط على أي مكان على أرض القرية 3D لوضعه مباشرة.</p>
+  </div>
+
+  <div class="btn-row">
+   <button class="action" type="button" id="vStartWalk">🚶 بدء التجول الصوتي</button>
+   <button class="action secondary" type="button" id="vPauseWalk">⏸ إيقاف مؤقت</button>
+   <button class="action secondary" type="button" id="vToggleCam">👁️ منظور: علوي 3D</button>
+   <button class="action secondary" type="button" id="vUndoPoint">↩ تراجع</button>
+   <button class="action danger" type="button" id="vClearRoute">مسح المسار</button>
+  </div>
+
+  <div class="grid-2" style="margin-top:10px">
+   <select class="field" id="vWalkSpeed" aria-label="سرعة المشي الافتراضي" style="margin:0">
+    <option value="0.03">سرعة المشي: بطيئة (مناسبة للمكفوف)</option>
+    <option value="0.06" selected>سرعة المشي: متوسطة</option>
+    <option value="0.11">سرعة المشي: سريعة</option>
+   </select>
+   <button class="action secondary" type="button" id="vSaveRoute" style="justify-content:center">💾 حفظ خط السير والمباني</button>
+  </div>
+
+  <div class="result" id="villageOutput" aria-live="assertive">اضغط على أي مكان في القرية أو اختر من أزرار المعالم بالأسفل لرسم خط السير.</div>
+  <div class="route-steps" id="villageRouteSteps"></div>
+ </div>
+
+ <div class="box">
+  <h3>أضف معلماً سريعاً لخط السير</h3>
+  <p class="note" style="margin-top:0">اضغط على اسم أي مكان لإضافته فوراً كمحطة جديدة في خط السير:</p>
+  <div class="chips" id="villageLandmarkChips"></div>
+ </div>
 </section>
 
 <!-- الإعدادات -->
@@ -924,6 +1068,7 @@ function openPage(id) {
  if (!target) return;
  const leavingLive = currentPageId === "live" && id !== "live";
  if (leavingLive) pauseAvatarLoop();
+ if (currentPageId === "village" && id !== "village") pauseVillageLoop();
 
  pages.forEach(p => p.classList.remove("active"));
  target.classList.add("active");
@@ -938,6 +1083,11 @@ function openPage(id) {
    pendingAvatarWave = false;
    animateAvatar();
   }
+ }
+ if (id === "village") {
+  initVillage();
+  resizeVillage();
+  startVillageLoop();
  }
 }
 
@@ -1555,6 +1705,144 @@ function renderSavedPlaces() {
    savedPlaces = savedPlaces.filter(x => x.id !== p.id);
    persistPlaces();
    renderSavedPlaces();
+/* ====== رادار الأماكن القريبة عبر OpenStreetMap (Overpass API) ====== */
+let nearbyPlaces = [];
+
+function classifyOsmPlace(tags) {
+ if (!tags) return null;
+ if (tags.amenity === "place_of_worship") {
+  if (tags.religion === "christian") return { icon: "⛪", label: "كنيسة" };
+  if (tags.religion === "muslim") return { icon: "🕌", label: "مسجد" };
+  return { icon: "🛐", label: "دار عبادة" };
+ }
+ if (tags.building === "church") return { icon: "⛪", label: "كنيسة" };
+ if (tags.building === "mosque") return { icon: "🕌", label: "مسجد" };
+ if (tags.amenity === "pharmacy") return { icon: "💊", label: "صيدلية" };
+ if (tags.amenity === "hospital" || tags.amenity === "clinic" || tags.healthcare === "hospital") return { icon: "🏥", label: "مستشفى / عيادة" };
+ if (["supermarket", "convenience", "grocery", "greengrocer"].includes(tags.shop)) return { icon: "🛒", label: "سوبر ماركت / بقالة" };
+ if (tags.shop === "bakery") return { icon: "🥖", label: "مخبز" };
+ if (["restaurant", "fast_food", "cafe"].includes(tags.amenity)) return { icon: "🍽️", label: "مطعم / كافيه" };
+ if (tags.amenity === "bank" || tags.amenity === "atm") return { icon: "🏦", label: "بنك / صراف" };
+ if (tags.amenity === "school" || tags.amenity === "university") return { icon: "🏫", label: "مدرسة / جامعة" };
+ if (tags.amenity === "fuel") return { icon: "⛽", label: "محطة وقود" };
+ if (tags.highway === "bus_stop" || tags.amenity === "bus_station") return { icon: "🚌", label: "محطة أتوبيس" };
+ return null;
+}
+
+function buildNearbySummaryText(items) {
+ if (!items.length) return "لم يتم العثور على معالم مسجلة في هذا النطاق. جرّب زيادة المسافة.";
+ const top = items.slice(0, 5).map(p =>
+  p.label + " " + (p.name !== p.label ? p.name + " " : "") + "على بُعد " + formatDistanceAr(p.dist) + " باتجاه " + p.dir
+ );
+ return "بالقرب منك: " + top.join("، ثم ") + ". تذكير: استخدم العصا البيضاء أثناء المشي.";
+}
+
+function renderNearbyPlaces() {
+ const list = document.getElementById("nearbyPlacesList");
+ if (!list) return;
+ list.innerHTML = "";
+ nearbyPlaces.slice(0, 12).forEach(p => {
+  const card = document.createElement("div");
+  card.className = "nearby-card";
+  card.innerHTML =
+   '<div class="place-head"><strong></strong><span class="nearby-meta"></span></div>' +
+   '<div class="btn-row">' +
+   '<button class="action" type="button" data-nact="go">🧭 امشِ إليه</button>' +
+   '<button class="action secondary" type="button" data-nact="save">💾 حفظ في أماكني</button>' +
+   '</div>';
+  card.querySelector("strong").textContent = p.icon + " " + p.name;
+  card.querySelector(".nearby-meta").textContent = formatDistanceAr(p.dist) + " • " + p.dir;
+  card.querySelector('[data-nact="go"]').addEventListener("click", () => {
+   startWalkToPlace({ name: p.name, lat: p.lat, lon: p.lon, note: p.label + " مكتشف من الخريطة" });
+  });
+  card.querySelector('[data-nact="save"]').addEventListener("click", () => {
+   const exists = savedPlaces.some(x => x.name === p.name && haversineMeters(x.lat, x.lon, p.lat, p.lon) < 20);
+   if (exists) {
+    showToast("هذا المكان محفوظ بالفعل في قائمتك.");
+    return;
+   }
+   savedPlaces.unshift({ id: "p_" + Date.now(), name: p.name, note: p.label, lat: p.lat, lon: p.lon });
+   persistPlaces();
+   renderSavedPlaces();
+   showToast("تم حفظ «" + p.name + "» في أماكنك.", "success");
+  });
+  list.appendChild(card);
+ });
+}
+
+async function scanNearbyPlaces(autoSpeak = true) {
+ const status = document.getElementById("nearbyStatus");
+ const radius = Number(document.getElementById("nearbyRadius").value) || 200;
+ status.textContent = "جارٍ تحديد موقعك وجلب الأماكن القريبة...";
+
+ locate(async (pos) => {
+  const myLat = pos.coords.latitude;
+  const myLon = pos.coords.longitude;
+  const query =
+   "[out:json][timeout:12];(" +
+   'node["amenity"~"place_of_worship|pharmacy|hospital|clinic|restaurant|fast_food|cafe|bank|atm|school|university|fuel|bus_station"](around:' + radius + "," + myLat + "," + myLon + ");" +
+   'node["shop"~"supermarket|convenience|grocery|greengrocer|bakery"](around:' + radius + "," + myLat + "," + myLon + ");" +
+   'node["highway"="bus_stop"](around:' + radius + "," + myLat + "," + myLon + ");" +
+   'way["amenity"~"place_of_worship|pharmacy|hospital|clinic|school|university"](around:' + radius + "," + myLat + "," + myLon + ");" +
+   ");out center 40;";
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 14000);
+
+  try {
+   const res = await fetch("https://overpass-api.de/api/interpreter", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: "data=" + encodeURIComponent(query),
+    signal: controller.signal
+   });
+   clearTimeout(timer);
+   if (!res.ok) throw new Error("HTTP " + res.status);
+   const data = await res.json();
+   const elements = Array.isArray(data.elements) ? data.elements : [];
+
+   const seen = new Set();
+   nearbyPlaces = [];
+   elements.forEach(el => {
+    const pLat = typeof el.lat === "number" ? el.lat : (el.center ? el.center.lat : null);
+    const pLon = typeof el.lon === "number" ? el.lon : (el.center ? el.center.lon : null);
+    if (pLat === null || pLon === null) return;
+    const cat = classifyOsmPlace(el.tags);
+    if (!cat) return;
+    const name = (el.tags && (el.tags["name:ar"] || el.tags.name)) ? (el.tags["name:ar"] || el.tags.name) : cat.label;
+    const key = name + "|" + pLat.toFixed(4) + "|" + pLon.toFixed(4);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const dist = haversineMeters(myLat, myLon, pLat, pLon);
+    const dir = compassArabic(bearingDeg(myLat, myLon, pLat, pLon));
+    nearbyPlaces.push({ icon: cat.icon, label: cat.label, name, lat: pLat, lon: pLon, dist, dir });
+   });
+
+   nearbyPlaces.sort((a, b) => a.dist - b.dist);
+   const summary = buildNearbySummaryText(nearbyPlaces);
+   status.textContent = summary;
+   renderNearbyPlaces();
+   if (autoSpeak) {
+    appendBotMsg(summary, "bot", true);
+   }
+  } catch (err) {
+   clearTimeout(timer);
+   const msg = "تعذر الاتصال بخدمة الخرائط العالمية (OpenStreetMap) حالياً. تأكد من الإنترنت أو جرّب بعد لحظات.";
+   status.textContent = msg;
+   showToast(msg, "error");
+   if (autoSpeak) speak(msg);
+  }
+ });
+}
+
+document.getElementById("scanNearbyBtn").addEventListener("click", () => scanNearbyPlaces(true));
+document.getElementById("speakNearbyBtn").addEventListener("click", () => {
+ const summary = buildNearbySummaryText(nearbyPlaces);
+ document.getElementById("nearbyStatus").textContent = summary;
+ speak(summary);
+});
+
+
    showToast("تم حذف المكان: " + p.name);
   });
   list.appendChild(card);
@@ -1664,6 +1952,12 @@ function handleBotQuery(rawText) {
    updateNetworkBadge();
   }
   appendBotMsg("تم إيقاف التوجيه الصوتي. قل اسم أي مكان عندما تريد المتابعة.", "bot", true);
+  return;
+ }
+
+ if (lower.includes("حواليا") || lower.includes("حولي") || lower.includes("جنبي") || lower.includes("قريبه") || lower.includes("قريبة") || lower.includes("معالم")) {
+  appendBotMsg("جارٍ فحص الأماكن القريبة من موقعك مع تذكيرك باستخدام العصا البيضاء.", "bot", true);
+  scanNearbyPlaces(true);
   return;
  }
 
@@ -2150,7 +2444,474 @@ document.getElementById("motionToggle").addEventListener("change", (e) => {
  showToast(on ? "تم تقليل الحركة." : "تم تفعيل الحركة الطبيعية.");
 });
 
-document.getElementById("fontPlus").addEventListener("click", () => { fontSize = Math.min(24, fontSize + 2); applyFont(); });
+document.getElementById("fontPlus").addEventListener("click", () => { fontSize = Math.min(24, fontSize + 2); /* ====== قرية المكفوف 3D — التجول الافتراضي ورسم خط السير ====== */
+const VILLAGE_PLACES_KEY = "rof_aero_village_places";
+const VILLAGE_ROUTE_KEY = "rof_aero_village_route";
+
+const DEFAULT_VILLAGE_PLACES = [
+ { id: "vp_home", name: "البيت", type: "house", x: -11, z: 10 },
+ { id: "vp_mosque", name: "المسجد", type: "mosque", x: -8, z: -6 },
+ { id: "vp_church", name: "الكنيسة", type: "church", x: 9, z: -7 },
+ { id: "vp_market", name: "السوبر ماركت", type: "market", x: 0, z: 6 },
+ { id: "vp_pharmacy", name: "الصيدلية", type: "pharmacy", x: 10, z: 5 },
+ { id: "vp_hospital", name: "المستشفى", type: "hospital", x: 0, z: -13 },
+ { id: "vp_bus", name: "محطة الأتوبيس", type: "bus", x: -12, z: 0 }
+];
+
+let villagePlaces = DEFAULT_VILLAGE_PLACES.map(p => ({ ...p }));
+let villageRoute = []; // [{ x, z, label }]
+let vRenderer = null, vScene = null, vCamera = null, vGround = null;
+let vBuildingsGroup = null, vRouteGroup = null, vWalkerMesh = null;
+let vRafId = null, vMode = "draw", vFirstPerson = false;
+let vWalking = false, vWalkSegIdx = 0, vWalkT = 0, vLastAnnouncedIdx = -1;
+let vOrbitAngle = 0.6, vOrbitDragging = false, vLastPointerX = 0;
+
+try {
+ const sp = JSON.parse(localStorage.getItem(VILLAGE_PLACES_KEY) || "null");
+ if (Array.isArray(sp) && sp.length) villagePlaces = sp;
+ const sr = JSON.parse(localStorage.getItem(VILLAGE_ROUTE_KEY) || "null");
+ if (Array.isArray(sr)) villageRoute = sr;
+} catch (e) {}
+
+function createVillageBuildingMesh(place) {
+ const T = THREE;
+ const g = new T.Group();
+ g.position.set(place.x, 0, place.z);
+
+ const palette = {
+  house: 0xe69f5c,
+  mosque: 0x38b28d,
+  church: 0xc29b61,
+  market: 0x3596ee,
+  pharmacy: 0x2ecc71,
+  hospital: 0xe85d6b,
+  bus: 0xffcb6b
+ };
+ const color = palette[place.type] || 0x8fa8c8;
+ const baseMat = new T.MeshStandardMaterial({ color, roughness: 0.6 });
+ const whiteMat = new T.MeshStandardMaterial({ color: 0xf4f7ff, roughness: 0.5 });
+
+ if (place.type === "mosque") {
+  const base = new T.Mesh(new T.BoxGeometry(3.2, 2.2, 3.2), whiteMat);
+  base.position.y = 1.1; g.add(base);
+  const dome = new T.Mesh(new T.SphereGeometry(1.15, 20, 16, 0, Math.PI * 2, 0, Math.PI / 2), baseMat);
+  dome.position.y = 2.2; g.add(dome);
+  const minaret = new T.Mesh(new T.CylinderGeometry(0.22, 0.28, 5, 14), whiteMat);
+  minaret.position.set(1.5, 2.5, -1.2); g.add(minaret);
+  const spire = new T.Mesh(new T.ConeGeometry(0.32, 0.9, 12), baseMat);
+  spire.position.set(1.5, 5.4, -1.2); g.add(spire);
+ } else if (place.type === "church") {
+  const base = new T.Mesh(new T.BoxGeometry(3.2, 2.4, 3.6), whiteMat);
+  base.position.y = 1.2; g.add(base);
+  const roof = new T.Mesh(new T.ConeGeometry(2.5, 1.4, 4), baseMat);
+  roof.position.y = 3.1; roof.rotation.y = Math.PI / 4; g.add(roof);
+  const tower = new T.Mesh(new T.BoxGeometry(1, 4.6, 1), whiteMat);
+  tower.position.set(0, 2.3, 1.5); g.add(tower);
+  const cap = new T.Mesh(new T.ConeGeometry(0.85, 1.2, 4), baseMat);
+  cap.position.set(0, 5.2, 1.5); cap.rotation.y = Math.PI / 4; g.add(cap);
+ } else if (place.type === "hospital") {
+  const base = new T.Mesh(new T.BoxGeometry(4.2, 3.2, 3), whiteMat);
+  base.position.y = 1.6; g.add(base);
+  const stripe = new T.Mesh(new T.BoxGeometry(4.3, 0.45, 3.1), baseMat);
+  stripe.position.y = 2.6; g.add(stripe);
+ } else if (place.type === "bus") {
+  const post1 = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 1.8, 10), whiteMat);
+  post1.position.set(-1, 0.9, 0); g.add(post1);
+  const post2 = post1.clone(); post2.position.set(1, 0.9, 0); g.add(post2);
+  const roof = new T.Mesh(new T.BoxGeometry(2.6, 0.22, 1.4), baseMat);
+  roof.position.y = 1.9; g.add(roof);
+ } else {
+  const h = place.type === "market" ? 2.4 : 2.1;
+  const w = place.type === "market" ? 3.5 : 2.8;
+  const body = new T.Mesh(new T.BoxGeometry(w, h, 2.8), baseMat);
+  body.position.y = h / 2; g.add(body);
+  const roof = new T.Mesh(new T.BoxGeometry(w + 0.3, 0.28, 3.1), whiteMat);
+  roof.position.y = h + 0.14; g.add(roof);
+ }
+
+ // لافتة نصية عائمة فوق المبنى
+ const lc = document.createElement("canvas");
+ lc.width = 256; lc.height = 64;
+ const lctx = lc.getContext("2d");
+ lctx.fillStyle = "rgba(8,13,25,0.88)";
+ lctx.strokeStyle = "#35d9ee";
+ lctx.lineWidth = 4;
+ lctx.beginPath();
+ if (lctx.roundRect) lctx.roundRect(6, 6, 244, 52, 16);
+ else lctx.rect(6, 6, 244, 52);
+ lctx.fill(); lctx.stroke();
+ lctx.fillStyle = "#ffffff";
+ lctx.font = "bold 28px Tahoma, Arial";
+ lctx.textAlign = "center";
+ lctx.textBaseline = "middle";
+ lctx.fillText(place.name, 128, 33);
+ const tex = new T.CanvasTexture(lc);
+ const sprite = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true }));
+ sprite.position.set(0, place.type === "mosque" || place.type === "church" ? 6.6 : 4.2, 0);
+ sprite.scale.set(4.6, 1.15, 1);
+ g.add(sprite);
+
+ return g;
+}
+
+function rebuildVillageBuildings() {
+ if (!vBuildingsGroup || !window.THREE) return;
+ while (vBuildingsGroup.children.length) vBuildingsGroup.remove(vBuildingsGroup.children[0]);
+ villagePlaces.forEach(p => vBuildingsGroup.add(createVillageBuildingMesh(p)));
+ renderVillageChips();
+}
+
+function rebuildVillageRouteMesh() {
+ if (!vRouteGroup || !window.THREE) return;
+ const T = THREE;
+ while (vRouteGroup.children.length) vRouteGroup.remove(vRouteGroup.children[0]);
+
+ const stepBadge = document.getElementById("villageStepBadge");
+ if (stepBadge) stepBadge.textContent = "نقاط المسار: " + villageRoute.length;
+
+ const stepsEl = document.getElementById("villageRouteSteps");
+ if (stepsEl) {
+  stepsEl.innerHTML = "";
+  villageRoute.forEach((pt, idx) => {
+   const sp = document.createElement("span");
+   sp.className = "route-step";
+   sp.textContent = (idx + 1) + ". " + (pt.label || "نقطة");
+   stepsEl.appendChild(sp);
+  });
+ }
+
+ villageRoute.forEach((pt, idx) => {
+  const marker = new T.Mesh(
+   new T.SphereGeometry(0.45, 16, 12),
+   new T.MeshStandardMaterial({
+    color: idx === 0 ? 0x60e8b3 : idx === villageRoute.length - 1 ? 0xff6b7a : 0x35d9ee,
+    emissive: idx === 0 ? 0x104028 : 0x0a3544
+   })
+  );
+  marker.position.set(pt.x, 0.45, pt.z);
+  vRouteGroup.add(marker);
+ });
+
+ if (villageRoute.length >= 2) {
+  const pts = villageRoute.map(p => new T.Vector3(p.x, 0.35, p.z));
+  const curve = new T.CatmullRomCurve3(pts, false, "catmullrom", 0.25);
+  const tube = new T.Mesh(
+   new T.TubeGeometry(curve, villageRoute.length * 14, 0.22, 8, false),
+   new T.MeshStandardMaterial({ color: 0x35d9ee, emissive: 0x126b7a, roughness: 0.3 })
+  );
+  vRouteGroup.add(tube);
+ }
+
+ if (vWalkerMesh && villageRoute.length > 0 && !vWalking) {
+  vWalkerMesh.position.set(villageRoute[0].x, 0.9, villageRoute[0].z);
+  vWalkerMesh.visible = true;
+ }
+}
+
+function renderVillageChips() {
+ const wrap = document.getElementById("villageLandmarkChips");
+ if (!wrap) return;
+ wrap.innerHTML = "";
+ villagePlaces.forEach(p => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chip";
+  btn.textContent = "+ " + p.name;
+  btn.addEventListener("click", () => {
+   addVillageWaypoint(p.x, p.z, p.name);
+   showToast("تمت إضافة «" + p.name + "» لخط السير.", "success");
+  });
+  wrap.appendChild(btn);
+ });
+}
+
+function addVillageWaypoint(x, z, customLabel) {
+ let label = customLabel || "";
+ if (!label) {
+  let nearest = null, minD = 4.2;
+  villagePlaces.forEach(p => {
+   const d = Math.hypot(p.x - x, p.z - z);
+   if (d < minD) { minD = d; nearest = p; }
+  });
+  label = nearest ? ("قرب " + nearest.name) : ("نقطة " + (villageRoute.length + 1));
+ }
+ villageRoute.push({ x: Number(x.toFixed(2)), z: Number(z.toFixed(2)), label });
+ rebuildVillageRouteMesh();
+ document.getElementById("villageOutput").textContent =
+  "تمت إضافة «" + label + "» إلى خط السير (" + villageRoute.length + " محطات).";
+}
+
+function initVillage() {
+ if (vRenderer) return;
+ const canvas = document.getElementById("villageCanvas");
+ const fallback = document.getElementById("villageFallback");
+ if (!canvas) return;
+ if (!window.THREE) {
+  if (fallback) fallback.style.display = "grid";
+  return;
+ }
+ if (fallback) fallback.style.display = "none";
+
+ const T = THREE;
+ vScene = new T.Scene();
+ vScene.background = new T.Color(0x0b1628);
+ vScene.fog = new T.Fog(0x0b1628, 35, 80);
+
+ vCamera = new T.PerspectiveCamera(48, 1.5, 0.1, 150);
+ vCamera.position.set(20, 22, 24);
+ vCamera.lookAt(0, 0, 0);
+
+ vRenderer = new T.WebGLRenderer({ canvas, antialias: true });
+ vRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+ vScene.add(new T.AmbientLight(0xffffff, 0.9));
+ const sun = new T.DirectionalLight(0xffffff, 1.3);
+ sun.position.set(16, 32, 18);
+ vScene.add(sun);
+
+ // أرضية القرية + شبكة خفيفة + طرق رئيسية
+ vGround = new T.Mesh(
+  new T.PlaneGeometry(46, 46),
+  new T.MeshStandardMaterial({ color: 0x16293d, roughness: 0.95 })
+ );
+ vGround.rotation.x = -Math.PI / 2;
+ vScene.add(vGround);
+
+ const grid = new T.GridHelper(46, 23, 0x2a4d6f, 0x1d354f);
+ grid.position.y = 0.02;
+ vScene.add(grid);
+
+ const roadMat = new T.MeshStandardMaterial({ color: 0x283649, roughness: 0.9 });
+ const roadX = new T.Mesh(new T.PlaneGeometry(44, 3.6), roadMat);
+ roadX.rotation.x = -Math.PI / 2; roadX.position.y = 0.04; vScene.add(roadX);
+ const roadZ = new T.Mesh(new T.PlaneGeometry(3.6, 44), roadMat);
+ roadZ.rotation.x = -Math.PI / 2; roadZ.position.y = 0.04; vScene.add(roadZ);
+
+ // أشجار زينة في الحديقة
+ const treePositions = [[-5, 11], [5, 11], [-16, -9], [16, -11], [15, 12], [-15, 13]];
+ treePositions.forEach(([tx, tz]) => {
+  const trunk = new T.Mesh(new T.CylinderGeometry(0.18, 0.24, 1.2, 8), new T.MeshStandardMaterial({ color: 0x6b4f35 }));
+  trunk.position.set(tx, 0.6, tz); vScene.add(trunk);
+  const crown = new T.Mesh(new T.ConeGeometry(1.1, 2.5, 10), new T.MeshStandardMaterial({ color: 0x2d8a64 }));
+  crown.position.set(tx, 2.2, tz); vScene.add(crown);
+ });
+
+ vBuildingsGroup = new T.Group();
+ vRouteGroup = new T.Group();
+ vScene.add(vBuildingsGroup);
+ vScene.add(vRouteGroup);
+
+ // شخصية المكفوف بالعصا البيضاء
+ const walker = new T.Group();
+ const body = new T.Mesh(new T.CylinderGeometry(0.32, 0.42, 1.3, 14), new T.MeshStandardMaterial({ color: 0x587bff }));
+ body.position.y = 0; walker.add(body);
+ const head = new T.Mesh(new T.SphereGeometry(0.36, 16, 12), new T.MeshStandardMaterial({ color: 0xdca982 }));
+ head.position.y = 0.95; walker.add(head);
+ const cane = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.5, 8), new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0x444444 }));
+ cane.position.set(0.3, -0.35, 0.75); cane.rotation.x = Math.PI / 3; walker.add(cane);
+ walker.visible = false;
+ vWalkerMesh = walker;
+ vScene.add(walker);
+
+ rebuildVillageBuildings();
+ rebuildVillageRouteMesh();
+
+ // التفاعل مع أرضية القرية (رسم مسار / إضافة مبنى / تدوير)
+ const raycaster = new T.Raycaster();
+ const pointer = new T.Vector2();
+
+ canvas.addEventListener("pointerdown", (e) => {
+  if (vMode === "orbit") {
+   vOrbitDragging = true;
+   vLastPointerX = e.clientX;
+   return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, vCamera);
+  const hits = raycaster.intersectObject(vGround);
+  if (!hits.length) return;
+  const pt = hits[0].point;
+
+  if (vMode === "draw") {
+   addVillageWaypoint(pt.x, pt.z);
+  } else if (vMode === "add") {
+   const name = (document.getElementById("vPlaceName").value || "").trim();
+   const type = document.getElementById("vPlaceType").value;
+   if (!name) {
+    showToast("اكتب اسم المكان الجديد أولاً.", "error");
+    return;
+   }
+   villagePlaces.push({ id: "vp_" + Date.now(), name, type, x: Number(pt.x.toFixed(1)), z: Number(pt.z.toFixed(1)) });
+   document.getElementById("vPlaceName").value = "";
+   rebuildVillageBuildings();
+   showToast("تمت إضافة المبنى «" + name + "» على خريطة القرية.", "success");
+   speak("تمت إضافة " + name + " إلى القرية");
+  }
+ });
+
+ window.addEventListener("pointermove", (e) => {
+  if (!vOrbitDragging) return;
+  vOrbitAngle -= (e.clientX - vLastPointerX) * 0.008;
+  vLastPointerX = e.clientX;
+ });
+ window.addEventListener("pointerup", () => { vOrbitDragging = false; });
+ window.addEventListener("resize", resizeVillage);
+}
+
+function resizeVillage() {
+ if (!vRenderer || !vCamera) return;
+ const canvas = vRenderer.domElement;
+ const parent = canvas.parentElement;
+ const w = Math.max((parent ? parent.clientWidth : canvas.clientWidth) || 320, 240);
+ const h = Math.max((parent ? parent.clientHeight : 360) || 360, 280);
+ vRenderer.setSize(w, h, false);
+ vCamera.aspect = w / h;
+ vCamera.updateProjectionMatrix();
+}
+
+function drawVillage() {
+ if (currentPageId !== "village" || !vRenderer) {
+  vRafId = null;
+  return;
+ }
+ vRafId = requestAnimationFrame(drawVillage);
+
+ if (vWalking && villageRoute.length >= 2) {
+  const speed = parseFloat(document.getElementById("vWalkSpeed").value) || 0.06;
+  const a = villageRoute[vWalkSegIdx];
+  const b = villageRoute[vWalkSegIdx + 1];
+  const segLen = Math.max(Math.hypot(b.x - a.x, b.z - a.z), 0.1);
+  vWalkT += (speed * 2.5) / segLen;
+
+  if (vWalkT >= 1) {
+   vWalkSegIdx++;
+   vWalkT = 0;
+   if (vWalkSegIdx >= villageRoute.length - 1) {
+    vWalking = false;
+    const endPt = villageRoute[villageRoute.length - 1];
+    vWalkerMesh.position.set(endPt.x, 0.9, endPt.z);
+    const doneMsg = "لقد وصلت إلى نهاية المسار: " + endPt.label + ". تذكير: استخدم العصا البيضاء دائماً.";
+    document.getElementById("villageOutput").textContent = doneMsg;
+    speak(doneMsg);
+   } else {
+    const reached = villageRoute[vWalkSegIdx];
+    const next = villageRoute[vWalkSegIdx + 1];
+    const msg = "وصلت إلى " + reached.label + ". اتجه الآن نحو " + next.label + ".";
+    document.getElementById("villageOutput").textContent = msg;
+    speak(msg);
+   }
+  } else {
+   const px = a.x + (b.x - a.x) * vWalkT;
+   const pz = a.z + (b.z - a.z) * vWalkT;
+   vWalkerMesh.position.set(px, 0.9, pz);
+   vWalkerMesh.visible = true;
+   vWalkerMesh.lookAt(b.x, 0.9, b.z);
+
+   if (vLastAnnouncedIdx !== vWalkSegIdx) {
+    vLastAnnouncedIdx = vWalkSegIdx;
+    const msg = "تتجه الآن من " + a.label + " إلى " + b.label + ".";
+    document.getElementById("villageOutput").textContent = msg;
+    speak(msg);
+   }
+
+   if (vFirstPerson) {
+    vCamera.position.set(px, 2.2, pz);
+    vCamera.lookAt(b.x, 1.8, b.z);
+   }
+  }
+ }
+
+ if (!vFirstPerson) {
+  const rad = 32;
+  vCamera.position.set(Math.sin(vOrbitAngle) * rad, 24, Math.cos(vOrbitAngle) * rad);
+  vCamera.lookAt(0, 0, 0);
+ }
+
+ vRenderer.render(vScene, vCamera);
+}
+
+function startVillageLoop() {
+ if (!vRenderer || vRafId !== null) return;
+ vRafId = requestAnimationFrame(drawVillage);
+}
+
+function pauseVillageLoop() {
+ if (vRafId !== null) {
+  cancelAnimationFrame(vRafId);
+  vRafId = null;
+ }
+}
+
+document.querySelectorAll("[data-vmode]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  vMode = btn.dataset.vmode;
+  document.querySelectorAll("[data-vmode]").forEach(b => b.classList.toggle("active", b === btn));
+  const labels = {
+   draw: "الوضع: ✏️ رسم خط السير",
+   add: "الوضع: ➕ إضافة مكان",
+   orbit: "الوضع: 🔄 تدوير واستعراض"
+  };
+  document.getElementById("villageModeBadge").textContent = labels[vMode] || "";
+  document.getElementById("villageAddPanel").style.display = vMode === "add" ? "block" : "none";
+ });
+});
+
+document.getElementById("vStartWalk").addEventListener("click", () => {
+ if (villageRoute.length < 2) {
+  showToast("ارسم نقطتين على الأقل في القرية لبدء التجول.", "error");
+  speak("ارسم نقطتين على الأقل أولاً");
+  return;
+ }
+ initVillage();
+ vWalkSegIdx = 0;
+ vWalkT = 0;
+ vLastAnnouncedIdx = -1;
+ vWalking = true;
+ vWalkerMesh.visible = true;
+ startVillageLoop();
+ showToast("بدأ التجول الافتراضي بصوت إرشادي.", "success");
+});
+
+document.getElementById("vPauseWalk").addEventListener("click", () => {
+ vWalking = !vWalking;
+ document.getElementById("vPauseWalk").textContent = vWalking ? "⏸ إيقاف مؤقت" : "▶ استكمال";
+});
+
+document.getElementById("vToggleCam").addEventListener("click", () => {
+ vFirstPerson = !vFirstPerson;
+ document.getElementById("vToggleCam").textContent = vFirstPerson ? "👁️ منظور: المشي (مكفوف)" : "👁️ منظور: علوي 3D";
+ showToast(vFirstPerson ? "تم التبديل لمنظور المشي من عين المكفوف." : "تم التبديل للمنظور العلوي ثلاثي الأبعاد.");
+});
+
+document.getElementById("vUndoPoint").addEventListener("click", () => {
+ if (!villageRoute.length) return;
+ villageRoute.pop();
+ rebuildVillageRouteMesh();
+});
+
+document.getElementById("vClearRoute").addEventListener("click", () => {
+ vWalking = false;
+ villageRoute = [];
+ if (vWalkerMesh) vWalkerMesh.visible = false;
+ rebuildVillageRouteMesh();
+ document.getElementById("villageOutput").textContent = "تم مسح المسار. اضغط على القرية لرسم مسار جديد.";
+});
+
+document.getElementById("vSaveRoute").addEventListener("click", () => {
+ try {
+  localStorage.setItem(VILLAGE_PLACES_KEY, JSON.stringify(villagePlaces));
+  localStorage.setItem(VILLAGE_ROUTE_KEY, JSON.stringify(villageRoute));
+  showToast("تم حفظ خريطة القرية وخط السير بنجاح.", "success");
+ } catch (e) {
+  showToast("تعذر الحفظ المحلي.", "error");
+ }
+});
+
+renderVillageChips();
+
+applyFont(); });
 document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
 document.getElementById("fontReset").addEventListener("click", () => { fontSize = 14; applyFont(); });
 document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق روف إيرو"));
