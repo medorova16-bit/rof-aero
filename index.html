@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#080d19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="نورلي">
+<meta name="apple-mobile-web-app-title" content="اسندني">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <link rel="manifest" id="pwaManifest">
-<title>نورلي — التكنولوجيا للجميع</title>
+<title>اسندني — التكنولوجيا للجميع</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -847,7 +847,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  .stat-row{grid-template-columns:1fr}
 }
 
-/* === نورلي: سهولة وصول متقدمة + عدّ تنازلي SOS === */
+/* === اسندني: سهولة وصول متقدمة + عدّ تنازلي SOS === */
 .skip-link{position:fixed;top:-120px;right:12px;z-index:9999;background:#4ce8ff;color:#08101c;font-weight:900;padding:10px 16px;border-radius:12px;text-decoration:none;transition:top .15s}
 .skip-link:focus{top:12px;outline:3px solid #fff}
 @media (prefers-reduced-motion: reduce){
@@ -872,7 +872,7 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
 .terms-check-row input{width:20px;height:20px;margin-top:2px;accent-color:#4ce8ff;flex-shrink:0}
 
 
-/* === نورلي الاحترافي: وضع المستخدم البسيط + بث الترجمة الحية + حالة الأذونات === */
+/* === اسندني الاحترافي: وضع المستخدم البسيط + بث الترجمة الحية + حالة الأذونات === */
 :focus-visible{outline:2.5px solid #4ce8ff;outline-offset:2px}
 .live-subtitle-banner{display:none;margin-top:8px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#0f2a47,#0a1a2e);border:1.5px solid #4ce8ff99;color:#ffffff;font-size:calc(18px * var(--font-scale));font-weight:800;line-height:1.55;text-align:center}
 .live-subtitle-banner.active{display:block}
@@ -903,7 +903,7 @@ body.simple-user-mode .caregiver-exit-bar{display:block}
 .sign-seq-card .s-tag{font-size:10.5px;color:#8de8ff;display:block;margin-top:2px}
 
 
-/* === نورلي: الوضع النهاري (Light Mode) + نافذة QR === */
+/* === اسندني: الوضع النهاري (Light Mode) + نافذة QR === */
 body.light-mode{background:#eef3fa !important;color:#0f172a !important}
 body.light-mode header{background:rgba(255,255,255,.92) !important;border-bottom-color:#cbd5e1 !important}
 body.light-mode .side-drawer{background:#f8fafc !important;color:#0f172a !important;border-left-color:#cbd5e1 !important}
@@ -919,7 +919,7 @@ body.light-mode .qr-card{background:#ffffff;color:#0f172a}
 #qrBoxCanvas{display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:12px;border-radius:14px;margin:12px auto}
 
 
-/* ====== نورلي: إعادة تصميم احترافية شاملة (Design System v2) ====== */
+/* ====== اسندني: إعادة تصميم احترافية شاملة (Design System v2) ====== */
 :root{
  --bg:#050914;
  --surface:rgba(17,27,48,.82);
@@ -1182,7 +1182,7 @@ body.light-mode .side-drawer{background:#ffffff !important;color:#0f172a !import
 body.light-mode .back{background:#e2e8f0 !important;color:#0f172a !important;border-color:#cbd5e1 !important}
 
 
-/* === نورلي: رموز 3D تملأ الكرت بالكامل والنص مرتّب فوقها === */
+/* === اسندني: رموز 3D تملأ الكرت بالكامل والنص مرتّب فوقها === */
 .hub-card{
  position:relative !important;
  overflow:hidden !important;
@@ -1263,7 +1263,7 @@ body.high-contrast .hub-card > .icon-3d{opacity:.18 !important;background:#000 !
 body.high-contrast .hub-card > .icon-3d::after{display:none !important}
 
 
-/* === نورلي: نظام الثيمات المتعددة (5 ثيمات مختلفة بالكامل) === */
+/* === اسندني: نظام الثيمات المتعددة (5 ثيمات مختلفة بالكامل) === */
 body[data-theme="sunset"]{
  --bg:#160b0f;--cyan:#fb923c;--blue:#f43f5e;--green:#fbbf24;
  background:
@@ -1314,7 +1314,7 @@ body[data-theme="royal"] .chip.active{background:linear-gradient(135deg,#c084fc,
 body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
 
 
-/* === نورلي: مسرح 3D بعرض الشاشة بالكامل === */
+/* === اسندني: مسرح 3D بعرض الشاشة بالكامل === */
 #live .avatar-stage{
  width:100vw !important;
  max-width:100vw !important;
@@ -1342,6 +1342,78 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
  margin-inline:14px !important;
 }
 
+
+/* === اسندني: شريط البدء الفوري بضغطة واحدة === */
+.one-tap-row{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+ margin-top:12px;
+ position:relative;
+ z-index:2;
+}
+.one-tap-btn{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ padding:12px 6px;
+ min-height:76px;
+ border-radius:16px;
+ border:1px solid rgba(148,184,255,.26);
+ background:rgba(255,255,255,.07);
+ color:#f8fafc;
+ font-size:calc(11.5px * var(--font-scale));
+ font-weight:800;
+ text-align:center;
+ line-height:1.3;
+ transition:transform .14s,background .18s,border-color .18s;
+}
+.one-tap-btn span.ot-ico{font-size:24px;line-height:1}
+.one-tap-btn:hover{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.55)}
+.one-tap-btn:active{transform:scale(.96)}
+body.light-mode .one-tap-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
+body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !important;border:2px solid #ffe600 !important}
+
+
+/* === اسندني: زر ملء الشاشة بالكامل لمسرح 3D === */
+#live .avatar-stage{
+ height:clamp(420px,68vh,680px) !important;
+}
+#live .avatar-stage.is-fullscreen{
+ position:fixed !important;
+ inset:0 !important;
+ width:100vw !important;
+ height:100dvh !important;
+ max-width:100vw !important;
+ margin:0 !important;
+ z-index:9980 !important;
+ border:none !important;
+ border-radius:0 !important;
+}
+
+
+/* === اسندني: معمل شخصيات 3D === */
+.lab-stage{
+ position:relative;
+ width:100%;
+ height:clamp(300px,46vh,430px);
+ border-radius:20px;
+ overflow:hidden;
+ background:radial-gradient(circle at 50% 40%,#173056 0%,#081122 72%,#050914 100%);
+ border:1px solid rgba(148,184,255,.22);
+ touch-action:none;
+}
+#labCanvas{width:100%;height:100%;display:block}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.swatch-dot{
+ width:32px;height:32px;border-radius:99px;border:2.5px solid rgba(255,255,255,.3);
+ cursor:pointer;transition:transform .14s,border-color .16s;
+}
+.swatch-dot.active{border-color:#4ce8ff;transform:scale(1.14);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.lab-label{font-size:12.5px;font-weight:800;margin:10px 0 4px;display:block;color:var(--text)}
+
 </style>
 </head>
 
@@ -1356,7 +1428,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 <header>
  <div class="logo">
   <div class="logo-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#08101c"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="#08101c" stroke-width="2" stroke-linecap="round"/></svg></div>
-  <div><strong>نورلي</strong><small>التكنولوجيا للجميع</small></div>
+  <div><strong>اسندني</strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
   <span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
@@ -1369,7 +1441,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
  <div class="drawer-head">
   <div class="logo">
    <div class="logo-icon" style="width:36px;height:36px;font-size:19px" aria-hidden="true">ن</div>
-   <div><strong style="font-size:16px">نورلي</strong><small>القائمة والإعدادات</small></div>
+   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات</small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
  </div>
@@ -1415,7 +1487,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 <!-- الصفحة الرئيسية (كروت كبيرة برموز 3D بدون لخبطة) -->
 <section class="page active" id="home" aria-label="الصفحة الرئيسية">
  <div class="hero" style="padding:18px 6px 8px;margin-bottom:8px">
-  <h1>أهلاً بك في نورلي</h1>
+  <h1>أهلاً بك في اسندني</h1>
   <p>اختر المساعد الذي تحتاجه بضغطة واحدة.</p>
  </div>
 
@@ -1459,7 +1531,22 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
     <p>رسالة استغاثة بموقعك، أرقام محفوظة، وبطاقة طبية.</p>
    </div>
   </button>
- </div>
+ 
+  <div class="one-tap-row" role="group" aria-label="إجراءات سريعة بضغطة واحدة">
+   <button class="one-tap-btn" type="button" id="oneTapVoiceBridgeBtn" aria-label="تحدث فوراً مع مستخدم لغة الإشارة">
+    <span class="ot-ico" aria-hidden="true">🎙️</span>
+    <span>اتكلم وابعت</span>
+   </button>
+   <button class="one-tap-btn" type="button" id="oneTapReadScreenBtn" aria-label="اقرأ الشاشة بالصوت">
+    <span class="ot-ico" aria-hidden="true">🔊</span>
+    <span>اقرأ الشاشة</span>
+   </button>
+   <button class="one-tap-btn" type="button" id="oneTapWhereAmIBtn" aria-label="أين أنا الآن">
+    <span class="ot-ico" aria-hidden="true">📍</span>
+    <span>فين أنا الآن؟</span>
+   </button>
+  </div>
+</div>
 </section>
 
 <!-- مساعد لغة الإشارة (القائمة الفرعية بكروت 3D كبيرة) -->
@@ -1553,6 +1640,9 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>🧭 مساعد البصر والتنقل</h2><p>كل أدوات التنقل والمساعد الصوتي في 4 كروت واضحة وسريعة.</p></div>
 
+ <button class="action" type="button" id="blindQuickVoiceBridgeBtn" style="width:100%;justify-content:center;padding:14px 16px;font-size:calc(14.5px * var(--font-scale));margin-bottom:4px">🎙️ تواصل صوتي فوري مع مستخدم لغة الإشارة</button>
+
+
  <div class="hub-list">
   <button class="hub-card" type="button" data-page="map" aria-label="الخريطة والملاحة الذكية">
    <div class="icon-3d cyan" aria-hidden="true">🗺️</div>
@@ -1591,7 +1681,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 <!-- صفحة دليل الجاهزية والإطلاق -->
 <section class="page" id="guide" aria-label="دليل جاهزية الإطلاق">
  <button class="back" type="button" data-page="blind_hub">→ رجوع لمساعد البصر والتنقل</button>
- <div class="panel-title"><h2>✅ دليل جاهزية الإطلاق</h2><p>خطوات بسيطة لنقل نورلي من نسخة تجريبية إلى تطبيق يعتمد عليه يومياً.</p></div>
+ <div class="panel-title"><h2>✅ دليل جاهزية الإطلاق</h2><p>خطوات بسيطة لنقل اسندني من نسخة تجريبية إلى تطبيق يعتمد عليه يومياً.</p></div>
 
  <div class="box">
   <h3>قائمة التحقق</h3>
@@ -1809,6 +1899,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 
  <div class="box" style="padding:13px">
   <div class="avatar-stage" style="height:260px">
+   <button class="chip" type="button" id="avatarFullscreenBtn" style="position:absolute;bottom:10px;left:10px;z-index:20" aria-label="ملء الشاشة للمجسم 3D">⛶</button>
    <canvas id="avatarCanvas"></canvas>
    <div class="avatar-top-bar">
     <select id="avatarGender" aria-label="نوع الشخصية" class="avatar-mini-btn">
@@ -1826,6 +1917,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
    <div class="avatar-fallback" id="avatarFallback">تعذر تحميل مكتبة Three.js ثلاثية الأبعاد.</div>
   </div>
   <div class="avatar-caption" id="avatarCaption">جاهز — اسحب للتدوير 360° أو ارفع مجسم .glb حقيقي</div>
+  <div style="display:flex;justify-content:center;margin:8px 14px 0"><button class="action secondary" type="button" data-page="avatar_lab" style="font-size:12.5px">🎨 فتح معمل تصميم الشخصية 3D</button></div>
 
   <div class="room-bar" id="p2pRoomBar">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -2214,6 +2306,89 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 </section>
 
 <!-- الإعدادات -->
+
+<!-- معمل تصميم الشخصيات 3D -->
+<section class="page" id="avatar_lab" aria-label="معمل تصميم الشخصيات ثلاثية الأبعاد">
+ <button class="back" type="button" data-home>→ العودة</button>
+ <div class="panel-title"><h2>🎨 معمل شخصيات 3D</h2><p>صمّم شخصيتك بنفسك، اختبر حركاتها، احفظها، وصدّرها كملف .glb جاهز.</p></div>
+
+ <div class="box" style="padding:10px">
+  <div class="lab-stage" id="labStage">
+   <canvas id="labCanvas"></canvas>
+   <div id="labStatusBadge" style="position:absolute;bottom:10px;left:10px;right:10px;padding:7px 10px;background:rgba(15,23,42,.82);border:1px solid rgba(56,189,248,.35);border-radius:10px;color:#7dd3fc;font-size:12px;text-align:center;pointer-events:none">اسحب لتدوير الشخصية • عجلة الماوس أو زوم للتقريب من اليد</div>
+  </div>
+  <div class="chips" style="justify-content:center;margin-top:10px">
+   <button class="chip" type="button" data-lab-act="wave">👋 تحية</button>
+   <button class="chip" type="button" data-lab-act="thanks">🙏 شكراً</button>
+   <button class="chip" type="button" data-lab-act="yes">👍 موافق</button>
+   <button class="chip" type="button" data-lab-act="no">✋ لأ</button>
+   <button class="chip" type="button" data-lab-act="heart">😊 قلب</button>
+   <button class="chip" type="button" data-lab-act="point">☝️ إشارة</button>
+  </div>
+ </div>
+
+ <div class="box">
+  <h3>🖐️ التحكم الدقيق في اليد والأصابع (3 مفاصل لكل إصبع)</h3>
+  <div class="chips" style="justify-content:center;margin-bottom:10px">
+   <button class="chip" type="button" data-lab-pose="open">🖐 كف مفتوح</button>
+   <button class="chip" type="button" data-lab-pose="fist">✊ قبضة</button>
+   <button class="chip" type="button" data-lab-pose="point">☝ إصبع واحد</button>
+   <button class="chip" type="button" data-lab-pose="peace">✌ إصبعان</button>
+   <button class="chip" type="button" data-lab-pose="rest">وضع الراحة</button>
+  </div>
+  <div class="btn-row" role="group" aria-label="اختيار اليد">
+   <button class="action" type="button" data-lab-side="both">اليدان معاً</button>
+   <button class="action secondary" type="button" data-lab-side="right">اليمنى</button>
+   <button class="action secondary" type="button" data-lab-side="left">اليسرى</button>
+  </div>
+  <span class="lab-label" for="labCurlSlider">درجة ثني الأصابع: <strong id="labCurlVal">0%</strong></span>
+  <input type="range" id="labCurlSlider" min="0" max="1" step="0.01" value="0" style="width:100%">
+  <span class="lab-label" for="labWristSlider">دوران الرسغ: <strong id="labWristVal">0.00</strong></span>
+  <input type="range" id="labWristSlider" min="-1.5" max="1.5" step="0.01" value="0" style="width:100%">
+  <div class="btn-row" style="margin-top:10px">
+   <button class="action secondary" type="button" id="labZoomHandBtn">🔍 تقريب على اليد</button>
+   <button class="action secondary" type="button" id="labResetViewBtn">🔄 إعادة العرض</button>
+  </div>
+ </div>
+
+ <div class="box">
+  <h3>تخصيص الشكل والملابس</h3>
+  <span class="lab-label">الستايل الأساسي:</span>
+  <div class="btn-row">
+   <button class="action" type="button" data-lab-style="short">قصير</button>
+   <button class="action secondary" type="button" data-lab-style="long">طويل</button>
+   <button class="action secondary" type="button" data-lab-style="curly">كيرلي</button>
+   <button class="action secondary" type="button" data-lab-style="cap">قبعة / كاب</button>
+  </div>
+
+  <span class="lab-label">لون البشرة:</span>
+  <div class="swatch-row" id="labSkinSwatches"></div>
+
+  <span class="lab-label">لون الشعر / القبعة:</span>
+  <div class="swatch-row" id="labHairSwatches"></div>
+
+  <span class="lab-label">لون الهودي / الملابس:</span>
+  <div class="swatch-row" id="labShirtSwatches"></div>
+
+  <span class="lab-label">لون البنطلون:</span>
+  <div class="swatch-row" id="labPantsSwatches"></div>
+
+  <div class="toggle-row" style="margin-top:12px">
+   <label for="labGlassesToggle">ارتداء نظارة أنيقة</label>
+   <input class="switch-input" type="checkbox" id="labGlassesToggle" checked>
+  </div>
+
+  <span class="lab-label" for="labHeightSlider">حجم القامة: <strong id="labHeightVal">1.00×</strong></span>
+  <input type="range" id="labHeightSlider" min="0.85" max="1.18" step="0.01" value="1" style="width:100%">
+
+  <div class="btn-row" style="margin-top:14px">
+   <button class="action" type="button" id="labSaveBtn">💾 حفظ التصميم</button>
+   <button class="action secondary" type="button" id="labExportGlbBtn">⬇️ تصدير كملف .glb</button>
+  </div>
+  <p class="note" style="margin-top:8px">المعمل يصمّم مجسمات Stylized 3D احترافية وخفيفة وتصدّرها بصيغة `.glb` لاستخدامها داخل المحادثة 3D أو حفظها.</p>
+ </div>
+</section>
+
 <section class="page" id="settings" aria-label="قسم الإعدادات">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>⚙️ الإعدادات وإمكانية الوصول</h2><p>تخصيص حجم الخط والتباين العالي وتثبيت التطبيق على الهاتف.</p></div>
@@ -2310,7 +2485,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 <div class="box">
   <h3>تثبيت التطبيق على الهاتف (PWA)</h3>
   <div class="btn-row">
-   <button class="action" type="button" id="installPwaBtn">📲 تثبيت تطبيق نورلي</button>
+   <button class="action" type="button" id="installPwaBtn">📲 تثبيت تطبيق اسندني</button>
    <button class="action secondary" type="button" id="testVoice">🔊 تجربة الصوت</button>
   </div>
   <div class="result" id="pwaStatus">ملف التعريف (Manifest) مفعّل. يمكنك إضافة التطبيق للشاشة الرئيسية من قائمة المتصفح.</div>
@@ -2340,10 +2515,10 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 
 <div class="box" style="max-width:760px;margin:0 auto 14px">
  <h3>⚖️ إخلاء المسؤولية والخصوصية</h3>
- <p class="note" style="margin:0;line-height:1.8"><strong>نورلي</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
+ <p class="note" style="margin:0;line-height:1.8"><strong>اسندني</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
  <div class="btn-row" style="margin-top:10px"><button class="action secondary" type="button" id="openTermsBtn">🛡️ عرض نقاط السلامة والشروط</button></div>
 </div>
-<footer>نورلي © 2026 — التكنولوجيا للجميع</footer>
+<footer>اسندني © 2026 — التكنولوجيا للجميع</footer>
 </main>
 
 <button class="read-screen-fab" type="button" id="readScreenFab" aria-label="قراءة كل الشاشة بالصوت">🔊 اقرأ الشاشة</button>
@@ -2388,9 +2563,9 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 <div class="terms-modal" id="termsConsentModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
  <div class="terms-card">
   <h2 id="termsModalTitle" style="margin:0;color:#fff;font-size:18px">🛡️ نقاط السلامة والموافقة على الشروط</h2>
-  <p class="note" style="margin:6px 0 0">قبل استخدام تطبيق <strong>نورلي</strong>، برجاء قراءة النقاط التالية والموافقة عليها:</p>
+  <p class="note" style="margin:6px 0 0">قبل استخدام تطبيق <strong>اسندني</strong>، برجاء قراءة النقاط التالية والموافقة عليها:</p>
   <ul class="terms-list">
-   <li><strong>أداة مساعدة فقط:</strong> نورلي مصمم لمساندتك في التواصل والتنقل، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو أرقام الطوارئ الرسمية.</li>
+   <li><strong>أداة مساعدة فقط:</strong> اسندني مصمم لمساندتك في التواصل والتنقل، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو أرقام الطوارئ الرسمية.</li>
    <li><strong>دقة الخرائط والتوجيه:</strong> إحداثيات GPS وبيانات OpenStreetMap تقريبية وقد تتأثر بالإشارة؛ احرص دائماً على الانتباه للرصيف والسيارات والعوائق الفعلية.</li>
    <li><strong>التنبيهات ولغة الإشارة:</strong> منبّه الأدوية تذكيري فقط يعتمد على بقاء التطبيق مفتوحاً، ورصد الكاميرا لإشارات اليد تجريبي ومساعد.</li>
    <li><strong>الخصوصية والبيانات:</strong> تُحفظ أماكنك المحفوظة وجهات الطوارئ وعينات الإشارة محلياً على جهازك فقط (`localStorage`) ولا نجمعها أو نرفعها لأي سيرفر خاص بنا.</li>
@@ -2400,7 +2575,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
    <input type="checkbox" id="termsAgreeCheckbox">
    <span>قرأت نقاط السلامة وشروط الاستخدام وأوافق عليها.</span>
   </label>
-  <button class="action" type="button" id="termsAcceptBtn" disabled style="width:100%;justify-content:center;opacity:.5">موافق وابدأ استخدام نورلي</button>
+  <button class="action" type="button" id="termsAcceptBtn" disabled style="width:100%;justify-content:center;opacity:.5">موافق وابدأ استخدام اسندني</button>
  </div>
 </div>
 
@@ -2431,8 +2606,8 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
    '</svg>'
   );
   const manifest = {
-   name: "نورلي — التكنولوجيا للجميع",
-   short_name: "نورلي",
+   name: "اسندني — التكنولوجيا للجميع",
+   short_name: "اسندني",
    description: "منصة شاملة للتواصل والمساعدة والتنقل لذوي الهمم",
    dir: "rtl",
    lang: "ar",
@@ -2453,7 +2628,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
  e.preventDefault();
  deferredInstallPrompt = e;
  const st = document.getElementById("pwaStatus");
- if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت تطبيق نورلي».";
+ if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت تطبيق اسندني».";
 });
 
 document.getElementById("installPwaBtn").addEventListener("click", async () => {
@@ -2462,7 +2637,7 @@ document.getElementById("installPwaBtn").addEventListener("click", async () => {
   const choice = await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
   if (choice && choice.outcome === "accepted") {
-   showToast("تم تثبيت تطبيق نورلي بنجاح.", "success");
+   showToast("تم تثبيت تطبيق اسندني بنجاح.", "success");
   }
  } else {
   showToast("للتثبيت: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).");
@@ -2535,6 +2710,9 @@ function openPage(id, fromPop = false) {
    pendingAvatarWave = false;
    animateAvatar();
   }
+ }
+ if (id === "avatar_lab" && typeof initAvatarLab === "function") {
+  initAvatarLab();
  }
  if (id === "village") {
   initVillage();
@@ -5072,7 +5250,7 @@ document.getElementById("toggleCompassBtn").addEventListener("click", async () =
 /* ====== تصدير واستيراد النسخة الاحتياطية (JSON) ====== */
 document.getElementById("exportBackupBtn").addEventListener("click", () => {
  const payload = {
-  app: "نورلي (Noorly Accessibility)",
+  app: "اسندني (Asnidni Accessibility)",
   exportedAt: new Date().toISOString(),
   savedPlaces,
   villagePlaces,
@@ -5661,10 +5839,10 @@ document.getElementById("recBurstBtn").addEventListener("click", () => {
 
 document.getElementById("exportSignsDatasetBtn").addEventListener("click", () => {
  if (!customSamples.length) { showToast("لا توجد إشارات مسجّلة للتصدير.", "error"); return; }
- const blob = new Blob([JSON.stringify({ app: "نورلي — قاعدة بيانات لغة الإشارة الدقيقة", schemaVersion: "2.0", features: ["lm3d (21x3)", "angles (5 fingers deg)", "palmTilt", "handedness", "secondHand", "ts"], count: customSamples.length, samples: customSamples }, null, 2)], { type: "application/json" });
+ const blob = new Blob([JSON.stringify({ app: "اسندني — قاعدة بيانات لغة الإشارة الدقيقة", schemaVersion: "2.0", features: ["lm3d (21x3)", "angles (5 fingers deg)", "palmTilt", "handedness", "secondHand", "ts"], count: customSamples.length, samples: customSamples }, null, 2)], { type: "application/json" });
  const url = URL.createObjectURL(blob);
  const a = document.createElement("a");
- a.href = url; a.download = "noorly_sign_dataset.json";
+ a.href = url; a.download = "asnidni_sign_dataset.json";
  document.body.appendChild(a); a.click(); a.remove();
  URL.revokeObjectURL(url);
  showToast("تم تصدير قاعدة بيانات الإشارات.", "success");
@@ -5838,7 +6016,7 @@ function tryAutoLoadRepoGlb() {
  });
 }
 
-/* ====== حفظ تقدم قائمة التحقق لإطلاق نورلي ====== */
+/* ====== حفظ تقدم قائمة التحقق لإطلاق اسندني ====== */
 const LAUNCH_KEY = "day_launch_checklist";
 let launchState = {};
 try { launchState = JSON.parse(localStorage.getItem(LAUNCH_KEY) || "{}"); } catch (e) {}
@@ -5873,11 +6051,11 @@ document.addEventListener("keydown", (e) => {
 
 document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
 document.getElementById("fontReset").addEventListener("click", () => { fontSize = 14; applyFont(); });
-document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق نورلي"));
+document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق اسندني"));
 
 applyFont();
 
-/* ====== نورلي: اهتزاز مميّز + قراءة مريحة + فلاتر ألوان + عدّ تنازلي SOS + منبّه الأدوية ====== */
+/* ====== اسندني: اهتزاز مميّز + قراءة مريحة + فلاتر ألوان + عدّ تنازلي SOS + منبّه الأدوية ====== */
 window.noorlySpeechRate = 0.95;
 try {
  const sr = parseFloat(localStorage.getItem("noorly_speech_rate") || "");
@@ -6063,7 +6241,7 @@ try {
 } catch (e) {}
 
 
-/* ====== نورلي: حفظ عدة خرائط ومسارات مسمّاة + تعديل/نقل مباني القرية 3D ====== */
+/* ====== اسندني: حفظ عدة خرائط ومسارات مسمّاة + تعديل/نقل مباني القرية 3D ====== */
 const VILLAGE_MAPS_KEY = "noorly_village_maps";
 let savedVillageMaps = [];
 try {
@@ -6287,7 +6465,7 @@ termsAcceptBtn?.addEventListener("click", () => {
   localStorage.setItem("noorly_terms_accepted_at", new Date().toISOString());
  } catch (e) {}
  termsModal?.classList.remove("open");
- showToast("شكراً لموافقتك! نتمنى لك استخداماً آمناً ومريحاً لنورلي.", "success");
+ showToast("شكراً لموافقتك! نتمنى لك استخداماً آمناً ومريحاً لاسندني.", "success");
 });
 
 document.getElementById("openTermsBtn")?.addEventListener("click", openTermsModal);
@@ -6471,7 +6649,7 @@ document.getElementById("importSignsDatasetInput")?.addEventListener("change", (
 });
 
 
-/* ====== نورلي الاحترافي: وضع المستخدم البسيط + البث الفوري للترجمة + فحص الأذونات ====== */
+/* ====== اسندني الاحترافي: وضع المستخدم البسيط + البث الفوري للترجمة + فحص الأذونات ====== */
 const SIMPLE_MODE_KEY = "noorly_simple_mode";
 const CAREGIVER_PIN_KEY = "noorly_caregiver_pin";
 
@@ -6718,9 +6896,9 @@ lightToggle?.addEventListener("change", () => {
 const I18N_MAP = {
  ar: {
   dir: "rtl", lang: "ar",
-  title: "نورلي — التكنولوجيا للجميع",
-  heroTitle: "أهلاً بك في نورلي",
-  brandName: "نورلي",
+  title: "اسندني — التكنولوجيا للجميع",
+  heroTitle: "أهلاً بك في اسندني",
+  brandName: "اسندني",
   brandSub: "التكنولوجيا للجميع",
   readFab: "🔊 اقرأ الشاشة",
   cards: [
@@ -6733,9 +6911,9 @@ const I18N_MAP = {
  },
  en: {
   dir: "ltr", lang: "en",
-  title: "Noorly — Tech for Everyone",
-  heroTitle: "Welcome to Noorly",
-  brandName: "Noorly",
+  title: "Asnidni — Tech for Everyone",
+  heroTitle: "Welcome to Asnidni",
+  brandName: "Asnidni",
   brandSub: "Tech for Everyone",
   readFab: "🔊 Read Screen",
   cards: [
@@ -7045,6 +7223,585 @@ if (typeof animateAvatar === "function") {
  updateGlbBoneAnimation();
  requestAnimationFrame(glbRigLoop);
 })();
+
+
+/* ====== أزرار البدء الفوري بضغطة واحدة ====== */
+function launchVoiceBridgeOneTap() {
+ openPage("live");
+ vibratePattern("message");
+ speak("تم فتح المحادثة الحية. جارٍ تشغيل الميكروفون، تكلّم الآن ليصل كلامك كنص وإشارات للطرف الآخر.");
+ setTimeout(() => {
+  const btn = document.getElementById("liveStreamSubBtn");
+  if (btn && !liveSubActive) btn.click();
+ }, 450);
+}
+
+document.getElementById("oneTapVoiceBridgeBtn")?.addEventListener("click", launchVoiceBridgeOneTap);
+document.getElementById("blindQuickVoiceBridgeBtn")?.addEventListener("click", launchVoiceBridgeOneTap);
+
+document.getElementById("oneTapReadScreenBtn")?.addEventListener("click", () => {
+ if (typeof toggleReadScreen === "function") toggleReadScreen();
+});
+
+document.getElementById("oneTapWhereAmIBtn")?.addEventListener("click", () => {
+ openPage("map");
+ if (typeof setMapMode === "function") setMapMode("voice");
+ vibratePattern("tap");
+ speak("جارٍ تحديد موقعك الحالي");
+ if (typeof locate === "function") {
+  locate((pos) => {
+   const latTxt = pos.coords.latitude.toFixed(4);
+   const lonTxt = pos.coords.longitude.toFixed(4);
+   const out = document.getElementById("mapOutput");
+   if (out) out.textContent = "موقعك الحالي: " + latTxt + ", " + lonTxt;
+   speak("تم تحديد موقعك. يمكنك الآن الضغط على اكتشف الأماكن حولي أو بدء التوجيه الصوتي.");
+  });
+ }
+});
+
+
+document.getElementById("avatarFullscreenBtn")?.addEventListener("click", () => {
+ const stage = document.querySelector("#live .avatar-stage");
+ if (!stage) return;
+ const on = stage.classList.toggle("is-fullscreen");
+ const btn = document.getElementById("avatarFullscreenBtn");
+ if (btn) btn.textContent = on ? "✕" : "⛶";
+ if (typeof resizeAvatar === "function") setTimeout(resizeAvatar, 60);
+});
+
+
+/* ====== معمل تصميم الشخصيات ثلاثية الأبعاد (Stylized 3D + تصدير .glb) ====== */
+const LAB_CFG_KEY = "asnidni_custom_avatar_cfg";
+const LAB_DEFAULTS = {
+ skin: "#f0c19d",
+ hair: "#2b1d14",
+ shirt: "#4f46e5",
+ pants: "#1e293b",
+ style: "short",
+ glasses: true,
+ scale: 1.0
+};
+let labCfg = { ...LAB_DEFAULTS };
+try {
+ const saved = JSON.parse(localStorage.getItem(LAB_CFG_KEY) || "null");
+ if (saved && typeof saved === "object") labCfg = { ...LAB_DEFAULTS, ...saved };
+} catch (e) {}
+
+const LAB_PALETTES = {
+ skin: ["#fae0c8", "#f0c19d", "#d89c72", "#b3734a", "#78482d"],
+ hair: ["#1a1412", "#2b1d14", "#5c3b21", "#a16207", "#4c1d95"],
+ shirt: ["#4f46e5", "#0ea5e9", "#10b981", "#e11d48", "#f59e0b", "#64748b"],
+ pants: ["#1e293b", "#0f172a", "#334155", "#3b2f2f"]
+};
+
+let labScene = null, labCamera = null, labRenderer = null, labChar = null, labParts = {};
+let labRaf = null, labDrag = false, labLastX = 0, labRotY = 0;
+let labZoom = 4.1, labCamTargetY = 1.15, labCamY = 1.45;
+let labAct = { type: "", start: 0, until: 0 };
+let labHandSide = "both";
+let labCurlVal = 0;
+let labWristVal = 0;
+let labActivePose = "rest";
+let labPinchDist = 0;
+
+function setLabStatus(txt) {
+ const el = document.getElementById("labStatusBadge");
+ if (el) el.textContent = txt;
+}
+
+function buildLabSwatches(containerId, colors, key) {
+ const wrap = document.getElementById(containerId);
+ if (!wrap) return;
+ wrap.innerHTML = "";
+ colors.forEach(hex => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "swatch-dot" + (labCfg[key] === hex ? " active" : "");
+  b.style.background = hex;
+  b.setAttribute("aria-label", key + " " + hex);
+  b.addEventListener("click", () => {
+   labCfg[key] = hex;
+   buildLabSwatches(containerId, colors, key);
+   rebuildLabCharacter();
+  });
+  wrap.appendChild(b);
+ });
+}
+
+function buildArticulatedArm(side, shirtM, skinM) {
+ // In character local space: right arm is at -X (viewer's left when facing camera)
+ const xSign = side === "right" ? -1 : 1;
+ const shoulder = new THREE.Group();
+ shoulder.position.set(xSign * 0.34, 1.50, 0);
+
+ const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), shirtM);
+ shoulder.add(shoulderCap);
+
+ const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.076, 0.066, 0.34, 14), shirtM);
+ upperArm.position.y = -0.17;
+ shoulder.add(upperArm);
+
+ const elbow = new THREE.Group();
+ elbow.position.set(0, -0.34, 0);
+ shoulder.add(elbow);
+
+ const elbowCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 14), shirtM);
+ elbow.add(elbowCap);
+
+ const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.052, 0.30, 14), shirtM);
+ forearm.position.y = -0.15;
+ elbow.add(forearm);
+
+ const wrist = new THREE.Group();
+ wrist.position.set(0, -0.30, 0);
+ elbow.add(wrist);
+
+ // Palm pointing downward in rest pose (fingers extend along -Y)
+ const palm = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.125, 0.045), skinM);
+ palm.position.set(0, -0.065, 0);
+ wrist.add(palm);
+
+ // 4 fingers × 3 articulated joints each
+ const fingers = [];
+ const fOffsets = [-0.042, -0.014, 0.014, 0.042];
+ for (let i = 0; i < 4; i++) {
+  const fBase = new THREE.Group();
+  fBase.position.set(fOffsets[i], -0.125, 0);
+  wrist.add(fBase);
+
+  const len1 = 0.062 - Math.abs(i - 1.5) * 0.005;
+  const seg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.0115, len1, 10), skinM);
+  seg1.position.y = -len1 * 0.5;
+  fBase.add(seg1);
+
+  const j1 = new THREE.Group();
+  j1.position.y = -len1;
+  fBase.add(j1);
+
+  const len2 = len1 * 0.74;
+  const seg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.01, len2, 10), skinM);
+  seg2.position.y = -len2 * 0.5;
+  j1.add(seg2);
+
+  const j2 = new THREE.Group();
+  j2.position.y = -len2;
+  j1.add(j2);
+
+  const len3 = len1 * 0.56;
+  const seg3 = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.0085, len3, 10), skinM);
+  seg3.position.y = -len3 * 0.5;
+  j2.add(seg3);
+
+  fingers.push({ base: fBase, j1, j2, index: i });
+ }
+
+ // Mirrored Thumb (points inward toward body midline on each hand)
+ const thumbSign = -xSign;
+ const thumb = new THREE.Group();
+ thumb.position.set(thumbSign * 0.062, -0.048, 0.012);
+ wrist.add(thumb);
+
+ const tSeg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.0135, 0.056, 10), skinM);
+ tSeg1.position.set(thumbSign * 0.016, -0.024, 0.006);
+ tSeg1.rotation.z = thumbSign * 0.6;
+ thumb.add(tSeg1);
+
+ const thumb2 = new THREE.Group();
+ thumb2.position.set(thumbSign * 0.032, -0.046, 0.012);
+ thumb.add(thumb2);
+
+ const tSeg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.01, 0.042, 10), skinM);
+ tSeg2.position.set(thumbSign * 0.009, -0.02, 0.004);
+ tSeg2.rotation.z = thumbSign * 0.4;
+ thumb2.add(tSeg2);
+
+ return { side, xSign, thumbSign, shoulder, elbow, wrist, fingers, thumb, thumb2 };
+}
+
+function applyLabHandCurl(arm, curlValue, poseName) {
+ if (!arm || !arm.fingers) return;
+ const c = Math.max(0, Math.min(1, Number(curlValue) || 0));
+ arm.fingers.forEach((f, i) => {
+  const isExtended = (poseName === "point" && i === 0) || (poseName === "peace" && (i === 0 || i === 1));
+  const useCurl = isExtended ? 0 : c;
+  // Negative X rotation curls downward-pointing fingers inward toward the palm (+Z front)
+  const spread = (poseName === "peace" && i === 0) ? -0.14 : (poseName === "peace" && i === 1) ? 0.14 : (useCurl < 0.2 ? 0.035 * (i - 1.5) : 0);
+  f.base.rotation.set(-useCurl * 1.15, 0, spread);
+  f.j1.rotation.set(-useCurl * 1.25, 0, 0);
+  f.j2.rotation.set(-useCurl * 0.95, 0, 0);
+ });
+ // Mirrored thumb curl
+ const tCurl = (poseName === "open" || poseName === "rest") ? 0 : c;
+ arm.thumb.rotation.set(-tCurl * 0.35, 0, -arm.thumbSign * tCurl * 0.65);
+ arm.thumb2.rotation.set(-tCurl * 0.45, 0, -arm.thumbSign * tCurl * 0.55);
+}
+
+function applyLabHandState() {
+ const { rightArm, leftArm } = labParts;
+ const targets = [];
+ if (labHandSide === "both" || labHandSide === "right") if (rightArm) targets.push(rightArm);
+ if (labHandSide === "both" || labHandSide === "left") if (leftArm) targets.push(leftArm);
+ targets.forEach(arm => {
+  applyLabHandCurl(arm, labCurlVal, labActivePose);
+  arm.wrist.rotation.z = labWristVal * (arm.side === "right" ? 1 : -1);
+ });
+}
+
+function setLabPose(name) {
+ labActivePose = name;
+ let c = 0;
+ let label = "وضع الراحة";
+ if (name === "open") { c = 0; label = "كف مفتوح"; }
+ else if (name === "fist") { c = 1; label = "قبضة مغلقة"; }
+ else if (name === "point") { c = 0.95; label = "إشارة إصبع واحد"; }
+ else if (name === "peace") { c = 0.95; label = "إصبعان (علامة النصر)"; }
+ else { c = 0.12; label = "وضع الراحة"; }
+ labCurlVal = c;
+ const sl = document.getElementById("labCurlSlider");
+ if (sl) sl.value = String(c);
+ const cv = document.getElementById("labCurlVal");
+ if (cv) cv.textContent = Math.round(c * 100) + "%";
+ applyLabHandState();
+ setLabStatus("الوضعية الحالية: " + label);
+}
+
+function rebuildLabCharacter() {
+ if (!labScene || !window.THREE) return;
+ if (labChar) { labScene.remove(labChar); labChar = null; }
+ const g = new THREE.Group();
+ const skinM = new THREE.MeshStandardMaterial({ color: labCfg.skin, roughness: 0.55 });
+ const hairM = new THREE.MeshStandardMaterial({ color: labCfg.hair, roughness: 0.72 });
+ const shirtM = new THREE.MeshStandardMaterial({ color: labCfg.shirt, roughness: 0.6 });
+ const pantsM = new THREE.MeshStandardMaterial({ color: labCfg.pants, roughness: 0.78 });
+ const whiteM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+ const darkM = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 });
+ const accentM = new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.35, metalness: 0.45 });
+
+ // Legs
+ const legGeo = new THREE.CylinderGeometry(0.11, 0.095, 0.78, 16);
+ const leftLeg = new THREE.Mesh(legGeo, pantsM); leftLeg.position.set(-0.14, 0.44, 0); g.add(leftLeg);
+ const rightLeg = new THREE.Mesh(legGeo, pantsM); rightLeg.position.set(0.14, 0.44, 0); g.add(rightLeg);
+
+ // Shoes
+ const shoeGeo = new THREE.BoxGeometry(0.19, 0.1, 0.3);
+ const lShoe = new THREE.Mesh(shoeGeo, whiteM); lShoe.position.set(-0.14, 0.05, 0.06); g.add(lShoe);
+ const rShoe = new THREE.Mesh(shoeGeo, whiteM); rShoe.position.set(0.14, 0.05, 0.06); g.add(rShoe);
+
+ // Torso (Hoodie) + Emblem
+ const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.76, 20), shirtM);
+ torso.position.y = 1.18; g.add(torso);
+ const collar = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.05, 10, 20), shirtM);
+ collar.rotation.x = Math.PI / 2; collar.position.y = 1.54; g.add(collar);
+ const emblem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.018, 18), accentM);
+ emblem.rotation.x = Math.PI / 2; emblem.position.set(0, 1.32, 0.265); g.add(emblem);
+
+ // Head Pivot
+ const headGroup = new THREE.Group();
+ headGroup.position.set(0, 1.82, 0);
+ const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.18, 14), skinM);
+ neck.position.y = -0.22; headGroup.add(neck);
+ const head = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 24), skinM);
+ headGroup.add(head);
+
+ // Ears
+ const earGeo = new THREE.SphereGeometry(0.05, 12, 12);
+ const lEar = new THREE.Mesh(earGeo, skinM); lEar.position.set(-0.24, 0, 0); headGroup.add(lEar);
+ const rEar = new THREE.Mesh(earGeo, skinM); rEar.position.set(0.24, 0, 0); headGroup.add(rEar);
+
+ // Eyes & smile
+ const eyeWhiteGeo = new THREE.SphereGeometry(0.042, 12, 12);
+ const eyeGeo = new THREE.SphereGeometry(0.025, 12, 12);
+ [-0.085, 0.085].forEach(ex => {
+  const ew = new THREE.Mesh(eyeWhiteGeo, whiteM); ew.position.set(ex, 0.03, 0.215); ew.scale.set(1, 1.15, 0.55); headGroup.add(ew);
+  const ep = new THREE.Mesh(eyeGeo, darkM); ep.position.set(ex, 0.03, 0.236); headGroup.add(ep);
+ });
+ const nose = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), skinM);
+ nose.position.set(0, -0.015, 0.245); headGroup.add(nose);
+ const smile = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.011, 8, 16, Math.PI), darkM);
+ smile.rotation.z = Math.PI; smile.position.set(0, -0.062, 0.228); headGroup.add(smile);
+
+ // Hair / Cap Styles
+ if (labCfg.style === "short") {
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.262, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), hairM);
+  cap.position.y = 0.02; headGroup.add(cap);
+ } else if (labCfg.style === "long") {
+  const top = new THREE.Mesh(new THREE.SphereGeometry(0.265, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.6), hairM);
+  top.position.y = 0.02; headGroup.add(top);
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.44, 16), hairM);
+  back.position.set(0, -0.14, -0.06); headGroup.add(back);
+ } else if (labCfg.style === "curly") {
+  for (let i = 0; i < 9; i++) {
+   const a = (i / 9) * Math.PI * 2;
+   const puff = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), hairM);
+   puff.position.set(Math.cos(a) * 0.16, 0.19, Math.sin(a) * 0.16);
+   headGroup.add(puff);
+  }
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), hairM);
+  crown.position.set(0, 0.24, 0); headGroup.add(crown);
+ } else if (labCfg.style === "cap") {
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.268, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), hairM);
+  dome.position.y = 0.03; headGroup.add(dome);
+  const brim = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.22), hairM);
+  brim.position.set(0, 0.09, 0.24); headGroup.add(brim);
+ }
+
+ // Glasses
+ if (labCfg.glasses) {
+  const rimM = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.6 });
+  const lRim = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.012, 8, 18), rimM);
+  lRim.position.set(-0.088, 0.03, 0.24); headGroup.add(lRim);
+  const rRim = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.012, 8, 18), rimM);
+  rRim.position.set(0.088, 0.03, 0.24); headGroup.add(rRim);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.014, 0.014), rimM);
+  bridge.position.set(0, 0.035, 0.24); headGroup.add(bridge);
+ }
+ g.add(headGroup);
+
+ // Articulated Arms with Shoulder -> Elbow -> Wrist -> 4×3 Fingers + Mirrored Thumb
+ const rightArm = buildArticulatedArm("right", shirtM, skinM);
+ const leftArm = buildArticulatedArm("left", shirtM, skinM);
+ g.add(rightArm.shoulder);
+ g.add(leftArm.shoulder);
+
+ g.scale.setScalar(labCfg.scale || 1);
+ labChar = g;
+ labParts = { headGroup, rightArm, leftArm };
+ labScene.add(g);
+ applyLabHandState();
+}
+
+function initAvatarLab() {
+ const canvas = document.getElementById("labCanvas");
+ if (!canvas || !window.THREE) return;
+ if (!labRenderer) {
+  labScene = new THREE.Scene();
+  const w = canvas.clientWidth || 320, h = canvas.clientHeight || 300;
+  labCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+  labCamera.position.set(0, labCamY, labZoom);
+  labCamera.lookAt(0, labCamTargetY, 0);
+  labRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  labRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  labRenderer.setSize(w, h, false);
+
+  labScene.add(new THREE.HemisphereLight(0xaacaff, 0x15102d, 1.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.45); key.position.set(3, 5, 4); labScene.add(key);
+  const blueRim = new THREE.PointLight(0x22d3ee, 2.2, 8); blueRim.position.set(-2.5, 1.8, 1.8); labScene.add(blueRim);
+  const purpleRim = new THREE.PointLight(0x9b42ff, 1.8, 8); purpleRim.position.set(2.5, 1.8, -1.8); labScene.add(purpleRim);
+
+  const ped = new THREE.Mesh(
+   new THREE.CylinderGeometry(0.95, 1.08, 0.14, 36),
+   new THREE.MeshStandardMaterial({ color: 0x102342, roughness: 0.35, metalness: 0.5 })
+  );
+  ped.position.y = -0.07;
+  labScene.add(ped);
+  const pedRing = new THREE.Mesh(
+   new THREE.TorusGeometry(0.96, 0.02, 10, 64),
+   new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25, metalness: 0.6 })
+  );
+  pedRing.rotation.x = Math.PI / 2;
+  pedRing.position.y = 0.01;
+  labScene.add(pedRing);
+
+  canvas.addEventListener("pointerdown", (e) => { labDrag = true; labLastX = e.clientX; });
+  window.addEventListener("pointerup", () => { labDrag = false; });
+  window.addEventListener("pointermove", (e) => {
+   if (!labDrag) return;
+   labRotY += (e.clientX - labLastX) * 0.012;
+   labLastX = e.clientX;
+  });
+  canvas.addEventListener("wheel", (e) => {
+   e.preventDefault();
+   labZoom = Math.max(1.4, Math.min(6.2, labZoom + e.deltaY * 0.002));
+  }, { passive: false });
+  canvas.addEventListener("touchmove", (e) => {
+   if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const d = Math.hypot(dx, dy);
+    if (labPinchDist > 0) labZoom = Math.max(1.4, Math.min(6.2, labZoom - (d - labPinchDist) * 0.008));
+    labPinchDist = d;
+   }
+  }, { passive: true });
+  canvas.addEventListener("touchend", () => { labPinchDist = 0; }, { passive: true });
+
+  buildLabSwatches("labSkinSwatches", LAB_PALETTES.skin, "skin");
+  buildLabSwatches("labHairSwatches", LAB_PALETTES.hair, "hair");
+  buildLabSwatches("labShirtSwatches", LAB_PALETTES.shirt, "shirt");
+  buildLabSwatches("labPantsSwatches", LAB_PALETTES.pants, "pants");
+  const glChk = document.getElementById("labGlassesToggle"); if (glChk) glChk.checked = !!labCfg.glasses;
+  const hSl = document.getElementById("labHeightSlider"); if (hSl) hSl.value = String(labCfg.scale || 1);
+  const hVal = document.getElementById("labHeightVal"); if (hVal) hVal.textContent = (labCfg.scale || 1).toFixed(2) + "×";
+  document.querySelectorAll("[data-lab-style]").forEach(b => b.classList.toggle("secondary", b.dataset.labStyle !== labCfg.style));
+
+  rebuildLabCharacter();
+
+  const loop = () => {
+   labRaf = requestAnimationFrame(loop);
+   if (currentPageId !== "avatar_lab") return;
+   const nw = canvas.clientWidth || 320, nh = canvas.clientHeight || 300;
+   if (canvas.width !== Math.round(nw * labRenderer.getPixelRatio())) {
+    labRenderer.setSize(nw, nh, false);
+    labCamera.aspect = nw / nh;
+    labCamera.updateProjectionMatrix();
+   }
+   labCamera.position.lerp(new THREE.Vector3(0, labCamY, labZoom), 0.14);
+   labCamera.lookAt(0, labCamTargetY, 0);
+   pedRing.rotation.z += 0.004;
+
+   if (labChar) {
+    labChar.rotation.y = labRotY;
+    const now = performance.now();
+    const act = now < labAct.until;
+    const t = act ? (now - labAct.start) / 1000 : now / 1000;
+    const env = act ? Math.sin(Math.min(1, (labAct.until - now) / 380) * Math.PI * 0.5) : 0;
+    const { rightArm, leftArm, headGroup } = labParts;
+    if (rightArm && leftArm && headGroup) {
+     rightArm.shoulder.rotation.set(0, 0, 0); rightArm.elbow.rotation.set(0, 0, 0);
+     leftArm.shoulder.rotation.set(0, 0, 0); leftArm.elbow.rotation.set(0, 0, 0);
+     headGroup.rotation.set(0, 0, 0);
+
+     if (act && labAct.type === "wave") {
+      rightArm.shoulder.rotation.set(-0.35 * env, 0, -2.15 * env);
+      rightArm.elbow.rotation.set(-0.5 * env, 0, -0.35 * env);
+      rightArm.wrist.rotation.z = labWristVal + Math.sin(t * 11) * 0.35 * env;
+      applyLabHandCurl(rightArm, 0, "open");
+     } else if (act && labAct.type === "thanks") {
+      rightArm.shoulder.rotation.set(-0.95 * env, 0, -0.3 * env);
+      rightArm.elbow.rotation.set(-0.75 * env, 0, 0.35 * env);
+      leftArm.shoulder.rotation.set(-0.95 * env, 0, 0.3 * env);
+      leftArm.elbow.rotation.set(-0.75 * env, 0, -0.35 * env);
+      applyLabHandCurl(rightArm, 0, "open");
+      applyLabHandCurl(leftArm, 0, "open");
+     } else if (act && labAct.type === "heart") {
+      rightArm.shoulder.rotation.set(-1.1 * env, 0, -0.42 * env);
+      rightArm.elbow.rotation.set(-0.8 * env, 0, 0.55 * env);
+      leftArm.shoulder.rotation.set(-1.1 * env, 0, 0.42 * env);
+      leftArm.elbow.rotation.set(-0.8 * env, 0, -0.55 * env);
+     } else if (act && labAct.type === "point") {
+      rightArm.shoulder.rotation.set(-1.25 * env, 0, -0.1 * env);
+      rightArm.elbow.rotation.set(-0.35 * env, 0, 0);
+      applyLabHandCurl(rightArm, 0.95, "point");
+     } else if (act && labAct.type === "yes") {
+      headGroup.rotation.x = Math.sin(t * 10) * 0.28 * env;
+      rightArm.shoulder.rotation.set(-0.9 * env, 0, -0.2 * env);
+      rightArm.elbow.rotation.set(-0.65 * env, 0, 0);
+      applyLabHandCurl(rightArm, 0.9, "fist");
+     } else if (act && labAct.type === "no") {
+      headGroup.rotation.y = Math.sin(t * 11) * 0.38 * env;
+      rightArm.shoulder.rotation.set(-0.95 * env, 0, -0.25 * env);
+      rightArm.wrist.rotation.z = labWristVal + Math.sin(t * 12) * 0.3 * env;
+      applyLabHandCurl(rightArm, 0, "open");
+     } else {
+      // Idle breathing + keep manual finger/wrist sliders intact (no auto-zero bug!)
+      rightArm.shoulder.rotation.z = -0.08 + Math.sin(t * 1.9) * 0.025;
+      leftArm.shoulder.rotation.z = 0.08 - Math.sin(t * 1.9) * 0.025;
+      rightArm.elbow.rotation.x = -0.22;
+      leftArm.elbow.rotation.x = -0.22;
+      applyLabHandState();
+     }
+    }
+   }
+   labRenderer.render(labScene, labCamera);
+  };
+  loop();
+ }
+}
+
+document.querySelectorAll("[data-lab-style]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  labCfg.style = btn.dataset.labStyle;
+  document.querySelectorAll("[data-lab-style]").forEach(b => b.classList.toggle("secondary", b.dataset.labStyle !== labCfg.style));
+  rebuildLabCharacter();
+ });
+});
+document.getElementById("labGlassesToggle")?.addEventListener("change", (e) => {
+ labCfg.glasses = e.target.checked;
+ rebuildLabCharacter();
+});
+document.getElementById("labHeightSlider")?.addEventListener("input", (e) => {
+ labCfg.scale = parseFloat(e.target.value) || 1;
+ const hv = document.getElementById("labHeightVal");
+ if (hv) hv.textContent = labCfg.scale.toFixed(2) + "×";
+ if (labChar) labChar.scale.setScalar(labCfg.scale);
+});
+document.querySelectorAll("[data-lab-act]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  labAct = { type: btn.dataset.labAct, start: performance.now(), until: performance.now() + 1800 };
+  setLabStatus("تنفيذ حركة: " + btn.textContent.trim());
+ });
+});
+document.querySelectorAll("[data-lab-pose]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  labAct.until = 0;
+  setLabPose(btn.dataset.labPose);
+ });
+});
+document.querySelectorAll("[data-lab-side]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  labHandSide = btn.dataset.labSide;
+  document.querySelectorAll("[data-lab-side]").forEach(b => b.classList.toggle("secondary", b.dataset.labSide !== labHandSide));
+  const label = labHandSide === "both" ? "اليدان معاً" : (labHandSide === "right" ? "اليد اليمنى" : "اليد اليسرى");
+  setLabStatus("التحكم الآن في: " + label);
+ });
+});
+document.getElementById("labCurlSlider")?.addEventListener("input", (e) => {
+ labAct.until = 0;
+ labActivePose = "custom";
+ labCurlVal = parseFloat(e.target.value) || 0;
+ const cv = document.getElementById("labCurlVal");
+ if (cv) cv.textContent = Math.round(labCurlVal * 100) + "%";
+ applyLabHandState();
+});
+document.getElementById("labWristSlider")?.addEventListener("input", (e) => {
+ labAct.until = 0;
+ labWristVal = parseFloat(e.target.value) || 0;
+ const wv = document.getElementById("labWristVal");
+ if (wv) wv.textContent = labWristVal.toFixed(2);
+ applyLabHandState();
+});
+document.getElementById("labZoomHandBtn")?.addEventListener("click", () => {
+ labZoom = 1.65; labCamY = 1.05; labCamTargetY = 0.88;
+ setLabStatus("تم التقريب على اليد والأصابع — اسحب للتدوير");
+});
+document.getElementById("labResetViewBtn")?.addEventListener("click", () => {
+ labRotY = 0; labZoom = 4.1; labCamY = 1.45; labCamTargetY = 1.15;
+ labWristVal = 0; labActivePose = "rest"; labCurlVal = 0; labAct.until = 0;
+ const ws = document.getElementById("labWristSlider"); if (ws) ws.value = "0";
+ const wv = document.getElementById("labWristVal"); if (wv) wv.textContent = "0.00";
+ const cs = document.getElementById("labCurlSlider"); if (cs) cs.value = "0";
+ const cv = document.getElementById("labCurlVal"); if (cv) cv.textContent = "0%";
+ applyLabHandState();
+ setLabStatus("تمت إعادة العرض ووضع الراحة");
+});
+document.getElementById("labSaveBtn")?.addEventListener("click", () => {
+ try { localStorage.setItem(LAB_CFG_KEY, JSON.stringify(labCfg)); } catch (e) {}
+ showToast("تم حفظ تصميم شخصيتك بنجاح!", "success");
+});
+
+document.getElementById("labExportGlbBtn")?.addEventListener("click", async () => {
+ if (!labChar) { showToast("افتح المعمل أولاً.", "error"); return; }
+ if (!THREE.GLTFExporter) {
+  showToast("جارٍ تحميل محرّك التصدير...", "success");
+  const ok = await new Promise((resolve) => {
+   const sc = document.createElement("script");
+   sc.src = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js";
+   sc.onload = () => resolve(!!THREE.GLTFExporter);
+   sc.onerror = () => resolve(false);
+   document.head.appendChild(sc);
+  });
+  if (!ok) { showToast("تعذر تحميل GLTFExporter. تأكد من الإنترنت.", "error"); return; }
+ }
+ const exporter = new THREE.GLTFExporter();
+ exporter.parse(labChar, (result) => {
+  const blob = new Blob([result], { type: "model/gltf-binary" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "asnidni_avatar.glb";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  showToast("تم تصدير الشخصية asnidni_avatar.glb بنجاح!", "success");
+ }, { binary: true });
+});
 
 </script>
 </body>
