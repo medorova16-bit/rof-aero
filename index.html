@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -30,15 +29,14 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- background:var(--bg);
+ background:#090e18;
  color:var(--text);
- font-family:Tahoma,Arial,sans-serif;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
  font-size:var(--base-font);
  min-height:100vh;
- background-image:
-  radial-gradient(circle at 10% 10%,#17345a 0,transparent 35%),
-  radial-gradient(circle at 90% 80%,#291b4a 0,transparent 35%);
+ background-image:radial-gradient(circle at 50% -10%,#14233b 0,transparent 55%);
  overflow-x:hidden;
+ -webkit-font-smoothing:antialiased;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
@@ -108,6 +106,78 @@ body.reduce-motion .page.active{
  transition:none !important;
 }
 
+/* القائمة الجانبية (Hamburger Drawer) */
+.menu-btn{
+ width:42px;height:42px;border-radius:12px;
+ border:1px solid #ffffff22;background:#111927;
+ color:var(--text);font-size:21px;
+ display:grid;place-items:center;flex-shrink:0;
+ transition:border-color .15s,background .15s;
+}
+.menu-btn:hover{border-color:var(--cyan);background:#172235}
+.status-dot{
+ width:9px;height:9px;border-radius:50%;
+ background:var(--green);display:inline-block;
+ box-shadow:0 0 0 3px #60e8b322;flex-shrink:0;
+}
+.status-dot.offline{background:var(--amber);box-shadow:0 0 0 3px #ffcb6b28}
+.drawer-backdrop{
+ position:fixed;inset:0;background:#00000099;
+ backdrop-filter:blur(3px);z-index:90;
+ opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.side-drawer{
+ position:fixed;top:0;right:0;bottom:0;z-index:100;
+ width:min(82vw,310px);
+ background:#0d1422;
+ border-left:1px solid #ffffff1a;
+ padding:18px 16px 26px;
+ display:flex;flex-direction:column;gap:14px;
+ transform:translateX(105%);
+ transition:transform .25s cubic-bezier(.22,.8,.22,1);
+ overflow-y:auto;
+}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{
+ display:flex;justify-content:space-between;align-items:center;
+ padding-bottom:12px;border-bottom:1px solid #ffffff14;
+}
+.drawer-close{
+ width:36px;height:36px;border-radius:10px;
+ border:1px solid #ffffff1c;background:#ffffff0a;
+ color:var(--text);font-size:18px;display:grid;place-items:center;
+}
+.drawer-section-label{
+ font-size:11px;color:#8fa3be;margin:4px 4px 2px;font-weight:bold;
+}
+.drawer-nav{display:flex;flex-direction:column;gap:4px}
+.drawer-link{
+ width:100%;text-align:right;border:0;background:transparent;
+ color:#e4edf9;border-radius:12px;padding:11px 12px;
+ font-size:calc(13.5px * var(--font-scale));
+ display:flex;align-items:center;gap:10px;
+ transition:background .14s;
+}
+.drawer-link:hover{background:#162236;color:#fff}
+.drawer-quick{
+ background:#121b2c;border:1px solid #ffffff12;
+ border-radius:14px;padding:11px 12px;
+ display:flex;flex-direction:column;gap:10px;
+}
+.drawer-font-row{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.drawer-mini-btn{
+ border:1px solid #ffffff1e;background:#1a273e;color:#fff;
+ border-radius:9px;padding:6px 12px;font-size:13px;font-weight:bold;
+}
+body.high-contrast .side-drawer,
+body.high-contrast .drawer-quick,
+body.high-contrast .menu-btn{
+ background:#000 !important;border-color:#ffe600 !important;
+}
+
 header{
  position:sticky;top:0;z-index:20;
  background:#080d19ed;
@@ -158,58 +228,167 @@ main{max-width:1000px;margin:auto;padding:20px 15px 76px}
 @keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 .hero{
- padding:25px 21px;border-radius:25px;
- background:linear-gradient(120deg,#173354,#1a1d40,#29204b);
- border:1px solid #ffffff18;
- margin-bottom:22px;
+ padding:26px 8px 20px;
+ text-align:right;
+ margin-bottom:14px;
 }
-.hero h1{font-size:calc(27px * var(--font-scale));margin:0 0 12px;line-height:1.4}
-.hero p{color:#c1cce0;font-size:calc(13.5px * var(--font-scale));line-height:2;margin:0}
-.hero-footer{
- margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+.hero h1{
+ font-size:calc(28px * var(--font-scale));
+ font-weight:700;
+ margin:0 0 8px;
+ line-height:1.35;
+ letter-spacing:-.2px;
 }
-.tag{
- display:inline-block;padding:7px 13px;
- border-radius:20px;background:#35d9ee20;color:var(--cyan);
- font-size:11px;letter-spacing:.3px;
+.hero p{
+ color:#9cb0ca;
+ font-size:calc(14px * var(--font-scale));
+ line-height:1.75;
+ margin:0;
+ max-width:560px;
 }
-.sos-quick{
- background:linear-gradient(110deg,#ff4f64,#ff8a65);
- color:#fff;border:0;border-radius:99px;
- padding:9px 16px;font-weight:bold;
- font-size:calc(12.5px * var(--font-scale));
-}
-.sos-quick:hover{filter:brightness(1.08)}
 
-.heading{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 15px;gap:8px}
-.heading h2{font-size:calc(19px * var(--font-scale));margin:0}
-.heading span{font-size:11px;color:#93a4bd}
+/* رموز 3D وكروت كبيرة نظيفة */
+.icon-3d{
+ width:62px;height:62px;border-radius:19px;
+ display:grid;place-items:center;font-size:31px;flex-shrink:0;
+ position:relative;
+ box-shadow:0 12px 22px #00000066,inset 0 2px 3px #ffffff55,inset 0 -6px 10px #00000044;
+ transform:perspective(300px) rotateX(6deg);
+}
+.icon-3d.purple{background:linear-gradient(145deg,#8b5cf6,#4c1d95)}
+.icon-3d.cyan{background:linear-gradient(145deg,#38d9e8,#1d4ed8)}
+.icon-3d.green{background:linear-gradient(145deg,#34d399,#065f46)}
+.icon-3d.red{background:linear-gradient(145deg,#ff6b7a,#9f1239)}
+.icon-3d.amber{background:linear-gradient(145deg,#fbbf24,#92400e)}
+.icon-3d.pink{background:linear-gradient(145deg,#f472b6,#831843)}
 
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.hub-list{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ margin-top:14px;
+}
+.hub-card{
+ width:100%;text-align:center;color:var(--text);
+ background:linear-gradient(155deg,#151f33,#0e1524);
+ border:1px solid #ffffff16;border-radius:24px;
+ padding:24px 16px;
+ min-height:185px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+ box-shadow:0 10px 26px #00000048;
+ transition:transform .16s,border-color .18s;
+}
+.hub-card:hover{border-color:#35d9ee66;transform:translateY(-2px)}
+.hub-card:active{transform:scale(.98)}
+.hub-card h3{font-size:calc(16.5px * var(--font-scale));margin:0 0 6px;font-weight:700;line-height:1.35}
+.hub-card p{font-size:calc(12px * var(--font-scale));color:#9cb0ca;margin:0;line-height:1.55}
+@media(max-width:390px){
+ .hub-list{gap:10px}
+ .hub-card{padding:18px 10px;min-height:168px}
+ .hub-card h3{font-size:calc(14.5px * var(--font-scale))}
+ .icon-3d{width:54px;height:54px;font-size:27px;border-radius:16px}
+}
+body.high-contrast .hub-card{background:#000 !important;border:2px solid #ffe600 !important}
+body.high-contrast .icon-3d{box-shadow:none !important;border:2px solid #ffe600 !important;background:#000 !important}
+
+.core-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ margin-top:14px;
+}
+.core-card{
+ width:100%;
+ text-align:right;
+ color:var(--text);
+ background:#111927;
+ border:1px solid #ffffff14;
+ border-radius:20px;
+ padding:22px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:12px;
+ transition:border-color .18s,background .18s,transform .15s;
+}
+.core-card:hover{border-color:#35d9ee66;background:#152033;transform:translateY(-2px)}
+.core-card:active{transform:scale(.98)}
+.core-card.sos-card{
+ background:#1c141a;
+ border-color:#ff6b7a38;
+}
+.core-card.sos-card:hover{border-color:#ff6b7a88;background:#241820}
+.core-icon{
+ width:44px;height:44px;border-radius:13px;
+ display:grid;place-items:center;font-size:22px;
+ background:#ffffff0d;
+}
+.core-card.sos-card .core-icon{background:#ff6b7a22}
+.core-card h3{font-size:calc(16.5px * var(--font-scale));margin:0;font-weight:700}
+.core-card p{font-size:calc(12.5px * var(--font-scale));color:#93a6c0;line-height:1.65;margin:0}
+
+.utility-strip{
+ margin-top:20px;
+ padding-top:18px;
+ border-top:1px solid #ffffff12;
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ align-items:center;
+}
+.util-btn{
+ flex:1;min-width:135px;
+ background:#0e1522;
+ border:1px solid #ffffff14;
+ color:#d7e4f5;
+ border-radius:14px;
+ padding:12px 14px;
+ font-size:calc(13px * var(--font-scale));
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ transition:border-color .15s,background .15s;
+}
+.util-btn:hover{border-color:#35d9ee55;background:#141e30}
+
+.sub-tabs{
+ display:flex;flex-wrap:wrap;gap:6px;
+ background:#0c1320;border:1px solid #ffffff14;
+ border-radius:14px;padding:5px;margin-bottom:14px;
+}
+.sub-tab{
+ flex:1;min-width:90px;border:0;background:transparent;
+ color:#9cb0ca;border-radius:10px;padding:9px 10px;
+ font-size:calc(12.5px * var(--font-scale));font-weight:600;
+ transition:.15s;
+}
+.sub-tab.active{background:#1a2b45;color:#ffffff}
+
+body.high-contrast .core-card,
+body.high-contrast .util-btn,
+body.high-contrast .sub-tabs{
+ background:#000 !important;border:2px solid #ffe600 !important;
+}
+body.high-contrast .sub-tab.active{background:#ffe600 !important;color:#000 !important}
+
+@media(max-width:560px){
+ .core-grid{grid-template-columns:1fr;gap:11px}
+ .core-card{padding:18px 16px;flex-direction:row;align-items:center;gap:14px}
+ .core-card p{font-size:calc(12px * var(--font-scale))}
+ .hero h1{font-size:calc(24px * var(--font-scale))}
+}
+
+/* تنسيق قديم محفوظ لأي عناصر ثانوية */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{
- width:100%;min-height:165px;text-align:right;color:white;
- border:1px solid #ffffff16;border-radius:22px;padding:17px;
- background:linear-gradient(145deg,#1a2b45,#101827);
- box-shadow:0 12px 25px #0005,inset 0 1px #ffffff12;
- display:flex;flex-direction:column;align-items:flex-start;
- position:relative;overflow:hidden;transition:.2s;
+ width:100%;text-align:right;color:white;
+ border:1px solid #ffffff14;border-radius:18px;padding:16px;
+ background:#111927;display:flex;flex-direction:column;align-items:flex-start;
+ position:relative;transition:.18s;
 }
-.card:active{transform:scale(.97)}
-.card:hover{border-color:#35d9ee88;transform:translateY(-3px)}
-.card:after{
- content:"";position:absolute;left:-35px;bottom:-55px;
- width:110px;height:110px;border-radius:50%;
- background:var(--glow,#35d9ee);opacity:.12;filter:blur(15px);
- pointer-events:none;
-}
-.card-icon{
- width:49px;height:49px;border-radius:16px;
- display:grid;place-items:center;font-size:25px;
- background:#35d9ee20;margin-bottom:13px;
-}
-.card h3{font-size:calc(15px * var(--font-scale));margin:0 0 8px}
-.card p{font-size:calc(11.5px * var(--font-scale));color:#a8b7cd;line-height:1.8;margin:0}
-.arrow{position:absolute;left:16px;top:18px;color:var(--cyan);font-size:20px}
+.card:hover{border-color:#35d9ee66}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#ffffff0d;margin-bottom:10px}
+.card h3{font-size:calc(15px * var(--font-scale));margin:0 0 6px}
+.card p{font-size:calc(12px * var(--font-scale));color:#93a6c0;line-height:1.6;margin:0}
+.arrow{display:none}
 
 .back{
  padding:11px 16px;border:1px solid #ffffff20;
@@ -222,7 +401,7 @@ main{max-width:1000px;margin:auto;padding:20px 15px 76px}
 
 .panel-title{
  padding:20px;border-radius:20px;
- background:linear-gradient(120deg,#173354,#211e43);
+ background:#111927;
  border:1px solid #ffffff18;margin-bottom:17px;
 }
 .panel-title h2{margin:0 0 9px;font-size:calc(21px * var(--font-scale))}
@@ -230,7 +409,7 @@ main{max-width:1000px;margin:auto;padding:20px 15px 76px}
 
 .box{
  padding:17px;border-radius:19px;
- background:var(--surface);border:1px solid #ffffff13;
+ background:#111927;border:1px solid #ffffff12;
  margin-bottom:14px;
 }
 .box h3{font-size:calc(15.5px * var(--font-scale));margin:0 0 13px}
@@ -292,20 +471,23 @@ video{
  background:var(--cyan);color:#06101c;border-color:var(--cyan);font-weight:bold;
 }
 .phrase-grid{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;
+ display:flex;flex-direction:column;gap:8px;
 }
 .phrase-card{
- background:var(--surface-2);border:1px solid #ffffff16;
- border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:8px;
+ background:var(--surface-2);border:1px solid #ffffff14;
+ border-radius:14px;padding:11px 12px;
+ display:flex;flex-direction:column;gap:6px;
 }
 .phrase-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.phrase-emoji{font-size:24px}
+.phrase-emoji{font-size:20px}
 .phrase-cat{
- font-size:10px;padding:3px 8px;border-radius:99px;
+ font-size:10px;padding:2px 8px;border-radius:99px;
  background:#35d9ee1a;color:var(--cyan);
 }
-.phrase-title{font-weight:bold;font-size:calc(14px * var(--font-scale));margin:0}
-.phrase-desc{font-size:calc(11.5px * var(--font-scale));color:var(--muted);line-height:1.7;margin:0}
+.phrase-title{font-weight:bold;font-size:calc(13.5px * var(--font-scale));margin:0}
+.phrase-desc{font-size:calc(11.5px * var(--font-scale));color:var(--muted);line-height:1.55;margin:0}
+.phrase-card .btn-row{gap:6px}
+.phrase-card .action{padding:7px 12px;font-size:calc(12px * var(--font-scale));border-radius:10px}
 
 /* جهات اتصال الطوارئ */
 .contact-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -316,6 +498,92 @@ video{
 .contact-info strong{display:block;font-size:calc(14px * var(--font-scale))}
 .contact-info span{color:var(--muted);font-size:calc(12px * var(--font-scale));direction:ltr;display:inline-block}
 
+/* استوديو المحادثة الحية 3D (طرفين) */
+.avatar-stage{
+ position:relative;border-radius:18px;overflow:hidden;
+ background:radial-gradient(circle,#1e3454,#090f1d 72%);
+ border:1px solid #35d9ee33;height:230px;margin-bottom:10px;
+}
+.avatar-stage #avatarCanvas{width:100%;height:230px;display:block}
+.avatar-caption{
+ background:#0b1525;border:1px solid #35d9ee44;
+ color:#eef7ff;border-radius:12px;padding:9px 12px;
+ font-size:calc(13px * var(--font-scale));text-align:center;
+ margin-bottom:10px;
+}
+.room-bar{
+ background:#0c1729;border:1px solid #35d9ee33;
+ border-radius:14px;padding:11px;margin-bottom:10px;
+ display:flex;flex-direction:column;gap:8px;
+}
+.room-code-pill{
+ display:inline-flex;align-items:center;gap:6px;
+ background:#173354;color:#62eaff;border:1px solid #35d9ee55;
+ border-radius:10px;padding:6px 12px;font-family:monospace;
+ font-size:14px;font-weight:bold;direction:ltr;
+}
+body.high-contrast .room-bar,
+body.high-contrast .room-code-pill{
+ background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important;
+}
+.avatar-top-bar{
+ position:absolute;top:8px;right:8px;left:8px;
+ display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.avatar-mini-btn{
+ background:#080d19cc;color:#e6f2ff;border:1px solid #ffffff24;
+ border-radius:99px;padding:5px 10px;font-size:11px;
+ backdrop-filter:blur(4px);
+}
+.live-thread{
+ background:var(--surface-2);border:1px solid #ffffff12;
+ border-radius:15px;padding:12px;
+ min-height:140px;max-height:240px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:8px;margin-bottom:10px;
+}
+.bubble{
+ max-width:86%;padding:9px 13px;border-radius:14px;
+ font-size:calc(13px * var(--font-scale));line-height:1.65;
+}
+.bubble.hearing{
+ align-self:flex-start;background:#16304f;color:#ebf6ff;
+ border-bottom-right-radius:4px;border:1px solid #35d9ee33;
+}
+.bubble.deaf{
+ align-self:flex-end;background:#133529;color:#e4fff4;
+ border-bottom-left-radius:4px;border:1px solid #60e8b333;
+}
+.bubble small{display:block;font-size:10px;opacity:.75;margin-bottom:2px}
+.sign-pad{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:6px;
+}
+@media(max-width:460px){.sign-pad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sign-pad-btn{
+ background:#132b24;border:1px solid #60e8b333;color:#e8fff5;
+ border-radius:12px;padding:10px 8px;font-size:calc(12.5px * var(--font-scale));
+ font-weight:bold;text-align:center;transition:.14s;
+}
+.sign-pad-btn:active{transform:scale(.96)}
+.sign-pad-btn:hover{border-color:#60e8b388}
+body.high-contrast .avatar-caption,
+body.high-contrast .bubble,
+body.high-contrast .sign-pad-btn{
+ background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important;
+}
+
+.hand-cam-wrap{
+ position:relative;border-radius:15px;overflow:hidden;background:#000;
+ margin-top:10px;border:1px solid #35d9ee44;min-height:180px;display:none;
+}
+.hand-cam-wrap video{display:block !important;width:100%;max-height:260px;margin:0;object-fit:cover;transform:scaleX(-1)}
+#handOverlayCanvas{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1);
+}
+.hand-badge{
+ position:absolute;top:10px;right:10px;
+ background:#080d19e0;border:1px solid #60e8b388;color:#60e8b3;
+ border-radius:99px;padding:5px 11px;font-size:12px;font-weight:bold;
+}
 /* لوحة العبارات السريعة بخط ضخم (AAC) */
 .aac-grid{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px;
@@ -381,6 +649,28 @@ body.high-contrast .hud-pill,
 body.high-contrast .route-step{
  background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important;
 }
+
+/* وضع الخريطة التفاعلية لجميع الفئات */
+.map-visual-card{
+ background:linear-gradient(145deg,#132a46,#0d192b);
+ border:2px solid #35d9ee66;border-radius:18px;
+ padding:16px;text-align:center;margin-bottom:12px;
+ display:none;
+}
+.map-visual-card.show{display:block}
+.big-dir-arrow{font-size:48px;line-height:1.1;display:block}
+.big-dir-dist{font-size:calc(28px * var(--font-scale));font-weight:bold;color:var(--cyan);margin:4px 0}
+.big-dir-label{font-size:calc(16px * var(--font-scale));color:#fff}
+.map-voice-hero{
+ width:100%;padding:16px;border-radius:16px;
+ background:linear-gradient(110deg,#35d9ee,#587bff);
+ color:#06101c;font-weight:bold;font-size:calc(15.5px * var(--font-scale));
+ border:0;margin-bottom:10px;display:none;
+}
+.map-voice-hero.show{display:block}
+.map-sign-bar{display:none;margin-bottom:12px}
+.map-sign-bar.show{display:block}
+body.high-contrast .map-visual-card{background:#000 !important;border:2px solid #ffe600 !important}
 
 /* شريط أمان العصا البيضاء ورادار الأماكن القريبة */
 .safety-banner{
@@ -499,6 +789,27 @@ body.high-contrast .bot-chat{
  color:var(--cyan);font-family:monospace;font-weight:bold;margin-left:5px;
 }
 
+/* زر قراءة الشاشة بالكامل للمكفوف */
+.read-screen-fab{
+ position:fixed;bottom:18px;left:16px;z-index:60;
+ border:1px solid #35d9ee66;border-radius:99px;
+ padding:11px 16px;
+ background:linear-gradient(120deg,#122642,#0d192b);
+ color:#ffffff;font-weight:bold;
+ font-size:calc(13px * var(--font-scale));
+ box-shadow:0 10px 26px #00000088;
+ display:inline-flex;align-items:center;gap:7px;
+ transition:transform .15s,background .15s;
+}
+.read-screen-fab:hover{border-color:#35d9ee;transform:translateY(-2px)}
+.read-screen-fab.reading{
+ background:linear-gradient(120deg,#ff4f64,#c81e45);
+ border-color:#ff9aa6;
+}
+body.high-contrast .read-screen-fab{
+ background:#ffe600 !important;color:#000 !important;border:2px solid #fff !important;
+}
+
 .toast-container{
  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
  z-index:99;display:flex;flex-direction:column;gap:8px;
@@ -521,7 +832,7 @@ body.high-contrast .bot-chat{
 footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 
 @media(min-width:720px){
- .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:420px){
  .cards{gap:9px}
@@ -540,101 +851,293 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   <div><strong>ضي</strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
-  <button class="icon-btn" type="button" id="quickContrast" aria-label="تبديل وضع التباين العالي">◐ تباين عالٍ</button>
-  <span class="status" id="systemStatus" role="status" aria-live="polite">● النظام جاهز</span>
+  <span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
+  <button class="menu-btn" type="button" id="menuOpenBtn" aria-label="فتح القائمة والإعدادات" aria-expanded="false" aria-controls="sideDrawer">☰</button>
  </div>
 </header>
 
-<main>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية والإعدادات">
+ <div class="drawer-head">
+  <div class="logo">
+   <div class="logo-icon" style="width:36px;height:36px;font-size:19px" aria-hidden="true">ض</div>
+   <div><strong style="font-size:16px">ضي</strong><small>القائمة والإعدادات</small></div>
+  </div>
+  <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
+ </div>
 
-<!-- الصفحة الرئيسية -->
-<section class="page active" id="home" aria-label="الصفحة الرئيسية">
- <div class="hero">
-  <h1>التكنولوجيا للجميع ❤️</h1>
-  <p>منصة ضي للتواصل والمساعدة والتنقل. خدمات ذكية لدعم استقلالية الأشخاص ذوي الإعاقة وتسهيل حياتهم اليومية في مكان واحد.</p>
-  <div class="hero-footer">
-   <span class="tag">ضي • نور للجميع</span>
-   <button class="sos-quick" type="button" id="quickSosBtn" aria-label="طلب مساعدة سريعة">🆘 استغاثة سريعة</button>
+ <div class="drawer-quick">
+  <div class="drawer-font-row">
+   <span style="font-size:13px">قراءة الشاشة</span>
+   <button class="drawer-mini-btn" type="button" id="drawerReadScreen">🔊 اقرأ الآن</button>
+  </div>
+  <div class="drawer-font-row">
+   <span style="font-size:13px">التباين العالي</span>
+   <button class="drawer-mini-btn" type="button" id="quickContrast">◐ تبديل</button>
+  </div>
+  <div class="drawer-font-row">
+   <span style="font-size:13px">حجم الخط</span>
+   <div style="display:flex;gap:6px;align-items:center">
+    <button class="drawer-mini-btn" type="button" id="drawerFontMinus" aria-label="تصغير الخط">−</button>
+    <button class="drawer-mini-btn" type="button" id="drawerFontPlus" aria-label="تكبير الخط">+</button>
+   </div>
   </div>
  </div>
 
- <div class="heading"><h2>اختر الخدمة</h2><span>اضغط على الكارت</span></div>
+ <div class="drawer-section-label">الأقسام</div>
+ <nav class="drawer-nav" aria-label="تنقل سريع">
+  <button class="drawer-link" type="button" data-drawer-page="home">🏠 الرئيسية</button>
+  <button class="drawer-link" type="button" data-drawer-page="hearing">🦻 السمع والتواصل</button>
+  <button class="drawer-link" type="button" data-drawer-page="sign_hub">🤟 مساعد لغة الإشارة</button>
+  <button class="drawer-link" type="button" data-drawer-page="sign_record">🎥 تسجيل لغة الإشارة</button>
+  <button class="drawer-link" type="button" data-drawer-page="sign">📖 قاموس الإشارة</button>
+  <button class="drawer-link" type="button" data-drawer-page="blind_hub">🧭 مساعد المكفوفين</button>
+  <button class="drawer-link" type="button" data-drawer-page="map">🗺️ الخريطة والملاحة</button>
+  <button class="drawer-link" type="button" data-drawer-page="blind">👁️ مساعد البصر</button>
+  <button class="drawer-link" type="button" data-drawer-page="mobility">♿ الإملاء الصوتي</button>
+  <button class="drawer-link" type="button" data-drawer-page="live">🌐 المحادثة الحية 3D</button>
+  <button class="drawer-link" type="button" data-drawer-page="village">🏘️ قرية المكفوف 3D</button>
+  <button class="drawer-link" type="button" data-drawer-page="help">🆘 طوارئ ومساعدة</button>
+  <button class="drawer-link" type="button" data-drawer-page="settings">⚙️ الإعدادات الكاملة</button>
+ </nav>
+</aside>
 
- <div class="cards">
-  <button class="card" type="button" data-page="sign" aria-label="لغة الإشارة">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🤟</div>
-   <h3>لغة الإشارة</h3><p>الكاميرا وقاموس العبارات اليومية.</p>
+<main>
+
+<!-- الصفحة الرئيسية (كروت كبيرة برموز 3D بدون لخبطة) -->
+<section class="page active" id="home" aria-label="الصفحة الرئيسية">
+ <div class="hero" style="padding:18px 6px 8px;margin-bottom:8px">
+  <h1>أهلاً بك في ضي</h1>
+  <p>اختر المساعد الذي تحتاجه بضغطة واحدة.</p>
+ </div>
+
+ <div class="hub-list">
+  <button class="hub-card" type="button" data-page="sign_hub" aria-label="مساعد لغة الإشارة">
+   <div class="icon-3d purple" aria-hidden="true">🤟</div>
+   <div>
+    <h3>مساعد لغة الإشارة</h3>
+    <p>محادثة 3D لايف، تسجيل إشاراتك، والقاموس المصري.</p>
+   </div>
   </button>
-  <button class="card" type="button" data-page="hearing" aria-label="الصم وضعاف السمع">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🦻</div>
-   <h3>الصم وضعاف السمع</h3><p>تحويل الكلام المسموع إلى نص.</p>
+
+  <button class="hub-card" type="button" data-page="blind_hub" aria-label="مساعد المكفوفين والتنقل">
+   <div class="icon-3d cyan" aria-hidden="true">🧭</div>
+   <div>
+    <h3>مساعد المكفوفين والتنقل</h3>
+    <p>الملاحة الصوتية، الأماكن القريبة، وقرية 3D.</p>
+   </div>
   </button>
-  <button class="card" type="button" data-page="blind" aria-label="فاقدو البصر">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">👁️</div>
-   <h3>فاقدو البصر</h3><p>الموقع وفحص الإضاءة والمساعد الصوتي.</p>
+
+  <button class="hub-card" type="button" data-page="hearing" aria-label="السمع والكلام">
+   <div class="icon-3d green" aria-hidden="true">🦻</div>
+   <div>
+    <h3>السمع والكلام</h3>
+    <p>تحويل الكلام لنص ولوحة العبارات السريعة بخط ضخم.</p>
+   </div>
   </button>
-  <button class="card" type="button" data-page="mobility" aria-label="ذوو الإعاقة الحركية">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">♿</div>
-   <h3>ذوو الإعاقة الحركية</h3><p>الإملاء الصوتي والأوامر الصوتية.</p>
+
+  <button class="hub-card" type="button" data-page="mobility" aria-label="ذوو الإعاقة الحركية">
+   <div class="icon-3d amber" aria-hidden="true">♿</div>
+   <div>
+    <h3>ذوو الإعاقة الحركية</h3>
+    <p>الإملاء الصوتي والأوامر الصوتية للتنقل والتحكم.</p>
+   </div>
   </button>
-  <button class="card" type="button" data-page="live" aria-label="محادثة ثلاثية الأبعاد">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🌐</div>
-   <h3>LIVE TALK 3D</h3><p>محادثة بين الصوت والنص والشخصية.</p>
-  </button>
-  <button class="card" type="button" data-page="map" aria-label="الخريطة والتنقل">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🗺️</div>
-   <h3>الخريطة والتنقل</h3><p>تحديد الموقع وعرض الخريطة.</p>
-  </button>
-  <button class="card" type="button" data-page="help" aria-label="طلب المساعدة والطوارئ">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🆘</div>
-   <h3>طلب المساعدة</h3><p>جهات طوارئ محفوظة ورسالة SOS.</p>
-  </button>
-  <button class="card" type="button" data-page="village" aria-label="تجول افتراضي داخل قرية المكفوف 3D">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">🏘️</div>
-   <h3>قرية المكفوف 3D</h3><p>تجول افتراضي ورسم خط السير ثلاثي الأبعاد.</p>
-  </button>
-  <button class="card" type="button" data-page="settings" aria-label="الإعدادات">
-   <span class="arrow" aria-hidden="true">←</span><div class="card-icon" aria-hidden="true">⚙️</div>
-   <h3>الإعدادات</h3><p>التباين العالي والخط وتثبيت التطبيق.</p>
+
+  <button class="hub-card" type="button" id="quickSosBtn" aria-label="طوارئ ومساعدة" style="grid-column:1/-1;min-height:110px;flex-direction:row;text-align:right;justify-content:flex-start;padding:18px 22px;background:linear-gradient(155deg,#24141c,#140c12);border-color:#ff6b7a44">
+   <div class="icon-3d red" aria-hidden="true">🆘</div>
+   <div>
+    <h3>طوارئ ومساعدة</h3>
+    <p>رسالة استغاثة بموقعك، أرقام محفوظة، وبطاقة طبية.</p>
+   </div>
   </button>
  </div>
 </section>
 
-<!-- لغة الإشارة -->
+<!-- مساعد لغة الإشارة (القائمة الفرعية بكروت 3D كبيرة) -->
+<section class="page" id="sign_hub" aria-label="مساعد لغة الإشارة">
+ <button class="back" type="button" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🤟 مساعد لغة الإشارة</h2><p>كل أدوات لغة الإشارة في مكان واحد مرتّب وبسيط.</p></div>
+
+ <div class="hub-list">
+  <button class="hub-card" type="button" data-page="live" aria-label="محادثة 3D لايف">
+   <div class="icon-3d cyan" aria-hidden="true">🌐</div>
+   <div>
+    <h3>محادثة 3D لايف</h3>
+    <p>دردشة حية بين شخصين ومجسم 3D مع ربط تليفونين.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-page="sign_record" aria-label="تسجيل لغة الإشارة">
+   <div class="icon-3d pink" aria-hidden="true">🎥</div>
+   <div>
+    <h3>تسجيل لغة الإشارة</h3>
+    <p>سجّل حركة يد أي شخص قدام الكاميرا (ازيك، يلا بينا، عاوز أكل...) لبناء نموذجك.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-page="sign" aria-label="قاموس لغة الإشارة المصرية">
+   <div class="icon-3d amber" aria-hidden="true">📖</div>
+   <div>
+    <h3>قاموس الإشارة المصرية</h3>
+    <p>42 عبارة مصرية يومية مصنّفة مع وصف الحركة والنطق.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-open-map-mode="sign" aria-label="خريطة لغة الإشارة">
+   <div class="icon-3d green" aria-hidden="true">🗺️</div>
+   <div>
+    <h3>خريطة لغة الإشارة</h3>
+    <p>معالم بصرية سريعة وربط الوجهة بمجسم 3D.</p>
+   </div>
+  </button>
+ </div>
+</section>
+
+<!-- صفحة تسجيل لغة الإشارة (بناء قاعدة بيانات حقيقية لحركات اليد) -->
+<section class="page" id="sign_record" aria-label="تسجيل لغة الإشارة وتدريب الذكاء الاصطناعي">
+ <button class="back" type="button" data-page="sign_hub">→ رجوع لمساعد لغة الإشارة</button>
+ <div class="panel-title"><h2>🎥 تسجيل لغة الإشارة</h2><p>اطلب من الشخص الإشارة بيده أمام الكاميرا وسجّل كل عبارة لحفظها وتدريب النموذج عليها مستقبلاً.</p></div>
+
+ <div class="box">
+  <div class="btn-row">
+   <button class="action" type="button" id="recCamStartBtn">📷 تشغيل الكاميرا للتسجيل</button>
+   <button class="action secondary" type="button" id="recCamStopBtn">إيقاف</button>
+  </div>
+  <div class="hand-cam-wrap" id="recCamWrap">
+   <video id="recVideo" autoplay playsinline muted></video>
+   <canvas id="recOverlayCanvas"></canvas>
+   <span class="hand-badge" id="recHandBadge">الكاميرا جاهزة</span>
+  </div>
+
+  <input class="field" type="text" id="recSignName" placeholder="اكتب اسم الإشارة (مثال: ازيك، يلا بينا، عاوز أكل)" style="margin-top:12px">
+  <div class="chips" id="recQuickNames" aria-label="اقتراحات سريعة">
+   <button class="chip" type="button" data-rec-suggest="ازيك">ازيك</button>
+   <button class="chip" type="button" data-rec-suggest="يلا بينا">يلا بينا</button>
+   <button class="chip" type="button" data-rec-suggest="عاوز أكل">عاوز أكل</button>
+   <button class="chip" type="button" data-rec-suggest="عاوز ميه">عاوز ميه</button>
+   <button class="chip" type="button" data-rec-suggest="الحمد لله">الحمد لله</button>
+   <button class="chip" type="button" data-rec-suggest="شكراً">شكراً</button>
+  </div>
+
+  <div class="btn-row" style="margin-top:8px">
+   <button class="action" type="button" id="recSingleSampleBtn">📸 تسجيل عيّنة</button>
+   <button class="action secondary" type="button" id="recBurstBtn">🔴 تسجيل تلقائي (10 عينات)</button>
+  </div>
+  <div class="result" id="recStatus">اختر عبارة أو اكتبها، شغّل الكاميرا، وأظهر اليد أمامها ثم ابدأ التسجيل.</div>
+ </div>
+
+ <div class="box">
+  <h3>الإشارات المسجّلة والمحفوظة</h3>
+  <div class="chips" id="recSavedList"></div>
+  <div class="btn-row" style="margin-top:10px">
+   <button class="action" type="button" id="exportSignsDatasetBtn">⬇️ تصدير بيانات الإشارات (JSON)</button>
+   <button class="action danger" type="button" id="clearRecDatasetBtn">مسح الكل</button>
+  </div>
+ </div>
+</section>
+
+<!-- مساعد المكفوفين والتنقل (قائمة منظمة بكروت 3D كبيرة) -->
+<section class="page" id="blind_hub" aria-label="مساعد المكفوفين والتنقل">
+ <button class="back" type="button" data-home>→ العودة للرئيسية</button>
+ <div class="panel-title"><h2>🧭 مساعد المكفوفين والتنقل</h2><p>كل أدوات التنقل والمكفوفين في 4 كروت واضحة وسريعة.</p></div>
+
+ <div class="hub-list">
+  <button class="hub-card" type="button" data-page="map" aria-label="الخريطة والملاحة الذكية">
+   <div class="icon-3d cyan" aria-hidden="true">🗺️</div>
+   <div>
+    <h3>الملاحة والرادار</h3>
+    <p>توجيه صوتي، رادار الأماكن القريبة، وبوت المشي.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-page="village" aria-label="قرية المكفوف 3D">
+   <div class="icon-3d pink" aria-hidden="true">🏘️</div>
+   <div>
+    <h3>قرية المكفوف 3D</h3>
+    <p>تجول افتراضي ورسم خط السير ثلاثي الأبعاد.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-page="blind" aria-label="مساعد البصر والكاميرا">
+   <div class="icon-3d green" aria-hidden="true">👁️</div>
+   <div>
+    <h3>مساعد البصر</h3>
+    <p>فحص الإضاءة والألوان بالكاميرا والموقع الصوتي.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-page="guide" aria-label="دليل الجاهزية والإطلاق">
+   <div class="icon-3d amber" aria-hidden="true">✅</div>
+   <div>
+    <h3>جاهزية الإطلاق</h3>
+    <p>قائمة فحص TalkBack، مجسمات .glb، والفيديوهات.</p>
+   </div>
+  </button>
+ </div>
+</section>
+
+<!-- صفحة دليل الجاهزية والإطلاق -->
+<section class="page" id="guide" aria-label="دليل جاهزية الإطلاق">
+ <button class="back" type="button" data-page="blind_hub">→ رجوع لمساعد المكفوفين</button>
+ <div class="panel-title"><h2>✅ دليل جاهزية الإطلاق</h2><p>خطوات بسيطة لنقل ضي من نسخة تجريبية إلى تطبيق يعتمد عليه يومياً.</p></div>
+
+ <div class="box">
+  <h3>قائمة التحقق</h3>
+  <div id="launchChecklist" style="display:flex;flex-direction:column;gap:8px">
+   <label class="toggle-row" style="margin:0"><input class="switch-input" type="checkbox" data-check="pages"><span>تفعيل GitHub Pages برابط HTTPS آمن وتحديث <code>sw.js</code> إلى <code>./index.html</code></span></label>
+   <label class="toggle-row" style="margin:0"><input class="switch-input" type="checkbox" data-check="talkback"><span>اختبار التطبيق مع قارئ الشاشة الرسمي (TalkBack / VoiceOver)</span></label>
+   <label class="toggle-row" style="margin:0"><input class="switch-input" type="checkbox" data-check="p2p4g"><span>تجربة ربط تليفونين (WebRTC) على باقة 4G/5G</span></label>
+   <label class="toggle-row" style="margin:0"><input class="switch-input" type="checkbox" data-check="glb"><span>إضافة ملفّي <code>./models/male.glb</code> و<code>./models/female.glb</code> (التطبيق يحمّلهما تلقائياً)</span></label>
+   <label class="toggle-row" style="margin:0"><input class="switch-input" type="checkbox" data-check="videos"><span>ربط مقاطع فيديو الإشارة المصرية (حقل <code>videoUrl</code> في القاموس) بعد مراجعة مترجم معتمد</span></label>
+  </div>
+  <p class="note" id="launchProgress">التقدم: 0 / 5</p>
+ </div>
+</section>
+
+<!-- لغة الإشارة (واجهة منظمة بالتبويبات) -->
 <section class="page" id="sign" aria-label="قسم لغة الإشارة">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🤟 لغة الإشارة</h2><p>معاينة الكاميرا مع قاموس عملي للعبارات المصرية اليومية ووصف الحركة لكل إشارة.</p></div>
- <div class="box">
-  <h3>كاميرا الإشارة وجاهزية AI</h3>
-  <div class="btn-row">
-   <button class="action" type="button" id="cameraStart">تشغيل الكاميرا</button>
-   <button class="action secondary" type="button" id="cameraStop">إيقاف الكاميرا</button>
-  </div>
-  <video id="signVideo" autoplay playsinline muted></video>
-  <div class="result" id="cameraResult">الكاميرا متوقفة.</div>
-  <div class="stat-row">
-   <div class="stat-pill"><small>حالة البث</small><strong id="camStreamState">غير نشط</strong></div>
-   <div class="stat-pill"><small>دقة الصورة</small><strong id="camResolution">—</strong></div>
-   <div class="stat-pill"><small>تكامل AI</small><strong>جاهز لـ MediaPipe</strong></div>
-  </div>
-  <p class="note">المعاينة جاهزة للربط مع نموذج تتبع اليد (MediaPipe Hands / TensorFlow.js) المدرّب على لغة الإشارة المصرية.</p>
+ <div class="panel-title"><h2>🤟 لغة الإشارة</h2><p>قاموس عملي للغة الإشارة المصرية (42 عبارة مصنّفة)، الكاميرا، وتحويل الكتابة إلى صوت.</p></div>
+
+ <div class="sub-tabs" role="tablist" aria-label="أدوات لغة الإشارة">
+  <button class="sub-tab active" type="button" data-sign-tab="dict">القاموس</button>
+  <button class="sub-tab" type="button" data-sign-tab="cam">الكاميرا</button>
+  <button class="sub-tab" type="button" data-sign-tab="tts">كتابة ونطق</button>
  </div>
- <div class="box">
-  <h3>قاموس العبارات اليومية</h3>
+
+ <div class="box" data-sign-pane="dict">
+  <input class="field" type="search" id="phraseSearch" placeholder="ابحث عن عبارة (مثال: مساعدة، مستشفى، شكراً)..." style="margin-top:0">
   <div class="chips" id="phraseFilters" role="tablist" aria-label="تصنيف العبارات">
    <button class="chip active" type="button" data-cat="all">الكل</button>
    <button class="chip" type="button" data-cat="تحيات">تحيات</button>
    <button class="chip" type="button" data-cat="طوارئ">طوارئ</button>
-   <button class="chip" type="button" data-cat="مستشفى">مستشفى وصيدلية</button>
+   <button class="chip" type="button" data-cat="العائلة">العائلة</button>
+   <button class="chip" type="button" data-cat="مستشفى">مستشفى</button>
    <button class="chip" type="button" data-cat="مواصلات">مواصلات</button>
+   <button class="chip" type="button" data-cat="يومي">يومي وأكل</button>
   </div>
   <div class="phrase-grid" id="phraseGrid"></div>
-  <div class="result" id="signOutput">اختر أي عبارة لعرض وصف الإشارة ونطقها صوتياً أو تحريك الشخصية ثلاثية الأبعاد.</div>
+  <div class="result" id="signOutput">اضغط «نطق» أو «3D» على أي عبارة.</div>
+  <p class="note">ملاحظة: قد تختلف بعض الإشارات بشكل بسيط حسب المحافظة. يوصى لاحقاً بإضافة مقاطع فيديو موثّقة بمراجعة مترجمي لغة الإشارة المصرية المعتمدين.</p>
  </div>
- <div class="box">
-  <h3>تحويل النص إلى صوت</h3>
-  <textarea class="field" id="signText" placeholder="اكتب هنا..."></textarea>
-  <button class="action" type="button" data-speak="signText">🔊 استمع للنص</button>
+
+ <div class="box" data-sign-pane="cam" style="display:none">
+  <div class="btn-row">
+   <button class="action" type="button" id="cameraStart">تشغيل الكاميرا</button>
+   <button class="action secondary" type="button" id="cameraStop">إيقاف</button>
+  </div>
+  <video id="signVideo" autoplay playsinline muted></video>
+  <div class="result" id="cameraResult">الكاميرا متوقفة.</div>
+  <p class="note">البث: <strong id="camStreamState">غير نشط</strong> • الدقة: <strong id="camResolution">—</strong> • جاهز للربط لاحقاً بنموذج MediaPipe.</p>
+ </div>
+
+ <div class="box" data-sign-pane="tts" style="display:none">
+  <textarea class="field" id="signText" placeholder="اكتب رسالتك هنا لنطقها صوتياً..." style="min-height:130px;margin-top:0"></textarea>
+  <div class="btn-row">
+   <button class="action" type="button" data-speak="signText">🔊 نطق النص</button>
+   <button class="action secondary" type="button" data-clear="signText">مسح</button>
+  </div>
  </div>
 </section>
 
@@ -655,6 +1158,9 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   <h3>⚡ لوحة العبارات السريعة بخط ضخم (AAC)</h3>
   <p class="note" style="margin-top:0">اضغط على أي عبارة لنطقها فوراً وعرضها بحجم ضخم يقرأه الطرف الآخر بسهولة.</p>
   <div class="aac-grid" id="aacGrid"></div>
+ </div>
+ <div class="box" style="padding:12px">
+  <button class="action" type="button" data-open-map-mode="deaf" style="width:100%;justify-content:center">🗺️ فتح الخريطة البصرية للصم والبكم (بدون صوت + خط ضخم)</button>
  </div>
  <div class="box">
   <h3>اكتب رسالة للطرف الآخر</h3>
@@ -721,57 +1227,118 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   </div>
   <div class="result" id="mobilityCommand" aria-live="polite">قل مثلاً: افتح الخريطة، الإشارة، الصم، البصر، المحادثة، المساعدة، الإعدادات، أو الرئيسية.</div>
  </div>
+ <div class="box" style="padding:12px">
+  <button class="action" type="button" data-open-map-mode="voice" style="width:100%;justify-content:center">🎙️ فتح الخريطة الصوتية بالكامل (بدون لمس)</button>
+ </div>
 </section>
 
-<!-- المحادثة ثلاثية الأبعاد -->
-<section class="page" id="live" aria-label="قسم المحادثة ثلاثية الأبعاد">
+<!-- المحادثة الحية 3D بين السامع ومستخدم لغة الإشارة -->
+<section class="page" id="live" aria-label="المحادثة الحية ثلاثية الأبعاد">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🌐 ضي — LIVE TALK 3D</h2><p>واجهة تجريبية للتواصل بين الشخص السامع والشخص الذي يستخدم لغة الإشارة.</p></div>
- <div class="box">
-  <h3>الشخصية ثلاثية الأبعاد</h3>
-  <div class="avatar">
-   <canvas id="avatarCanvas"></canvas>
-   <div class="avatar-fallback" id="avatarFallback">تعذر تحميل مكتبة العرض ثلاثي الأبعاد (Three.js). تأكد من اتصالك بالإنترنت.</div>
+ <div class="panel-title"><h2>🌐 محادثة حية 3D</h2><p>محادثة فورية من طرفين: السامع يكتب أو يتكلم فتتحرك الشخصية 3D، ومستخدم الإشارة يختار إشارة فتُقرأ صوتياً فوراً.</p></div>
+
+ <div class="box" style="padding:13px">
+  <div class="avatar-stage" style="height:260px">
+   <canvas id="avatarCanvas" style="height:260px"></canvas>
+   <div class="avatar-top-bar">
+    <select id="avatarGender" aria-label="نوع الشخصية" class="avatar-mini-btn">
+     <option value="male">ذكر</option>
+     <option value="female">أنثى</option>
+    </select>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+     <label class="avatar-mini-btn" for="glbFileInput" style="cursor:pointer">📦 .glb</label>
+     <input type="file" id="glbFileInput" accept=".glb,.gltf" style="display:none">
+     <button class="avatar-mini-btn" type="button" id="avatarSpin360">360°</button>
+     <button class="avatar-mini-btn" type="button" id="avatarMove">👋</button>
+     <button class="avatar-mini-btn" type="button" id="avatarReset">إعادة</button>
+    </div>
+   </div>
+   <div class="avatar-fallback" id="avatarFallback">تعذر تحميل مكتبة Three.js ثلاثية الأبعاد.</div>
   </div>
-  <div class="btn-row">
-   <button class="action" type="button" id="avatarMove">👋 حركة تجريبية</button>
-   <button class="action secondary" type="button" id="avatarReset">إعادة الشخصية</button>
+  <div class="avatar-caption" id="avatarCaption">جاهز — اسحب للتدوير 360° أو ارفع مجسم .glb حقيقي</div>
+
+  <div class="room-bar" id="p2pRoomBar">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <strong style="font-size:13px">🔗 ربط تليفونين لايف (WebRTC)</strong>
+    <span id="p2pStatus" class="note" style="margin:0;color:#9cb0ca">غير متصل</span>
+   </div>
+   <div class="btn-row">
+    <button class="action" type="button" id="createRoomBtn" style="padding:7px 12px;font-size:12px">إنشاء غرفة</button>
+    <span class="room-code-pill" id="myRoomCode" style="display:none"></span>
+    <button class="action secondary" type="button" id="copyRoomBtn" style="display:none;padding:7px 11px;font-size:12px">نسخ الكود</button>
+   </div>
+   <div style="display:flex;gap:7px;flex-wrap:wrap">
+    <input class="field" type="text" id="joinRoomInput" placeholder="أدخل كود الغرفة من التليفون الآخر (مثال: DAY-4821)" style="flex:1;min-width:170px;margin:0;padding:9px 11px;font-size:12.5px" dir="ltr">
+    <button class="action secondary" type="button" id="joinRoomBtn" style="padding:8px 13px;font-size:12px">اتصال</button>
+   </div>
   </div>
-  <select class="field" id="avatarGender" aria-label="نوع الشخصية" style="margin-top:10px">
-   <option value="male">شخصية ذكر</option>
-   <option value="female">شخصية أنثى</option>
-  </select>
-  <p class="note">الشخصية الحالية نموذج بصري تجريبي وليست مترجماً فعلياً للغة الإشارة.</p>
- </div>
- <div class="box">
-  <h3>تحدث وسيظهر كلامك مكتوباً</h3>
-  <div class="btn-row">
-   <button class="action" type="button" data-listen="liveOutput">🎙️ ابدأ التحدث</button>
-   <button class="action secondary" type="button" data-stop>إيقاف</button>
-   <button class="action" type="button" id="moveAfterSpeech">👋 تحريك الشخصية</button>
+
+  <div class="live-thread" id="liveHistory" aria-live="polite">
+   <span class="history-empty note" style="text-align:center;margin:auto">المحادثة جاهزة — أرسل رسالة من أي طرف لتظهر هنا مع حركة 3D ونطق فوري.</span>
   </div>
-  <div class="result" id="liveOutput" aria-live="polite">النص سيظهر هنا.</div>
- </div>
- <div class="box">
-  <h3>اكتب رسالة للطرف الآخر</h3>
-  <textarea class="field" id="liveReply" placeholder="اكتب رسالتك..."></textarea>
-  <div class="btn-row">
-   <button class="action" type="button" id="sendReply">إرسال ونطق الرسالة</button>
-   <button class="action secondary" type="button" id="clearHistory">مسح السجل</button>
+
+  <div class="sub-tabs" role="tablist" aria-label="تبديل دور المتحدث">
+   <button class="sub-tab active" type="button" data-role="hearing">🦻 السامع (كلام/كتابة)</button>
+   <button class="sub-tab" type="button" data-role="deaf">🤟 مستخدم الإشارة</button>
+   <button class="sub-tab" type="button" data-role="cam">📷 الكاميرا</button>
   </div>
-  <div class="result history-list" id="liveHistory">
-   <span class="history-empty">سجل المحادثة فارغ حالياً.</span>
+
+  <div data-role-pane="hearing">
+   <div class="btn-row" style="margin-bottom:8px">
+    <button class="action" type="button" data-listen="liveReply">🎙️ تحدّث بالمايك</button>
+    <button class="action secondary" type="button" data-stop>إيقاف</button>
+    <button class="action secondary" type="button" id="clearHistory">مسح الدردشة</button>
+   </div>
+   <div style="display:flex;gap:8px;align-items:stretch">
+    <textarea class="field" id="liveReply" placeholder="اكتب للطرف الآخر فتتحرك الشخصية 3D فوراً..." style="margin:0;min-height:54px;flex:1"></textarea>
+    <button class="action" type="button" id="sendReply" style="white-space:nowrap">إرسال 3D</button>
+   </div>
   </div>
- </div>
- <div class="box">
-  <h3>كاميرا لغة الإشارة</h3>
-  <div class="btn-row">
-   <button class="action" type="button" id="liveCameraStart">تشغيل الكاميرا</button>
-   <button class="action secondary" type="button" id="liveCameraStop">إيقاف الكاميرا</button>
+
+  <div data-role-pane="deaf" style="display:none">
+   <p class="note" style="margin:0 0 6px">اضغط أي إشارة لإرسالها فوراً للطرف السامع مكتوبة ومسموعة بالصوت:</p>
+   <div class="sign-pad" id="liveSignPad">
+    <button class="sign-pad-btn" type="button" data-quick-sign="مرحباً" data-gesture="wave">👋 مرحباً</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="شكراً لك" data-gesture="thanks">🙏 شكراً</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="نعم، موافق" data-gesture="yes">👍 نعم</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="لا، غير موافق" data-gesture="no">✋ لا</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="أحتاج مساعدة من فضلك" data-gesture="sos">🆘 مساعدة</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="ممكن تكتب لي؟" data-gesture="wave">✍️ اكتب لي</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="أين الحمام؟" data-gesture="wave">🚻 الحمام؟</button>
+    <button class="sign-pad-btn" type="button" data-quick-sign="أنا بخير" data-gesture="thanks">💚 بخير</button>
+   </div>
   </div>
-  <video id="liveVideo" autoplay playsinline muted></video>
-  <div class="result" id="liveCameraResult">الكاميرا متوقفة.</div>
-  <p class="note">التعرف الحقيقي على الإشارات يحتاج نموذجاً مدرباً وقاموساً موثقاً.</p>
+
+  <div data-role-pane="cam" style="display:none">
+   <div class="btn-row">
+    <button class="action" type="button" id="liveCameraStart">🔴 بدء تتبع اليد لايف</button>
+    <button class="action secondary" type="button" id="liveCameraStop">إيقاف</button>
+   </div>
+   <div class="toggle-row" style="margin-top:8px">
+    <label for="autoSendGesture">إرسال الإشارة تلقائياً للسامع (نص + صوت)</label>
+    <input class="switch-input" type="checkbox" id="autoSendGesture" checked>
+   </div>
+   <div class="hand-cam-wrap" id="handCamWrap">
+    <video id="liveVideo" autoplay playsinline muted></video>
+    <canvas id="handOverlayCanvas"></canvas>
+    <span class="hand-badge" id="handGestureBadge">بانتظار حركة اليد...</span>
+   </div>
+   <div class="result" id="liveCameraResult">اضغط «بدء تتبع اليد لايف» لتفعيل كاميرا الذكاء الاصطناعي (MediaPipe Hands) وربط حركتك مباشرة بالمجسم ثلاثي الأبعاد.</div>
+   <p class="note">الإشارات الحية الافتراضية: ✋ انتظر • 👍 نعم • ✊ مساعدة • ✌️ سلام • ☝️ سؤال • 🤟 مرحباً — ويمكنك تدريب النموذج على إشاراتك المصرية الخاصة بالأسفل.</p>
+
+   <div style="margin-top:12px;padding-top:12px;border-top:1px solid #ffffff14">
+    <h3 style="margin:0 0 8px;font-size:calc(14px * var(--font-scale))">🧠 تدريب نموذج الذكاء الاصطناعي المخصص (محلياً على جهازك)</h3>
+    <p class="note" style="margin:0 0 8px">اكتب العبارة المصرية، ثبّت إشارة يدك أمام الكاميرا، ثم اضغط «التقاط عينة» (يُنصح بـ 5–10 عينات لكل إشارة).</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <input class="field" type="text" id="trainSignLabel" placeholder="اسم الإشارة (مثال: عاوز ميه / الحمد لله)" style="flex:1;min-width:170px;margin:0">
+     <button class="action" type="button" id="captureSampleBtn">📸 التقاط عينة</button>
+    </div>
+    <div class="chips" id="customModelList" style="margin-top:10px"></div>
+    <div class="btn-row" style="margin-top:6px">
+     <button class="action danger" type="button" id="clearCustomModelBtn" style="font-size:12px;padding:7px 12px">مسح بيانات التدريب</button>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -779,6 +1346,35 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <section class="page" id="map" aria-label="قسم الخريطة والتنقل">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>🗺️ الخريطة والتنقل الصوتي للمكفوفين</h2><p>تحديد الموقع، التوجيه الصوتي نحو وجهتك المحفوظة، وحساب المسافة والاتجاه بالبوصلة.</p></div>
+ <div class="sub-tabs" role="tablist" aria-label="اختر طريقة استخدام الخريطة">
+  <button class="sub-tab active" type="button" data-map-mode="voice">👁️♿ صوتي (كفيف/حركة)</button>
+  <button class="sub-tab" type="button" data-map-mode="sign">🤟 لغة الإشارة</button>
+  <button class="sub-tab" type="button" data-map-mode="deaf">🦻 صم وبكم (بصري)</button>
+ </div>
+
+ <button class="map-voice-hero show" type="button" id="mapVoiceCommandBtn">🎙️ تحدّث مع الخريطة الآن (قل: حواليا إيه / خدني البيت / أين أنا)</button>
+
+ <div class="map-visual-card" id="mapVisualCard" aria-live="polite">
+  <span class="big-dir-arrow" id="mapBigArrow">🧭</span>
+  <div class="big-dir-dist" id="mapBigDist">—</div>
+  <div class="big-dir-label" id="mapBigLabel">اختر وجهة لإظهار الاتجاه بخط ضخم بدون صوت</div>
+  <div class="btn-row" style="justify-content:center;margin-top:10px">
+   <button class="action" type="button" id="mapShowToDriverBtn">📺 عرض الوجهة بخط ضخم للناس</button>
+  </div>
+ </div>
+
+ <div class="map-sign-bar" id="mapSignBar">
+  <div class="chips">
+   <button class="chip" type="button" data-sign-map="مسجد">🕌 مسجد</button>
+   <button class="chip" type="button" data-sign-map="كنيسة">⛪ كنيسة</button>
+   <button class="chip" type="button" data-sign-map="صيدلية">💊 صيدلية</button>
+   <button class="chip" type="button" data-sign-map="مستشفى">🏥 مستشفى</button>
+   <button class="chip" type="button" data-sign-map="سوبر ماركت">🛒 ماركت</button>
+   <button class="chip" type="button" data-sign-map="محطة">🚌 محطة</button>
+  </div>
+  <button class="action secondary" type="button" id="mapSendSignTo3dBtn" style="width:100%;justify-content:center">👋 إرسال الوجهة لمجسم 3D في المحادثة</button>
+ </div>
+
  <div class="safety-banner" role="note">
   🦯 <strong>تنبيه أمان مع العصا البيضاء:</strong> هذه الخريطة والتنبيهات الصوتية هي <strong>مساعد إضافي فقط</strong> وليست بديلاً عن العصا البيضاء أو المرافق، لأن دقة GPS تتراوح عادة بين 5 و15 متراً ولا تكشف العوائق الأرضية.
  </div>
@@ -1055,6 +1651,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <footer>ضي © 2026 — التكنولوجيا للجميع</footer>
 </main>
 
+<button class="read-screen-fab" type="button" id="readScreenFab" aria-label="قراءة كل الشاشة بالصوت">🔊 اقرأ الشاشة</button>
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
 <div class="big-modal" id="bigTextModal" role="dialog" aria-modal="true" aria-label="عرض العبارة بخط ضخم">
@@ -1066,6 +1663,9 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 /* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
 (function initManifest() {
@@ -1142,7 +1742,7 @@ function setStatus(text, mode = "ok") {
  statusEl.style.color = mode === "busy" ? "#ffcb6b" : mode === "offline" ? "#ffcb6b" : "";
 }
 function updateNetworkBadge() {
- if (navigator.onLine) setStatus("● النظام جاهز", "ok");
+ if (navigator.onLine) setStatus("● جاهز", "ok");
  else setStatus("● وضع بدون إنترنت", "offline");
 }
 window.addEventListener("online", updateNetworkBadge);
@@ -1159,6 +1759,7 @@ function openPage(id) {
  const leavingLive = currentPageId === "live" && id !== "live";
  if (leavingLive) pauseAvatarLoop();
  if (currentPageId === "village" && id !== "village") pauseVillageLoop();
+ if (currentPageId === "sign_record" && id !== "sign_record") stopRecCamera();
 
  pages.forEach(p => p.classList.remove("active"));
  target.classList.add("active");
@@ -1169,6 +1770,7 @@ function openPage(id) {
   initAvatar();
   resizeAvatar();
   startAvatarLoop();
+  tryAutoLoadRepoGlb();
   if (pendingAvatarWave) {
    pendingAvatarWave = false;
    animateAvatar();
@@ -1367,8 +1969,308 @@ function stopCamera() {
 
 document.getElementById("cameraStart").addEventListener("click", () => startCamera("user"));
 document.getElementById("cameraStop").addEventListener("click", stopCamera);
-document.getElementById("liveCameraStart").addEventListener("click", () => startCamera("user"));
-document.getElementById("liveCameraStop").addEventListener("click", stopCamera);
+document.getElementById("liveCameraStart").addEventListener("click", startLiveHandTracking);
+document.getElementById("liveCameraStop").addEventListener("click", stopLiveHandTracking);
+
+/* ====== تتبع اليد لايف (MediaPipe Hands → المجسم 3D → نص وصوت) ====== */
+let mpHands = null, mpLoopActive = false, mpSending = false;
+let lastGestureKey = "", lastGestureStart = 0, lastSentGestureTime = 0;
+
+function isFingerExtended(lm, tipIdx, pipIdx) {
+ return lm[tipIdx].y < lm[pipIdx].y - 0.03;
+}
+
+function classifyLiveGesture(lm) {
+ const indexUp = isFingerExtended(lm, 8, 6);
+ const middleUp = isFingerExtended(lm, 12, 10);
+ const ringUp = isFingerExtended(lm, 16, 14);
+ const pinkyUp = isFingerExtended(lm, 20, 18);
+ const thumbUp = lm[4].y < lm[3].y - 0.04 && lm[4].y < lm[5].y;
+ const thumbOut = Math.abs(lm[4].x - lm[2].x) > 0.06;
+
+ if (thumbUp && !indexUp && !middleUp && !ringUp && !pinkyUp) {
+  return { key: "yes", text: "نعم / موافق", emoji: "👍", gesture: "yes" };
+ }
+ if (thumbOut && indexUp && pinkyUp && !middleUp && !ringUp) {
+  return { key: "hello", text: "مرحباً / أهلاً بك", emoji: "🤟", gesture: "wave" };
+ }
+ if (indexUp && middleUp && !ringUp && !pinkyUp) {
+  return { key: "peace", text: "سلام / أنا بخير", emoji: "✌️", gesture: "thanks" };
+ }
+ if (indexUp && !middleUp && !ringUp && !pinkyUp) {
+  return { key: "ask", text: "لحظة / عندي سؤال", emoji: "☝️", gesture: "wave" };
+ }
+ if (indexUp && middleUp && ringUp && pinkyUp) {
+  return { key: "open", text: "انتظر من فضلك", emoji: "✋", gesture: "no" };
+ }
+ if (!indexUp && !middleUp && !ringUp && !pinkyUp && !thumbUp) {
+  return { key: "sos", text: "أحتاج مساعدة", emoji: "✊", gesture: "sos" };
+ }
+ return null;
+}
+
+function drawHandLandmarks(ctx, lm, w, h) {
+ ctx.clearRect(0, 0, w, h);
+ ctx.fillStyle = "#35d9ee";
+ ctx.strokeStyle = "#60e8b3";
+ ctx.lineWidth = 2;
+ const chains = [
+  [0,1,2,3,4],[0,5,6,7,8],[0,9,10,11,12],[0,13,14,15,16],[0,17,18,19,20],[5,9,13,17]
+ ];
+ chains.forEach(chain => {
+  ctx.beginPath();
+  chain.forEach((idx, i) => {
+   const px = lm[idx].x * w, py = lm[idx].y * h;
+   if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+ });
+ lm.forEach(pt => {
+  ctx.beginPath();
+  ctx.arc(pt.x * w, pt.y * h, 4, 0, Math.PI * 2);
+  ctx.fill();
+ });
+}
+
+/* ====== نموذج AI مخصص لتعلّم إشارات اليد (Normalized KNN) ====== */
+const CUSTOM_MODEL_KEY = "day_custom_sign_model";
+let customSamples = []; // [{ label, vec: [63 floats] }]
+let latestHandLandmarks = null;
+
+try {
+ const loaded = JSON.parse(localStorage.getItem(CUSTOM_MODEL_KEY) || "[]");
+ if (Array.isArray(loaded)) customSamples = loaded;
+} catch (e) {}
+
+function persistCustomModel() {
+ try { localStorage.setItem(CUSTOM_MODEL_KEY, JSON.stringify(customSamples)); } catch (e) {}
+}
+
+function normalizeLandmarks(lm) {
+ const base = lm[0];
+ let maxDist = 0.0001;
+ const raw = lm.map(pt => {
+  const dx = pt.x - base.x;
+  const dy = pt.y - base.y;
+  const dz = (pt.z || 0) - (base.z || 0);
+  const d = Math.hypot(dx, dy, dz);
+  if (d > maxDist) maxDist = d;
+  return [dx, dy, dz];
+ });
+ const vec = [];
+ raw.forEach(([dx, dy, dz]) => {
+  vec.push(Number((dx / maxDist).toFixed(4)));
+  vec.push(Number((dy / maxDist).toFixed(4)));
+  vec.push(Number((dz / maxDist).toFixed(4)));
+ });
+ return vec;
+}
+
+function vecDistance(a, b) {
+ let sum = 0;
+ for (let i = 0; i < a.length; i++) {
+  const d = a[i] - b[i];
+  sum += d * d;
+ }
+ return Math.sqrt(sum);
+}
+
+function predictCustomSign(lm) {
+ if (!customSamples.length) return null;
+ const vec = normalizeLandmarks(lm);
+ const scored = customSamples
+  .map(s => ({ label: s.label, dist: vecDistance(vec, s.vec) }))
+  .sort((a, b) => a.dist - b.dist);
+
+ const k = Math.min(3, scored.length);
+ const top = scored.slice(0, k);
+ const bestDist = top[0].dist;
+ if (bestDist > 0.62) return null; // بعيد جداً عن أي عينة مدربة
+
+ const votes = {};
+ top.forEach(item => { votes[item.label] = (votes[item.label] || 0) + 1; });
+ let bestLabel = top[0].label, bestVote = 0;
+ Object.keys(votes).forEach(lbl => {
+  if (votes[lbl] > bestVote) { bestVote = votes[lbl]; bestLabel = lbl; }
+ });
+ const conf = Math.max(55, Math.min(99, Math.round((1 - bestDist / 1.1) * 100)));
+ return {
+  key: "custom_" + bestLabel,
+  text: bestLabel,
+  emoji: "🧠",
+  gesture: detectGestureFromText(bestLabel),
+  confidence: conf
+ };
+}
+
+function renderCustomModelList() {
+ const wrap = document.getElementById("customModelList");
+ if (!wrap) return;
+ wrap.innerHTML = "";
+ const counts = {};
+ customSamples.forEach(s => { counts[s.label] = (counts[s.label] || 0) + 1; });
+ const labels = Object.keys(counts);
+ if (!labels.length) {
+  const empty = document.createElement("span");
+  empty.className = "note";
+  empty.style.margin = "0";
+  empty.textContent = "لا توجد إشارات مدربة بعد.";
+  wrap.appendChild(empty);
+  return;
+ }
+ labels.forEach(lbl => {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.title = "اضغط لحذف إشارة: " + lbl;
+  chip.textContent = "🧠 " + lbl + " (" + counts[lbl] + ") ✕";
+  chip.addEventListener("click", () => {
+   customSamples = customSamples.filter(s => s.label !== lbl);
+   persistCustomModel();
+   renderCustomModelList();
+   showToast("تم حذف عينات «" + lbl + "».");
+  });
+  wrap.appendChild(chip);
+ });
+}
+
+document.getElementById("captureSampleBtn").addEventListener("click", () => {
+ const label = (document.getElementById("trainSignLabel").value || "").trim();
+ if (!label) {
+  showToast("اكتب اسم الإشارة أولاً.", "error");
+  return;
+ }
+ if (!latestHandLandmarks) {
+  showToast("شغّل الكاميرا وأظهر يدك أمامها أولاً.", "error");
+  return;
+ }
+ customSamples.push({ label, vec: normalizeLandmarks(latestHandLandmarks) });
+ persistCustomModel();
+ renderCustomModelList();
+ const count = customSamples.filter(s => s.label === label).length;
+ showToast("تم حفظ عينة #" + count + " لإشارة «" + label + "».", "success");
+});
+
+document.getElementById("clearCustomModelBtn").addEventListener("click", () => {
+ customSamples = [];
+ persistCustomModel();
+ renderCustomModelList();
+ showToast("تم مسح جميع عينات التدريب.");
+});
+
+renderCustomModelList();
+
+function onHandResults(results) {
+ const overlay = document.getElementById("handOverlayCanvas");
+ const badge = document.getElementById("handGestureBadge");
+ if (!overlay || !badge) return;
+ const w = overlay.width || 320, h = overlay.height || 240;
+ const ctx = overlay.getContext("2d");
+
+ if (!results.multiHandLandmarks || !results.multiHandLandmarks.length) {
+  ctx.clearRect(0, 0, w, h);
+  badge.textContent = "أظهر يدك أمام الكاميرا...";
+  latestHandLandmarks = null;
+  lastGestureKey = "";
+  return;
+ }
+
+ const lm = results.multiHandLandmarks[0];
+ latestHandLandmarks = lm;
+ drawHandLandmarks(ctx, lm, w, h);
+
+ // عكس حركة اليد مباشرة على ذراع المجسم 3D لايف
+ if (model && model.userData && model.userData.right) {
+  const wrist = lm[0];
+  model.userData.right.rotation.z = -(1 - wrist.y) * 2.1;
+  model.userData.right.rotation.x = (wrist.x - 0.5) * 0.9;
+  startAvatarLoop();
+ }
+
+ const detected = predictCustomSign(lm) || classifyLiveGesture(lm);
+ if (!detected) {
+  badge.textContent = "تم رصد اليد — جارٍ قراءة الحركة...";
+  lastGestureKey = "";
+  return;
+ }
+
+ badge.textContent = detected.emoji + " " + detected.text + (detected.confidence ? (" (" + detected.confidence + "%)") : "");
+ const now = Date.now();
+ if (detected.key !== lastGestureKey) {
+  lastGestureKey = detected.key;
+  lastGestureStart = now;
+  return;
+ }
+
+ // إذا ثبتت الإشارة ~900ms، تُرسل فعلياً للسامع (نص + صوت + مجسم 3D)
+ const autoSend = document.getElementById("autoSendGesture")?.checked;
+ if (autoSend && (now - lastGestureStart > 900) && (now - lastSentGestureTime > 2800)) {
+  lastSentGestureTime = now;
+  document.getElementById("liveCameraResult").textContent = "تم إرسال الإشارة لايف: " + detected.emoji + " " + detected.text;
+  addLiveMessage(detected.text, "deaf", detected.gesture);
+  speak(detected.text);
+  showToast("تمت ترجمة وإرسال: " + detected.text, "success");
+ }
+}
+
+async function pumpHandFrames() {
+ if (!mpLoopActive || !mpHands) return;
+ const video = document.getElementById("liveVideo");
+ const overlay = document.getElementById("handOverlayCanvas");
+ if (video && video.readyState >= 2 && !mpSending) {
+  if (overlay) {
+   overlay.width = video.videoWidth || 320;
+   overlay.height = video.videoHeight || 240;
+  }
+  mpSending = true;
+  try { await mpHands.send({ image: video }); } catch (e) {}
+  mpSending = false;
+ }
+ if (mpLoopActive) requestAnimationFrame(pumpHandFrames);
+}
+
+async function startLiveHandTracking() {
+ await startCamera("user");
+ if (!stream) return;
+ const wrap = document.getElementById("handCamWrap");
+ if (wrap) wrap.style.display = "block";
+ const resEl = document.getElementById("liveCameraResult");
+
+ if (typeof window.Hands === "undefined") {
+  resEl.textContent = "الكاميرا تعمل، لكن تعذر تحميل محرك تتبع اليد (MediaPipe). تأكد من اتصال الإنترنت.";
+  showToast("تعذر تحميل MediaPipe Hands.", "error");
+  return;
+ }
+
+ if (!mpHands) {
+  mpHands = new window.Hands({
+   locateFile: (file) => "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/" + file
+  });
+  mpHands.setOptions({
+   maxNumHands: 1,
+   modelComplexity: 1,
+   minDetectionConfidence: 0.65,
+   minTrackingConfidence: 0.6
+  });
+  mpHands.onResults(onHandResults);
+ }
+
+ mpLoopActive = true;
+ resEl.textContent = "تتبع اليد المباشر نشط! وجّه يدك للكاميرا وثبّت الإشارة ثانية واحدة لإرسالها صوتياً ونصياً.";
+ initAvatar();
+ startAvatarLoop();
+ pumpHandFrames();
+}
+
+function stopLiveHandTracking() {
+ mpLoopActive = false;
+ const wrap = document.getElementById("handCamWrap");
+ if (wrap) wrap.style.display = "none";
+ if (model && model.userData && model.userData.right) {
+  model.userData.right.rotation.set(0, 0, 0);
+ }
+ stopCamera();
+}
 document.getElementById("blindCameraStart").addEventListener("click", () => startCamera("environment"));
 document.getElementById("blindCameraStop").addEventListener("click", stopCamera);
 
@@ -1415,22 +2317,59 @@ document.getElementById("analyzeSceneBtn").addEventListener("click", () => {
 
 /* ====== قاموس العبارات المصرية اليومية ====== */
 const signPhrases = [
- { cat: "تحيات", emoji: "👋", text: "مرحباً / أهلاً", guide: "ارفع اليد اليمنى بجوار الرأس مع فتح الأصابع ولوّح بلطف للجانبين مع ابتسامة." },
- { cat: "تحيات", emoji: "🙏", text: "شكراً جزيلاً", guide: "المس الذقن بأطراف أصابع اليد المفتوحة ثم حرّكها للأمام باتجاه الشخص الآخر." },
- { cat: "تحيات", emoji: "👍", text: "نعم / موافق", guide: "أغلق اليد في قبضة مع رفع الإبهام، أو أومئ بالرأس للأسفل والأعلى بوضوح." },
- { cat: "تحيات", emoji: "✋", text: "لا / انتظر", guide: "حرّك السبابة أو كف اليد المفتوح يميناً ويساراً أمام الصدر." },
- { cat: "طوارئ", emoji: "🆘", text: "أحتاج مساعدة فوراً", guide: "ضع القبضة اليمنى على الكف الأيسر المفتوح وارفعهما معاً للأعلى بإيقاع متكرر." },
- { cat: "طوارئ", emoji: "📞", text: "اتصل بالطوارئ", guide: "كوّن رمز الهاتف (الإبهام والخنصر ممدودان) وضعه بجانب الأذن بحركة سريعة." },
- { cat: "طوارئ", emoji: "⚠️", text: "خطر / احترس", guide: "ارفع اليدين أمام الصدر مع توجيه الكفين للخارج وحركة تحذيرية حازمة." },
- { cat: "طوارئ", emoji: "🧍", text: "أنا تائه", guide: "أشر إلى نفسك ثم حرّك الكف المفتوح بحركة دائرية تعبر عن البحث عن الاتجاه." },
- { cat: "مستشفى", emoji: "🏥", text: "أين أقرب مستشفى؟", guide: "ارسم علامة الهلال أو الصليب بسبابتك على الذراع المقابلة ثم أشر للأمام." },
- { cat: "مستشفى", emoji: "💊", text: "أحتاج دواء من الصيدلية", guide: "حرّك الإبهام والسبابة كأنك تمسك قرص دواء نحو الفم." },
- { cat: "مستشفى", emoji: "🤕", text: "أشعر بألم هنا", guide: "أشر بيدك إلى موضع الألم مع تعبير وجه واضح يظهر شدة الألم." },
- { cat: "مستشفى", emoji: "🧑‍⚕️", text: "أريد مقابلة طبيب", guide: "المس معصم اليد اليسرى بأصابع اليد اليمنى كقياس النبض." },
- { cat: "مواصلات", emoji: "🚌", text: "أين محطة الأتوبيس؟", guide: "أمسك مقوداً وهمياً بيديك مع تحريكهما قليلاً ثم افتح كفيك بسؤال." },
- { cat: "مواصلات", emoji: "🚕", text: "من فضلك أوصلني لهذا العنوان", guide: "أشر على شاشة الهاتف أو العنوان المكتوب ثم أشر باتجاه الطريق." },
- { cat: "مواصلات", emoji: "💳", text: "كم سعر التذكرة؟", guide: "افرك أطراف السبابة والوسطى بالإبهام (رمز المال) مع رفع الحاجبين." },
- { cat: "مواصلات", emoji: "🛑", text: "توقف هنا من فضلك", guide: "ارفع كف اليد اليمنى مفتوحاً للأمام أمام جسمك بثبات." }
+ // تحيات وتعامل يومي مصري
+ { cat: "تحيات", emoji: "👋", text: "أهلاً وسهلاً / ازيك", guide: "ارفع اليد اليمنى بجوار الرأس مع فتح الأصابع ولوّح بلطف بابتسامة." },
+ { cat: "تحيات", emoji: "🙏", text: "شكراً / تسلم", guide: "المس الذقن بأطراف أصابع اليد المفتوحة ثم حرّكها للأمام نحو الشخص الآخر." },
+ { cat: "تحيات", emoji: "🤝", text: "السلام عليكم", guide: "تحية باليد اليمنى عند الجبهة ثم خفضها مع انحناءة خفيفة بالرأس." },
+ { cat: "تحيات", emoji: "👍", text: "نعم / تمام / ماشي", guide: "أغلق اليد في قبضة مع رفع الإبهام، أو أومئ بالرأس للأمام." },
+ { cat: "تحيات", emoji: "✋", text: "لا / مش موافق", guide: "حرّك السبابة أو كف اليد المفتوح يميناً ويساراً أمام الصدر." },
+ { cat: "تحيات", emoji: "🙏", text: "لو سمحت / من فضلك", guide: "ضع الكف الأيمن على الصدر وحرّكه بحركة دائرية لطيفة للأعلى." },
+ { cat: "تحيات", emoji: "😔", text: "آسف / معلش", guide: "ضع القبضة اليمنى على الصدر وحرّكها بحركة دائرية خفيفة مع تعبير اعتذار." },
+ { cat: "تحيات", emoji: "🤷", text: "معرفش / مش فاهم", guide: "ارفع الكتفين قليلاً وافتح الكفين للخارج مع رفع الحاجبين." },
+ { cat: "تحيات", emoji: "🎉", text: "مبروك / برافو", guide: "صفّق بكلتا اليدين برفق مع ابتسامة واضحة." },
+ { cat: "تحيات", emoji: "⏳", text: "استنى شوية / دقيقة", guide: "ارفع كف اليد اليمنى للأمام بثبات أو أشر بالسبابة لأعلى." },
+
+ // العائلة والأشخاص
+ { cat: "العائلة", emoji: "👩", text: "أمي / ماما", guide: "المس الخد أو جانب الذقن بأطراف الأصابع المفتوحة بحركة لطيفة." },
+ { cat: "العائلة", emoji: "👨", text: "أبي / بابا", guide: "المس الجبهة بأطراف الأصابع المفتوحة ثم حرّك اليد للأمام قليلاً." },
+ { cat: "العائلة", emoji: "👦", text: "أخويا", guide: "ضع السبابتين معاً أمام الصدر بوضع أفقي متقارب." },
+ { cat: "العائلة", emoji: "👧", text: "أختي", guide: "المس الخد أولاً ثم قرّب السبابتين أمام الصدر." },
+ { cat: "العائلة", emoji: "🧑‍🤝‍🧑", text: "صاحبي / صديقي", guide: "شبّك السبابة اليمنى مع السبابة اليسرى مرتين مع ابتسامة." },
+ { cat: "العائلة", emoji: "🏠", text: "البيت", guide: "كوّن شكل السقف المثلث بتلامس أطراف أصابع اليدين أمام الصدر." },
+ { cat: "العائلة", emoji: "🏫", text: "المدرسة", guide: "صفّق ببطن اليد اليمنى على ظهر اليد اليسرى مرتين." },
+ { cat: "العائلة", emoji: "💼", text: "الشغل / العمل", guide: "اضرب معصم اليد اليسرى برفق بظهر اليد اليمنى مرتين." },
+
+ // طوارئ
+ { cat: "طوارئ", emoji: "🆘", text: "أحتاج مساعدة فوراً", guide: "ضع القبضة اليمنى على الكف الأيسر المفتوح وارفعهما للأعلى بإيقاع متكرر." },
+ { cat: "طوارئ", emoji: "🚑", text: "اتصل بالإسعاف", guide: "كوّن رمز الهاتف بجانب الأذن ثم ارسم علامة الهلال/الصليب على الذراع." },
+ { cat: "طوارئ", emoji: "👮", text: "اطلب الشرطة / النجدة", guide: "ضع كف اليد اليمنى على الكتف الأيسر (شارة) ثم أشر للهاتف." },
+ { cat: "طوارئ", emoji: "🔥", text: "حريقة / نار", guide: "حرّك أصابع اليدين للأعلى كألسنة لهب بسرعة مع تعبير قلق." },
+ { cat: "طوارئ", emoji: "⚠️", text: "خطر / احترس", guide: "ارفع اليدين أمام الصدر والكفان للخارج بحركة تحذيرية واضحة." },
+ { cat: "طوارئ", emoji: "🧍", text: "أنا تائه", guide: "أشر إلى نفسك ثم حرّك الكف المفتوح بحركة دائرية تعبّر عن البحث." },
+ { cat: "طوارئ", emoji: "😮‍💨", text: "مش قادر أتنفس", guide: "ضع اليدين على منتصف الصدر مع تنفّس ظاهر وحركة شدّ للأعلى." },
+
+ // مستشفى وصيدلية
+ { cat: "مستشفى", emoji: "🏥", text: "أين أقرب مستشفى؟", guide: "ارسم علامة الهلال/الصليب على الذراع المقابلة ثم افتح الكفين بسؤال." },
+ { cat: "مستشفى", emoji: "👨‍⚕️", text: "أريد دكتور", guide: "المس معصم اليد اليسرى بأصابع اليد اليمنى كقياس النبض." },
+ { cat: "مستشفى", emoji: "💊", text: "صيدلية / دواء", guide: "حرّك الإبهام والسبابة كأنك تمسك قرص دواء باتجاه الفم." },
+ { cat: "مستشفى", emoji: "🤕", text: "عندي صداع / وجع", guide: "أشر إلى موضع الألم بوضوح مع تعبير وجه مناسب لشدته." },
+ { cat: "مستشفى", emoji: "🌡️", text: "سخونية / حرارة", guide: "ضع ظهر اليد اليمنى على الجبهة ثم هز اليد قليلاً." },
+ { cat: "مستشفى", emoji: "🩺", text: "بطاقة الطوارئ الطبية", guide: "شكّل بطاقة مستطيلة باليدين ثم أشر للذراع أو الهاتف." },
+
+ // مواصلات وشارع
+ { cat: "مواصلات", emoji: "🚌", text: "أين محطة الأتوبيس؟", guide: "أمسك مقوداً وهمياً بيديك ثم افتح كفيك بملامح سؤال." },
+ { cat: "مواصلات", emoji: "🚇", text: "المترو / القطر", guide: "حرّك اليد اليمنى للأمام فوق اليسرى بخط مستقيم سريع." },
+ { cat: "مواصلات", emoji: "🚕", text: "تاكسي — أوصلني هنا", guide: "أشر إلى شاشة الهاتف أو العنوان المكتوب ثم أشر للطريق." },
+ { cat: "مواصلات", emoji: "➡️", text: "على طول / يمين / شمال", guide: "أشر بكف اليد الممدود بوضوح في الاتجاه المطلوب." },
+ { cat: "مواصلات", emoji: "🛑", text: "توقف هنا من فضلك", guide: "ارفع كف اليد اليمنى مفتوحاً للأمام أمام جسمك بثبات." },
+ { cat: "مواصلات", emoji: "💰", text: "الأجرة كام؟", guide: "افرك أطراف السبابة والوسطى بالإبهام (رمز الفلوس) مع رفع الحاجبين." },
+
+ // أكل وشرب وتعامل يومي
+ { cat: "يومي", emoji: "💧", text: "عاوز ميه", guide: "قرّب اليد بشكل كوب إلى الفم وأملها للأعلى كحركة الشرب." },
+ { cat: "يومي", emoji: "🍽️", text: "عاوز أكل / جعان", guide: "ضم أطراف أصابع اليد اليمنى وحرّكها نحو الفم مرتين." },
+ { cat: "يومي", emoji: "☕", text: "شاي / قهوة", guide: "امسك فنجاناً صغيراً وهمياً بالسبابة والإبهام وارفعه للفم." },
+ { cat: "يومي", emoji: "🚻", text: "أين الحمام؟", guide: "ارسم حركة سؤال باليدين مع الإشارة الخفيفة باتجاه الباب أو الممر." },
+ { cat: "يومي", emoji: "🧾", text: "الحساب من فضلك", guide: "تظاهر بالكتابة على كف يدك الأخرى ثم أشر للورقة." }
 ];
 
 let activePhraseCat = "all";
@@ -1438,7 +2377,12 @@ let activePhraseCat = "all";
 function renderPhrases() {
  const grid = document.getElementById("phraseGrid");
  if (!grid) return;
- const list = activePhraseCat === "all" ? signPhrases : signPhrases.filter(p => p.cat === activePhraseCat);
+ const q = (document.getElementById("phraseSearch")?.value || "").trim().toLowerCase();
+ const list = signPhrases.filter(p => {
+  const catOk = activePhraseCat === "all" || p.cat === activePhraseCat;
+  const qOk = !q || p.text.toLowerCase().includes(q) || p.guide.toLowerCase().includes(q);
+  return catOk && qOk;
+ });
  grid.innerHTML = "";
  list.forEach(item => {
   const card = document.createElement("div");
@@ -1454,6 +2398,13 @@ function renderPhrases() {
    '</div>';
   card.querySelector(".phrase-title").textContent = item.text;
   card.querySelector(".phrase-desc").textContent = item.guide;
+  if (item.videoUrl) {
+   const vid = document.createElement("video");
+   vid.src = item.videoUrl;
+   vid.controls = true; vid.loop = true; vid.playsInline = true; vid.muted = true;
+   vid.style.display = "block"; vid.style.maxHeight = "180px";
+   card.insertBefore(vid, card.querySelector(".btn-row"));
+  }
   card.querySelector('[data-action="play"]').addEventListener("click", () => {
    document.getElementById("signOutput").textContent =
     item.emoji + " " + item.text + "\nوصف الإشارة: " + item.guide;
@@ -1462,8 +2413,11 @@ function renderPhrases() {
   card.querySelector('[data-action="avatar"]').addEventListener("click", () => {
    document.getElementById("signOutput").textContent =
     item.emoji + " " + item.text + "\nوصف الإشارة: " + item.guide;
-   pendingAvatarWave = true;
+   pendingAvatarWave = false;
    openPage("live");
+   if (typeof addLiveMessage === "function") {
+    addLiveMessage(item.text, "hearing");
+   }
   });
   grid.appendChild(card);
  });
@@ -1476,6 +2430,17 @@ document.getElementById("phraseFilters").addEventListener("click", (e) => {
  chip.classList.add("active");
  activePhraseCat = chip.dataset.cat;
  renderPhrases();
+
+document.getElementById("phraseSearch")?.addEventListener("input", renderPhrases);
+document.querySelectorAll("[data-sign-tab]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  const tab = btn.dataset.signTab;
+  document.querySelectorAll("[data-sign-tab]").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("[data-sign-pane]").forEach(p => {
+   p.style.display = p.dataset.signPane === tab ? "block" : "none";
+  });
+ });
+});
 });
 renderPhrases();
 
@@ -2276,36 +3241,86 @@ function clearEmptyHistory() {
  if (empty) empty.remove();
 }
 
+let currentGesture = "wave";
+
+function detectGestureFromText(txt) {
+ const t = String(txt || "");
+ if (t.includes("مساعد") || t.includes("نجد") || t.includes("خطر")) return "sos";
+ if (t.includes("نعم") || t.includes("موافق") || t.includes("تمام") || t.includes("حاضر")) return "yes";
+ if (t.includes("لا") || t.includes("مش") || t.includes("توقف")) return "no";
+ if (t.includes("شكر") || t.includes("تسلم") || t.includes("بخير")) return "thanks";
+ return "wave";
+}
+
+function addLiveMessage(text, side, gestureName, fromRemote = false) {
+ clearEmptyHistory();
+ const history = document.getElementById("liveHistory");
+ const div = document.createElement("div");
+ div.className = "bubble " + side;
+ const tag = document.createElement("small");
+ tag.textContent = side === "hearing" ? "🦻 السامع ← حركة 3D" : "🤟 مستخدم الإشارة ← صوت";
+ const body = document.createElement("div");
+ body.textContent = text;
+ div.appendChild(tag);
+ div.appendChild(body);
+ history.appendChild(div);
+ history.scrollTop = history.scrollHeight;
+
+ const cap = document.getElementById("avatarCaption");
+ if (cap) cap.textContent = (side === "hearing" ? "يجسّد الآن: " : "إشارة مرسلة: ") + text;
+
+ currentGesture = gestureName || detectGestureFromText(text);
+ animateAvatar(currentGesture);
+ if (!fromRemote && p2pConn && p2pConn.open) {
+  try {
+   p2pConn.send({ type: "chat", text, side, gesture: currentGesture });
+  } catch (e) {}
+ }
+}
+
 document.getElementById("sendReply").addEventListener("click", () => {
  const input = document.getElementById("liveReply");
  const value = input.value.trim();
  if (!value) {
-  showToast("اكتب رسالة أولاً.", "error");
+  showToast("اكتب أو تحدث برسالة أولاً.", "error");
   return;
  }
- clearEmptyHistory();
- const history = document.getElementById("liveHistory");
- const div = document.createElement("div");
- div.className = "history-item";
- div.textContent = "أنت: " + value;
- history.appendChild(div);
+ addLiveMessage(value, "hearing");
  input.value = "";
- speak(value);
- animateAvatar();
+});
+
+document.querySelectorAll("[data-quick-sign]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  const txt = btn.dataset.quickSign;
+  const g = btn.dataset.gesture || "wave";
+  addLiveMessage(txt, "deaf", g);
+  speak(txt);
+ });
+});
+
+document.querySelectorAll("[data-role]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  const role = btn.dataset.role;
+  document.querySelectorAll("[data-role]").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("[data-role-pane]").forEach(p => {
+   p.style.display = p.dataset.rolePane === role ? "block" : "none";
+  });
+ });
 });
 
 document.getElementById("clearHistory").addEventListener("click", () => {
  const history = document.getElementById("liveHistory");
- history.innerHTML = '<span class="history-empty">سجل المحادثة فارغ حالياً.</span>';
- showToast("تم مسح سجل المحادثة.");
+ history.innerHTML = '<span class="history-empty note" style="text-align:center;margin:auto">تم مسح المحادثة.</span>';
+ const cap = document.getElementById("avatarCaption");
+ if (cap) cap.textContent = "جاهز للترجمة البصرية التجريبية — ابدأ المحادثة بالأسفل";
+ showToast("تم مسح الدردشة.");
 });
 
-document.getElementById("moveAfterSpeech").addEventListener("click", animateAvatar);
-
 /* ====== الشخصية ثلاثية الأبعاد (Three.js) ====== */
-let renderer = null, scene = null, camera = null, model = null;
-let animating = false, pendingAvatarWave = false;
+let renderer = null, scene = null, camera = null, model = null, pedestalGroup = null;
+let animating = false, pendingAvatarWave = false, spin360Active = false;
 let avatarRafId = null, waveTimerId = null;
+let avatarRotY = 0, avatarDragging = false, avatarLastX = 0;
 
 function initAvatar() {
  if (renderer) return;
@@ -2320,29 +3335,74 @@ function initAvatar() {
 
  const T = THREE;
  scene = new T.Scene();
- camera = new T.PerspectiveCamera(35, 1, 0.1, 100);
- camera.position.set(0, 0.85, 5.4);
+ camera = new T.PerspectiveCamera(34, 1, 0.1, 100);
+ camera.position.set(0, 0.55, 5.7);
  renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
- scene.add(new T.AmbientLight(0xffffff, 1.5));
- const light = new T.DirectionalLight(0xffffff, 2);
- light.position.set(3, 5, 5);
- scene.add(light);
+ scene.add(new T.AmbientLight(0xdcebff, 1.05));
+ const keyLight = new T.DirectionalLight(0xffffff, 1.55);
+ keyLight.position.set(3, 5, 5);
+ scene.add(keyLight);
+ const rimLight = new T.DirectionalLight(0x35d9ee, 1.25);
+ rimLight.position.set(-4, 2, -3);
+ scene.add(rimLight);
+ const purpleFill = new T.DirectionalLight(0x8b5cf6, 0.7);
+ purpleFill.position.set(4, 1, -2);
+ scene.add(purpleFill);
+
+ // منصة هولوجرام 360° مضيئة تحت المجسم
+ pedestalGroup = new T.Group();
+ const baseDisk = new T.Mesh(
+  new T.CylinderGeometry(1.18, 1.32, 0.18, 40),
+  new T.MeshStandardMaterial({ color: 0x0b1729, metalness: 0.6, roughness: 0.3 })
+ );
+ baseDisk.position.y = -0.82;
+ pedestalGroup.add(baseDisk);
+
+ const ringMat = new T.MeshBasicMaterial({ color: 0x35d9ee, transparent: true, opacity: 0.9 });
+ const ring1 = new T.Mesh(new T.TorusGeometry(1.06, 0.035, 12, 48), ringMat);
+ ring1.rotation.x = Math.PI / 2; ring1.position.y = -0.71; pedestalGroup.add(ring1);
+
+ const ring2 = new T.Mesh(new T.TorusGeometry(0.92, 0.02, 10, 48), new T.MeshBasicMaterial({ color: 0x62eaff, transparent: true, opacity: 0.6 }));
+ ring2.rotation.x = Math.PI / 2; ring2.position.y = -0.35; pedestalGroup.add(ring2);
+
+ const ring3 = new T.Mesh(new T.TorusGeometry(1.02, 0.015, 10, 48), new T.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.45 }));
+ ring3.rotation.x = Math.PI / 2; ring3.position.y = -0.15; pedestalGroup.add(ring3);
+
+ pedestalGroup.userData.ring2 = ring2;
+ pedestalGroup.userData.ring3 = ring3;
+ scene.add(pedestalGroup);
 
  buildAvatar();
  resizeAvatar();
+
+ canvas.style.cursor = "grab";
+ canvas.addEventListener("pointerdown", (e) => {
+  avatarDragging = true;
+  avatarLastX = e.clientX;
+  spin360Active = false;
+  canvas.style.cursor = "grabbing";
+ });
+ window.addEventListener("pointermove", (e) => {
+  if (!avatarDragging) return;
+  avatarRotY += (e.clientX - avatarLastX) * 0.012;
+  avatarLastX = e.clientX;
+ });
+ window.addEventListener("pointerup", () => {
+  avatarDragging = false;
+  canvas.style.cursor = "grab";
+ });
  window.addEventListener("resize", resizeAvatar);
 }
 
 function resizeAvatar() {
  if (!renderer || !camera) return;
  const canvas = renderer.domElement;
- const w = canvas.parentElement ? canvas.parentElement.clientWidth : canvas.clientWidth;
- const width = Math.max(w || 320, 200);
- const height = 270;
- renderer.setSize(width, height, false);
- camera.aspect = width / height;
+ const w = (canvas.parentElement ? canvas.parentElement.clientWidth : canvas.clientWidth) || 320;
+ const h = 260;
+ renderer.setSize(w, h, false);
+ camera.aspect = w / h;
  camera.updateProjectionMatrix();
  renderer.render(scene, camera);
 }
@@ -2354,54 +3414,115 @@ function buildAvatar() {
  const g = new T.Group();
  const female = document.getElementById("avatarGender").value === "female";
 
- const skin = new T.MeshStandardMaterial({ color: 0xdca982 });
- const shirt = new T.MeshStandardMaterial({ color: 0x347fbd });
- const pants = new T.MeshStandardMaterial({ color: 0x202c49 });
- const hair = new T.MeshStandardMaterial({ color: female ? 0x24152a : 0x191b20 });
- const eye = new T.MeshStandardMaterial({ color: 0x171717 });
+ const skin = new T.MeshStandardMaterial({ color: female ? 0xf2c8a8 : 0xe8b996, roughness: 0.45 });
+ const hoodie = new T.MeshStandardMaterial({ color: female ? 0x5c2da8 : 0x1d1a38, roughness: 0.65 });
+ const innerWhite = new T.MeshStandardMaterial({ color: 0xf4f7ff, roughness: 0.5 });
+ const accentPurple = new T.MeshStandardMaterial({ color: female ? 0xc0c8d8 : 0x9b6cff, metalness: 0.4, roughness: 0.3 });
+ const hair = new T.MeshStandardMaterial({ color: female ? 0x4b2e21 : 0x3b2419, roughness: 0.55 });
+ const eyeWhite = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
+ const pupil = new T.MeshStandardMaterial({ color: 0x1f1410, roughness: 0.1 });
+ const lipMat = new T.MeshStandardMaterial({ color: female ? 0xd96678 : 0xc4736c, roughness: 0.4 });
+ const silver = new T.MeshStandardMaterial({ color: 0xd9e2f0, metalness: 0.85, roughness: 0.2 });
+ const frameMat = new T.MeshStandardMaterial({ color: 0x111521, metalness: 0.3, roughness: 0.4 });
 
- function ball(x, y, z, sx, sy, sz, mat) {
+ function ball(x, y, z, sx, sy, sz, mat, parent = g) {
   const m = new T.Mesh(new T.SphereGeometry(1, 24, 18), mat);
   m.position.set(x, y, z);
   m.scale.set(sx, sy, sz);
-  g.add(m);
+  parent.add(m);
   return m;
  }
- function cylinder(x, y, z, rt, rb, h, mat) {
-  const m = new T.Mesh(new T.CylinderGeometry(rt, rb, h, 18), mat);
+ function cyl(x, y, z, rt, rb, h, mat, parent = g) {
+  const m = new T.Mesh(new T.CylinderGeometry(rt, rb, h, 20), mat);
   m.position.set(x, y, z);
-  g.add(m);
+  parent.add(m);
   return m;
  }
 
- ball(0, 0.25, 0, 0.48, 0.62, 0.27, shirt);
- ball(0, 1.18, 0, 0.36, 0.4, 0.32, skin);
- ball(0, 1.55, 0, 0.37, 0.16, 0.35, hair);
+ // الجذع (هودي بنفسجي عصري)
+ ball(0, -0.1, 0, 0.56, 0.68, 0.34, hoodie);
+ // الياقة البيضاء الداخلية
+ cyl(0, 0.53, 0.05, 0.24, 0.26, 0.16, innerWhite);
+ // طوق الهودي
+ const collar = new T.Mesh(new T.TorusGeometry(0.32, 0.09, 10, 28), hoodie);
+ collar.rotation.x = Math.PI / 2.2; collar.position.set(0, 0.48, -0.02); g.add(collar);
+ // سحاب (للأنثى) أو خيوط الهودي (للذكر)
  if (female) {
-  ball(-0.37, 1.18, 0, 0.09, 0.4, 0.12, hair);
-  ball(0.37, 1.18, 0, 0.09, 0.4, 0.12, hair);
+  const zip = new T.Mesh(new T.BoxGeometry(0.03, 0.92, 0.04), silver);
+  zip.position.set(0, -0.08, 0.33); g.add(zip);
  } else {
-  ball(0, 1.42, 0, 0.36, 0.12, 0.34, hair);
+  cyl(-0.1, 0.18, 0.33, 0.018, 0.018, 0.44, accentPurple);
+  cyl(0.1, 0.18, 0.33, 0.018, 0.018, 0.44, accentPurple);
  }
- ball(-0.13, 1.22, 0.29, 0.035, 0.045, 0.025, eye);
- ball(0.13, 1.22, 0.29, 0.035, 0.045, 0.025, eye);
- ball(0, 1.06, 0.3, 0.08, 0.025, 0.02, skin);
- cylinder(-0.28, -0.42, 0, 0.13, 0.15, 0.65, pants);
- cylinder(0.28, -0.42, 0, 0.13, 0.15, 0.65, pants);
+ // الرقبة والرأس
+ cyl(0, 0.68, 0, 0.15, 0.17, 0.24, skin);
+ ball(0, 1.15, 0, 0.41, 0.44, 0.38, skin);
+ // أذنان
+ ball(-0.4, 1.13, -0.02, 0.075, 0.11, 0.06, skin);
+ ball(0.4, 1.13, -0.02, 0.075, 0.11, 0.06, skin);
+ // خدود دافئة
+ const blush = new T.MeshBasicMaterial({ color: 0xf08c8c, transparent: true, opacity: 0.25 });
+ ball(-0.22, 1.02, 0.3, 0.09, 0.05, 0.02, blush);
+ ball(0.22, 1.02, 0.3, 0.09, 0.05, 0.02, blush);
+ // عيون واسعة معبرة
+ [-0.15, 0.15].forEach(ex => {
+  ball(ex, 1.18, 0.31, 0.085, 0.095, 0.045, eyeWhite);
+  ball(ex, 1.17, 0.345, 0.052, 0.06, 0.025, pupil);
+  ball(ex + 0.022, 1.205, 0.365, 0.018, 0.018, 0.01, eyeWhite);
+  // حاجب
+  const brow = new T.Mesh(new T.BoxGeometry(0.14, 0.028, 0.03), hair);
+  brow.position.set(ex, 1.31, 0.33);
+  brow.rotation.z = ex < 0 ? 0.12 : -0.12;
+  g.add(brow);
+ });
+ // أنف وابتسامة ودودة
+ ball(0, 1.08, 0.37, 0.042, 0.036, 0.05, skin);
+ const smile = new T.Mesh(new T.TorusGeometry(0.085, 0.022, 8, 18, Math.PI), lipMat);
+ smile.position.set(0, 0.99, 0.335); smile.rotation.z = Math.PI; g.add(smile);
 
+ // الشعر والإكسسوارات
+ if (female) {
+  ball(0, 1.46, -0.05, 0.44, 0.26, 0.42, hair);
+  ball(-0.37, 1.06, -0.1, 0.18, 0.56, 0.25, hair);
+  ball(0.37, 1.06, -0.1, 0.18, 0.56, 0.25, hair);
+  ball(0, 0.95, -0.26, 0.42, 0.62, 0.22, hair);
+  // أقراط فضية
+  const earL = new T.Mesh(new T.TorusGeometry(0.055, 0.012, 8, 16), silver);
+  earL.position.set(-0.41, 1.0, 0.01); earL.rotation.y = Math.PI / 2; g.add(earL);
+  const earR = earL.clone(); earR.position.x = 0.41; g.add(earR);
+ } else {
+  // شعر ذكر مصفف
+  ball(0, 1.49, -0.02, 0.42, 0.22, 0.38, hair);
+  ball(-0.18, 1.59, 0.12, 0.22, 0.14, 0.22, hair);
+  ball(0.14, 1.58, 0.16, 0.2, 0.13, 0.2, hair);
+  // نظارة عصرية للذكر
+  const glassL = new T.Mesh(new T.TorusGeometry(0.12, 0.018, 8, 20), frameMat);
+  glassL.position.set(-0.15, 1.18, 0.36); g.add(glassL);
+  const glassR = glassL.clone(); glassR.position.x = 0.15; g.add(glassR);
+  const bridge = new T.Mesh(new T.BoxGeometry(0.09, 0.022, 0.022), frameMat);
+  bridge.position.set(0, 1.19, 0.36); g.add(bridge);
+ }
+
+ // ذراعان مفصلتان بأيدٍ وأصابع
  const left = new T.Group(), right = new T.Group();
- left.position.set(-0.43, 0.65, 0);
- right.position.set(0.43, 0.65, 0);
- [left, right].forEach((arm) => {
-  const upper = new T.Mesh(new T.CylinderGeometry(0.09, 0.12, 0.43, 16), shirt);
-  upper.position.y = -0.22;
-  arm.add(upper);
-  const lower = new T.Mesh(new T.CylinderGeometry(0.065, 0.085, 0.4, 16), skin);
-  lower.position.y = -0.62;
-  arm.add(lower);
-  const hand = new T.Mesh(new T.SphereGeometry(0.1, 16, 12), skin);
-  hand.position.y = -0.86;
-  arm.add(hand);
+ left.position.set(-0.56, 0.36, 0);
+ right.position.set(0.56, 0.36, 0);
+ [left, right].forEach((arm, idx) => {
+  cyl(0, -0.22, 0, 0.12, 0.13, 0.46, hoodie, arm);
+  cyl(0, -0.58, 0.04, 0.085, 0.105, 0.34, skin, arm);
+  // يد مع أصابع بسيطة
+  ball(0, -0.8, 0.06, 0.095, 0.11, 0.055, skin, arm);
+  const thumb = new T.Mesh(new T.CylinderGeometry(0.022, 0.026, 0.11, 8), skin);
+  thumb.position.set(idx === 0 ? 0.09 : -0.09, -0.78, 0.07);
+  thumb.rotation.z = idx === 0 ? -0.6 : 0.6;
+  arm.add(thumb);
+  // ساعة ذكية على معصم الذكر الأيسر
+  if (!female && idx === 0) {
+   const band = new T.Mesh(new T.TorusGeometry(0.095, 0.018, 8, 18), frameMat);
+   band.rotation.x = Math.PI / 2; band.position.set(0, -0.64, 0.05); arm.add(band);
+   const face = new T.Mesh(new T.BoxGeometry(0.09, 0.1, 0.03), new T.MeshStandardMaterial({ color: 0x0b1729, emissive: 0x163858 }));
+   face.position.set(0, -0.64, 0.145); arm.add(face);
+  }
   g.add(arm);
  });
 
@@ -2418,12 +3539,35 @@ function drawAvatar() {
  }
  avatarRafId = requestAnimationFrame(drawAvatar);
  const reduced = document.body.classList.contains("reduce-motion");
+ if (spin360Active && !reduced) avatarRotY += 0.015;
+ if (pedestalGroup && !reduced) {
+  const pulse = Date.now() * 0.002;
+  pedestalGroup.userData.ring2.position.y = -0.35 + Math.sin(pulse) * 0.05;
+  pedestalGroup.userData.ring3.position.y = -0.14 + Math.cos(pulse * 1.2) * 0.06;
+ }
  if (model) {
-  model.rotation.y = reduced ? 0 : Math.sin(Date.now() * 0.0005) * 0.06;
+  model.rotation.y = avatarRotY + (reduced || animating ? 0 : Math.sin(Date.now() * 0.0006) * 0.05);
   if (animating && !reduced) {
-   const t = Date.now() * 0.008;
-   model.userData.left.rotation.z = Math.sin(t) * 0.8;
-   model.userData.right.rotation.z = -Math.sin(t) * 0.8;
+   const t = Date.now() * 0.009;
+   if (currentGesture === "sos") {
+    model.userData.left.rotation.z = 2.4 + Math.sin(t * 1.4) * 0.3;
+    model.userData.right.rotation.z = -2.4 - Math.sin(t * 1.4) * 0.3;
+   } else if (currentGesture === "yes") {
+    model.rotation.x = Math.sin(t) * 0.14;
+    model.userData.right.rotation.z = -0.4;
+   } else if (currentGesture === "no") {
+    model.rotation.y = avatarRotY + Math.sin(t * 1.3) * 0.3;
+    model.userData.right.rotation.z = -0.7 + Math.sin(t * 1.3) * 0.35;
+   } else if (currentGesture === "thanks") {
+    model.userData.left.rotation.z = 0.7;
+    model.userData.right.rotation.z = -0.7;
+    model.rotation.x = Math.sin(t * 0.6) * 0.1;
+   } else {
+    model.userData.left.rotation.z = Math.sin(t) * 0.25;
+    model.userData.right.rotation.z = -1.65 + Math.sin(t * 1.3) * 0.4;
+   }
+  } else {
+   model.rotation.x = 0;
   }
  }
  renderer.render(scene, camera);
@@ -2441,7 +3585,8 @@ function pauseAvatarLoop() {
  }
 }
 
-function animateAvatar() {
+function animateAvatar(gesture) {
+ if (gesture) currentGesture = gesture;
  initAvatar();
  if (!model) return;
  startAvatarLoop();
@@ -2451,21 +3596,28 @@ function animateAvatar() {
   animating = false;
   waveTimerId = null;
   if (model) {
-   model.userData.left.rotation.z = 0;
-   model.userData.right.rotation.z = 0;
+   model.userData.left.rotation.set(0, 0, 0);
+   model.userData.right.rotation.set(0, 0, 0);
+   model.rotation.x = 0;
   }
- }, 2500);
+ }, 2800);
 }
 
 function resetAvatar() {
  if (waveTimerId !== null) { clearTimeout(waveTimerId); waveTimerId = null; }
  animating = false;
+ spin360Active = false;
+ avatarRotY = 0;
  if (!scene) { initAvatar(); startAvatarLoop(); return; }
  buildAvatar();
  if (renderer) renderer.render(scene, camera);
 }
 
-document.getElementById("avatarMove").addEventListener("click", animateAvatar);
+document.getElementById("avatarSpin360").addEventListener("click", () => {
+ spin360Active = !spin360Active;
+ showToast(spin360Active ? "تم تفعيل الدوران 360°." : "تم إيقاف الدوران 360°.");
+});
+document.getElementById("avatarMove").addEventListener("click", () => animateAvatar("wave"));
 document.getElementById("avatarReset").addEventListener("click", resetAvatar);
 document.getElementById("avatarGender").addEventListener("change", resetAvatar);
 
@@ -3230,6 +4382,526 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
    .catch(() => {});
  });
 }
+
+/* ====== القائمة الجانبية (☰ Drawer) ====== */
+const sideDrawer = document.getElementById("sideDrawer");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const menuOpenBtn = document.getElementById("menuOpenBtn");
+
+function openDrawer() {
+ sideDrawer.classList.add("open");
+ drawerBackdrop.classList.add("open");
+ menuOpenBtn.setAttribute("aria-expanded", "true");
+}
+function closeDrawer() {
+ sideDrawer.classList.remove("open");
+ drawerBackdrop.classList.remove("open");
+ menuOpenBtn.setAttribute("aria-expanded", "false");
+}
+
+menuOpenBtn.addEventListener("click", openDrawer);
+document.getElementById("menuCloseBtn").addEventListener("click", closeDrawer);
+drawerBackdrop.addEventListener("click", closeDrawer);
+
+document.querySelectorAll("[data-drawer-page]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  closeDrawer();
+  openPage(btn.dataset.drawerPage);
+ });
+});
+
+document.getElementById("drawerFontPlus").addEventListener("click", () => {
+ fontSize = Math.min(24, fontSize + 2);
+ /* ====== تحميل مجسم 3D حقيقي (.glb / .gltf) ====== */
+let customGlbModel = null;
+
+document.getElementById("glbFileInput")?.addEventListener("change", (e) => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ if (!window.THREE || typeof THREE.GLTFLoader === "undefined") {
+  showToast("تعذر تحميل محمّل GLTFLoader. تأكد من الإنترنت.", "error");
+  return;
+ }
+ initAvatar();
+ const url = URL.createObjectURL(file);
+ const loader = new THREE.GLTFLoader();
+ showToast("جارٍ تحميل المجسم...");
+ loader.load(url, (gltf) => {
+  if (model) scene.remove(model);
+  if (customGlbModel) scene.remove(customGlbModel);
+  const obj = gltf.scene;
+  // توسيط وضبط حجم المجسم تلقائياً فوق منصة 360°
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  const scale = 2.1 / maxDim;
+  obj.scale.setScalar(scale);
+  obj.position.set(-center.x * scale, -box.min.y * scale - 0.72, -center.z * scale);
+  scene.add(obj);
+  customGlbModel = obj;
+  model = obj;
+  model.userData.left = obj;
+  model.userData.right = obj;
+  startAvatarLoop();
+  document.getElementById("avatarCaption").textContent = "تم تحميل المجسم: " + file.name;
+  showToast("تم تحميل مجسم .glb الحقيقي بنجاح!", "success");
+  URL.revokeObjectURL(url);
+ }, undefined, () => {
+  showToast("تعذر قراءة ملف المجسم. تأكد أنه بصيغة .glb أو .gltf سليمة.", "error");
+  URL.revokeObjectURL(url);
+ });
+ e.target.value = "";
+});
+
+/* ====== ربط تليفونين لايف عبر WebRTC (PeerJS بدون سيرفر) ====== */
+let p2pPeer = null, p2pConn = null;
+
+function setP2pStatus(text, ok = false) {
+ const el = document.getElementById("p2pStatus");
+ if (!el) return;
+ el.textContent = text;
+ el.style.color = ok ? "#60e8b3" : "#ffcb6b";
+}
+
+function bindConnection(conn) {
+ p2pConn = conn;
+ conn.on("open", () => {
+  setP2pStatus("● متصل بالتليفون الآخر", true);
+  showToast("تم ربط التليفونين بنجاح! ابدأ المحادثة.", "success");
+  speak("تم ربط التليفونين بنجاح");
+ });
+ conn.on("data", (data) => {
+  if (!data || data.type !== "chat") return;
+  addLiveMessage(data.text, data.side || "hearing", data.gesture, true);
+  if (data.side === "deaf") speak(data.text);
+ });
+ conn.on("close", () => {
+  setP2pStatus("انقطع الاتصال", false);
+  p2pConn = null;
+ });
+ conn.on("error", () => {
+  setP2pStatus("خطأ في الاتصال", false);
+ });
+}
+
+document.getElementById("createRoomBtn")?.addEventListener("click", () => {
+ if (typeof window.Peer === "undefined") {
+  showToast("مكتبة ربط التليفونين (PeerJS) لم تُحمّل. تأكد من الإنترنت.", "error");
+  return;
+ }
+ if (p2pPeer) { try { p2pPeer.destroy(); } catch (e) {} }
+ const code = "DAY-" + Math.floor(1000 + Math.random() * 9000);
+ setP2pStatus("جارٍ إنشاء الغرفة...", false);
+ p2pPeer = new window.Peer(code);
+ p2pPeer.on("open", (id) => {
+  const pill = document.getElementById("myRoomCode");
+  pill.textContent = id;
+  pill.style.display = "inline-flex";
+  document.getElementById("copyRoomBtn").style.display = "inline-flex";
+  setP2pStatus("بانتظار انضمام التليفون الآخر...", false);
+  showToast("كود الغرفة جاهز: " + id, "success");
+ });
+ p2pPeer.on("connection", (conn) => bindConnection(conn));
+ p2pPeer.on("error", (err) => {
+  setP2pStatus("تعذر إنشاء الغرفة", false);
+  showToast("خطأ: " + (err.type || err.message), "error");
+ });
+});
+
+document.getElementById("copyRoomBtn")?.addEventListener("click", async () => {
+ const code = document.getElementById("myRoomCode").textContent.trim();
+ if (!code) return;
+ if (navigator.clipboard?.writeText) {
+  try { await navigator.clipboard.writeText(code); showToast("تم نسخ كود الغرفة: " + code, "success"); return; } catch (e) {}
+ }
+ copyFallback(code);
+ showToast("تم نسخ كود الغرفة: " + code, "success");
+});
+
+document.getElementById("joinRoomBtn")?.addEventListener("click", () => {
+ const code = (document.getElementById("joinRoomInput").value || "").trim().toUpperCase();
+ if (!code) {
+  showToast("أدخل كود الغرفة من التليفون الآخر أولاً.", "error");
+  return;
+ }
+ if (typeof window.Peer === "undefined") {
+  showToast("مكتبة PeerJS غير محمّلة. تأكد من الإنترنت.", "error");
+  return;
+ }
+ if (p2pPeer) { try { p2pPeer.destroy(); } catch (e) {} }
+ setP2pStatus("جارٍ الاتصال بالغرفة " + code + "...", false);
+ p2pPeer = new window.Peer();
+ p2pPeer.on("open", () => {
+  const conn = p2pPeer.connect(code, { reliable: true });
+  bindConnection(conn);
+ });
+ p2pPeer.on("error", (err) => {
+  setP2pStatus("تعذر الاتصال بالغرفة", false);
+  showToast("خطأ في الاتصال: " + (err.type || err.message), "error");
+ });
+});
+
+/* ====== صفحة تسجيل لغة الإشارة (حفظ عينات اليد لبناء نموذج AI مخصص) ====== */
+let recStream = null, recLoopActive = false, recSending = false, recLatestLm = null, recBurstTimer = null;
+
+function renderRecSavedList() {
+ const wrap = document.getElementById("recSavedList");
+ if (!wrap) return;
+ wrap.innerHTML = "";
+ const counts = {};
+ customSamples.forEach(s => { counts[s.label] = (counts[s.label] || 0) + 1; });
+ const labels = Object.keys(counts);
+ if (!labels.length) {
+  const empty = document.createElement("span");
+  empty.className = "note";
+  empty.textContent = "لم تسجّل أي إشارة بعد.";
+  wrap.appendChild(empty);
+  return;
+ }
+ labels.forEach(lbl => {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.textContent = "🎥 " + lbl + " (" + counts[lbl] + " عينة) ✕";
+  chip.addEventListener("click", () => {
+   customSamples = customSamples.filter(s => s.label !== lbl);
+   persistCustomModel();
+   renderRecSavedList();
+   renderCustomModelList();
+   showToast("تم حذف إشارة «" + lbl + "».");
+  });
+  wrap.appendChild(chip);
+ });
+}
+
+document.querySelectorAll("[data-rec-suggest]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  document.getElementById("recSignName").value = btn.dataset.recSuggest;
+ });
+});
+
+async function startRecCamera() {
+ try {
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("الكاميرا غير مدعومة.");
+  if (!recStream) {
+   recStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+  }
+  const video = document.getElementById("recVideo");
+  video.srcObject = recStream;
+  video.play().catch(() => {});
+  document.getElementById("recCamWrap").style.display = "block";
+  if (typeof window.Hands === "undefined") {
+   document.getElementById("recStatus").textContent = "الكاميرا تعمل، لكن تعذر تحميل MediaPipe Hands.";
+   return;
+  }
+  if (!mpHands) {
+   mpHands = new window.Hands({
+    locateFile: (file) => "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/" + file
+   });
+   mpHands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.65, minTrackingConfidence: 0.6 });
+  }
+  mpHands.onResults((results) => {
+   if (currentPageId === "sign_record") {
+    const ov = document.getElementById("recOverlayCanvas");
+    const badge = document.getElementById("recHandBadge");
+    const ctx = ov.getContext("2d");
+    if (!results.multiHandLandmarks || !results.multiHandLandmarks.length) {
+     ctx.clearRect(0, 0, ov.width || 320, ov.height || 240);
+     recLatestLm = null;
+     badge.textContent = "أظهر اليد أمام الكاميرا...";
+     return;
+    }
+    const lm = results.multiHandLandmarks[0];
+    recLatestLm = lm;
+    drawHandLandmarks(ctx, lm, ov.width || 320, ov.height || 240);
+    badge.textContent = "✓ تم رصد اليد — جاهز للتسجيل";
+   } else {
+    onHandResults(results);
+   }
+  });
+  recLoopActive = true;
+  pumpRecFrames();
+  document.getElementById("recStatus").textContent = "الكاميرا جاهزة! ثبّت اليد واضغط «تسجيل عيّنة» أو «تسجيل تلقائي (10 عينات)».";
+ } catch (e) {
+  showToast("تعذر تشغيل الكاميرا. تأكد من الإذن واتصال HTTPS.", "error");
+ }
+}
+
+async function pumpRecFrames() {
+ if (!recLoopActive || !mpHands) return;
+ const video = document.getElementById("recVideo");
+ const ov = document.getElementById("recOverlayCanvas");
+ if (video && video.readyState >= 2 && !recSending) {
+  if (ov) { ov.width = video.videoWidth || 320; ov.height = video.videoHeight || 240; }
+  recSending = true;
+  try { await mpHands.send({ image: video }); } catch (e) {}
+  recSending = false;
+ }
+ if (recLoopActive) requestAnimationFrame(pumpRecFrames);
+}
+
+function stopRecCamera() {
+ recLoopActive = false;
+ if (recBurstTimer) { clearInterval(recBurstTimer); recBurstTimer = null; }
+ if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+ document.getElementById("recCamWrap").style.display = "none";
+ recLatestLm = null;
+}
+
+document.getElementById("recCamStartBtn").addEventListener("click", startRecCamera);
+document.getElementById("recCamStopBtn").addEventListener("click", stopRecCamera);
+
+document.getElementById("recSingleSampleBtn").addEventListener("click", () => {
+ const name = (document.getElementById("recSignName").value || "").trim();
+ if (!name) { showToast("اكتب اسم الإشارة أولاً.", "error"); return; }
+ if (!recLatestLm) { showToast("أظهر يدك أمام الكاميرا أولاً.", "error"); return; }
+ customSamples.push({ label: name, vec: normalizeLandmarks(recLatestLm) });
+ persistCustomModel();
+ renderRecSavedList();
+ renderCustomModelList();
+ const cnt = customSamples.filter(s => s.label === name).length;
+ document.getElementById("recStatus").textContent = "تم تسجيل عينة #" + cnt + " لإشارة «" + name + "».";
+ showToast("تم حفظ العينة #" + cnt, "success");
+});
+
+document.getElementById("recBurstBtn").addEventListener("click", () => {
+ const name = (document.getElementById("recSignName").value || "").trim();
+ if (!name) { showToast("اكتب اسم الإشارة أولاً.", "error"); return; }
+ if (!recStream) { showToast("شغّل الكاميرا أولاً.", "error"); return; }
+ if (recBurstTimer) clearInterval(recBurstTimer);
+ let taken = 0;
+ document.getElementById("recStatus").textContent = "جارٍ تسجيل 10 عينات لـ «" + name + "»...";
+ recBurstTimer = setInterval(() => {
+  if (!recLatestLm) return;
+  customSamples.push({ label: name, vec: normalizeLandmarks(recLatestLm) });
+  taken++;
+  document.getElementById("recStatus").textContent = "تم التقاط " + taken + " / 10 عينات لـ «" + name + "».";
+  if (taken >= 10) {
+   clearInterval(recBurstTimer);
+   recBurstTimer = null;
+   persistCustomModel();
+   renderRecSavedList();
+   renderCustomModelList();
+   showToast("اكتمل تسجيل 10 عينات لإشارة «" + name + "»!", "success");
+  }
+ }, 220);
+});
+
+document.getElementById("exportSignsDatasetBtn").addEventListener("click", () => {
+ if (!customSamples.length) { showToast("لا توجد إشارات مسجّلة للتصدير.", "error"); return; }
+ const blob = new Blob([JSON.stringify({ app: "ضي — قاعدة بيانات لغة الإشارة", count: customSamples.length, samples: customSamples }, null, 2)], { type: "application/json" });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url; a.download = "day_sign_dataset.json";
+ document.body.appendChild(a); a.click(); a.remove();
+ URL.revokeObjectURL(url);
+ showToast("تم تصدير قاعدة بيانات الإشارات.", "success");
+});
+
+document.getElementById("clearRecDatasetBtn").addEventListener("click", () => {
+ customSamples = [];
+ persistCustomModel();
+ renderRecSavedList();
+ renderCustomModelList();
+ showToast("تم مسح جميع الإشارات المسجلة.");
+});
+
+renderRecSavedList();
+
+/* ====== الخريطة التفاعلية لجميع الفئات (صوتي / لغة إشارة / صم وبكم) ====== */
+let currentMapMode = "voice";
+
+function setMapMode(mode) {
+ currentMapMode = mode || "voice";
+ document.querySelectorAll("[data-map-mode]").forEach(b => b.classList.toggle("active", b.dataset.mapMode === currentMapMode));
+ document.getElementById("mapVoiceCommandBtn").classList.toggle("show", currentMapMode === "voice");
+ document.getElementById("mapVisualCard").classList.toggle("show", currentMapMode === "deaf" || currentMapMode === "sign");
+ document.getElementById("mapSignBar").classList.toggle("show", currentMapMode === "sign");
+ if (currentMapMode === "voice") showToast("وضع الخريطة الصوتي مفعّل للمكفوفين وذوي الإعاقة الحركية.");
+ else if (currentMapMode === "sign") showToast("وضع لغة الإشارة مفعّل — اختر معلماً أو أرسله لمجسم 3D.");
+ else showToast("الوضع البصري مفعّل للصم والبكم (بدون صوت وبخط ضخم).");
+}
+
+document.querySelectorAll("[data-map-mode]").forEach(btn => {
+ btn.addEventListener("click", () => setMapMode(btn.dataset.mapMode));
+});
+
+document.addEventListener("click", (e) => {
+ const opener = e.target.closest("[data-open-map-mode]");
+ if (!opener) return;
+ openPage("map");
+ setMapMode(opener.dataset.openMapMode);
+});
+
+document.getElementById("mapVoiceCommandBtn").addEventListener("click", () => {
+ document.getElementById("botVoiceBtn")?.click();
+});
+
+document.getElementById("mapShowToDriverBtn").addEventListener("click", () => {
+ const text = navDest
+  ? ("من فضلك أوصلني إلى: " + navDest.name)
+  : "من فضلك ساعدني في معرفة هذا المكان";
+ openBigModal(text);
+});
+
+document.querySelectorAll("[data-sign-map]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  const kw = btn.dataset.signMap;
+  document.getElementById("mapBigArrow").textContent = "📍";
+  document.getElementById("mapBigDist").textContent = kw;
+  document.getElementById("mapBigLabel").textContent = "جارٍ البحث عن أقرب " + kw + "...";
+  handleBotQuery(kw);
+  if (!savedPlaces.length) scanNearbyPlaces(false);
+ });
+});
+
+document.getElementById("mapSendSignTo3dBtn").addEventListener("click", () => {
+ const destName = navDest ? ("أين " + navDest.name + "؟") : "من فضلك ساعدني في الطريق";
+ openPage("live");
+ addLiveMessage(destName, "deaf", "wave");
+ speak(destName);
+});
+
+// تحديث بطاقة الاتجاه البصري الضخمة للصم والبكم عند تحديث الملاحة
+const _origUpdateNav = updateNavGuidance;
+updateNavGuidance = function(pos, forceSpeak) {
+ _origUpdateNav(pos, currentMapMode === "deaf" ? false : forceSpeak);
+ if (navDest && lat !== null && lon !== null) {
+  const dist = haversineMeters(lat, lon, navDest.lat, navDest.lon);
+  const brg = bearingDeg(lat, lon, navDest.lat, navDest.lon);
+  const dirText = deviceHeading !== null ? relativeTurnAr(brg, deviceHeading) : compassArabic(brg);
+  const arrowMap = { "كمّل للأمام مباشرة": "⬆️", "لف يمين قليلاً": "↗️", "لف يمين": "➡️", "التفت للخلف": "⬇️", "لف يسار": "⬅️", "لف يسار قليلاً": "↖️" };
+  document.getElementById("mapBigArrow").textContent = dist <= 25 ? "🏁" : (arrowMap[dirText] || "🧭");
+  document.getElementById("mapBigDist").textContent = formatDistanceAr(dist);
+  document.getElementById("mapBigLabel").textContent = dist <= 25 ? ("وصلت إلى: " + navDest.name) : (navDest.name + " • " + dirText);
+ }
+};
+
+/* ====== قراءة كل الشاشة بالصوت للمكفوف ====== */
+let isReadingScreen = false;
+const readFab = document.getElementById("readScreenFab");
+
+function setReadFabState(active) {
+ isReadingScreen = active;
+ if (!readFab) return;
+ readFab.classList.toggle("reading", active);
+ readFab.textContent = active ? "⏹ إيقاف القراءة" : "🔊 اقرأ الشاشة";
+ readFab.setAttribute("aria-label", active ? "إيقاف قراءة الشاشة" : "قراءة كل الشاشة بالصوت");
+}
+
+function collectVisiblePageText() {
+ const page = document.querySelector(".page.active");
+ if (!page) return "";
+ const parts = [];
+ const nodes = page.querySelectorAll("h1, h2, h3, p, button, .result, .safety-banner, .hud-pill");
+ nodes.forEach(el => {
+  if (el.offsetParent === null) return; // تجاهل العناصر المخفية
+  const tag = el.tagName.toLowerCase();
+  const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+  if (!text || text.length < 2) return;
+  if (tag === "button") parts.push("زر " + text);
+  else parts.push(text);
+ });
+ return parts.slice(0, 45).join(". ");
+}
+
+function toggleReadScreen() {
+ if (!("speechSynthesis" in window)) {
+  showToast("النطق الصوتي غير مدعوم في هذا المتصفح.", "error");
+  return;
+ }
+ if (isReadingScreen) {
+  speechSynthesis.cancel();
+  setReadFabState(false);
+  return;
+ }
+ const text = collectVisiblePageText();
+ if (!text) {
+  showToast("لا يوجد نص ظاهر لقراءته.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const u = new SpeechSynthesisUtterance(text);
+ u.lang = "ar-EG";
+ u.rate = 0.94;
+ u.onend = () => setReadFabState(false);
+ u.onerror = () => setReadFabState(false);
+ setReadFabState(true);
+ speechSynthesis.speak(u);
+}
+
+readFab?.addEventListener("click", toggleReadScreen);
+document.getElementById("drawerReadScreen")?.addEventListener("click", () => {
+ closeDrawer();
+ toggleReadScreen();
+});
+
+/* ====== تحميل تلقائي لمجسمات ./models/male.glb و ./models/female.glb إن وُجدت على الاستضافة ====== */
+function tryAutoLoadRepoGlb() {
+ if (!window.THREE || typeof THREE.GLTFLoader === "undefined" || location.protocol !== "https:") return;
+ const gender = document.getElementById("avatarGender")?.value || "male";
+ const url = "./models/" + (gender === "female" ? "female" : "male") + ".glb";
+ const loader = new THREE.GLTFLoader();
+ loader.load(url, (gltf) => {
+  if (!scene) return;
+  if (model) scene.remove(model);
+  if (customGlbModel) scene.remove(customGlbModel);
+  const obj = gltf.scene;
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  const scale = 2.1 / maxDim;
+  obj.scale.setScalar(scale);
+  obj.position.set(-center.x * scale, -box.min.y * scale - 0.72, -center.z * scale);
+  scene.add(obj);
+  customGlbModel = obj;
+  model = obj;
+  model.userData.left = obj;
+  model.userData.right = obj;
+  startAvatarLoop();
+  const cap = document.getElementById("avatarCaption");
+  if (cap) cap.textContent = "تم تحميل مجسم " + (gender === "female" ? "الأنثى" : "الذكر") + " تلقائياً.";
+ }, undefined, () => {
+  // طبيعي إذا لم تُرفع ملفات .glb بعد — يبقى المجسم الافتراضي يعمل بدون أخطاء
+ });
+}
+
+/* ====== حفظ تقدم قائمة التحقق لإطلاق ضي ====== */
+const LAUNCH_KEY = "day_launch_checklist";
+let launchState = {};
+try { launchState = JSON.parse(localStorage.getItem(LAUNCH_KEY) || "{}"); } catch (e) {}
+
+function updateLaunchProgress() {
+ const checks = document.querySelectorAll("[data-check]");
+ let done = 0;
+ checks.forEach(ch => { if (ch.checked) done++; });
+ const p = document.getElementById("launchProgress");
+ if (p) p.textContent = "التقدم: " + done + " / " + checks.length;
+}
+
+document.querySelectorAll("[data-check]").forEach(ch => {
+ const key = ch.dataset.check;
+ if (launchState[key]) ch.checked = true;
+ ch.addEventListener("change", () => {
+  launchState[key] = ch.checked;
+  try { localStorage.setItem(LAUNCH_KEY, JSON.stringify(launchState)); } catch (e) {}
+  updateLaunchProgress();
+ });
+});
+updateLaunchProgress();
+
+applyFont();
+});
+document.getElementById("drawerFontMinus").addEventListener("click", () => {
+ fontSize = Math.max(12, fontSize - 2);
+ applyFont();
+});
+
+document.addEventListener("keydown", (e) => {
+ if (e.key === "Escape" && sideDrawer.classList.contains("open")) closeDrawer();
+});
 
 applyFont(); });
 document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
