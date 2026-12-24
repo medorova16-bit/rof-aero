@@ -1313,6 +1313,35 @@ body[data-theme="royal"] .chip.active{background:linear-gradient(135deg,#c084fc,
 .theme-dot{width:22px;height:22px;border-radius:99px;flex-shrink:0;border:2px solid rgba(255,255,255,.6)}
 body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
 
+
+/* === نورلي: مسرح 3D بعرض الشاشة بالكامل === */
+#live .avatar-stage{
+ width:100vw !important;
+ max-width:100vw !important;
+ margin-inline:calc(50% - 50vw) !important;
+ border-radius:0 !important;
+ border-left:none !important;
+ border-right:none !important;
+ padding:0 !important;
+ height:clamp(360px,56vh,580px) !important;
+ background:radial-gradient(circle at 50% 42%,#13294b 0%,#070e1c 70%,#040812 100%) !important;
+}
+#live .avatar-stage #avatarCanvas{
+ width:100% !important;
+ height:100% !important;
+ display:block !important;
+}
+#live .box:has(.avatar-stage){
+ overflow:visible !important;
+ padding-inline:0 !important;
+ background:transparent !important;
+ border:none !important;
+ box-shadow:none !important;
+}
+#live .avatar-caption{
+ margin-inline:14px !important;
+}
+
 </style>
 </head>
 
@@ -1780,7 +1809,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
 
  <div class="box" style="padding:13px">
   <div class="avatar-stage" style="height:260px">
-   <canvas id="avatarCanvas" style="height:260px"></canvas>
+   <canvas id="avatarCanvas"></canvas>
    <div class="avatar-top-bar">
     <select id="avatarGender" aria-label="نوع الشخصية" class="avatar-mini-btn">
      <option value="male">ذكر</option>
@@ -5154,45 +5183,49 @@ document.getElementById("drawerFontPlus").addEventListener("click", () => {
 let customGlbModel = null;
 let glbMixer = null;
 function bindGlbRig(obj, animations) {
- let leftArm = null, rightArm = null, headBone = null;
+ let leftArm = null, rightArm = null, leftFore = null, rightFore = null, headBone = null;
+ let boneCount = 0;
  obj.traverse((node) => {
+  if (node.isBone) boneCount++;
   if (!node.name) return;
-  const n = node.name.toLowerCase();
-  if (!rightArm && (n.includes("rightarm") || n.includes("right_arm") || n.includes("upperarm_r") || n.includes("arm_r") || n.includes("r_upperarm") || n.includes("rightshoulder"))) {
-   rightArm = node;
-  }
-  if (!leftArm && (n.includes("leftarm") || n.includes("left_arm") || n.includes("upperarm_l") || n.includes("arm_l") || n.includes("l_upperarm") || n.includes("leftshoulder"))) {
-   leftArm = node;
-  }
-  if (!headBone && (n.includes("head") && !n.includes("end") && !n.includes("top"))) {
-   headBone = node;
-  }
+  const n = node.name.toLowerCase().replace(/[^a-z0-9_]/g, "");
+  const isR = n.includes("right") || n.endsWith("_r") || n.includes("r_arm") || n.includes("r_upper") || n.includes("r_fore") || n.startsWith("r_");
+  const isL = n.includes("left") || n.endsWith("_l") || n.includes("l_arm") || n.includes("l_upper") || n.includes("l_fore") || n.startsWith("l_");
+  if (!rightArm && isR && (n.includes("arm") || n.includes("shoulder") || n.includes("humerus")) && !n.includes("fore") && !n.includes("lower")) rightArm = node;
+  if (!leftArm && isL && (n.includes("arm") || n.includes("shoulder") || n.includes("humerus")) && !n.includes("fore") && !n.includes("lower")) leftArm = node;
+  if (!rightFore && isR && (n.includes("forearm") || n.includes("lowerarm") || n.includes("elbow"))) rightFore = node;
+  if (!leftFore && isL && (n.includes("forearm") || n.includes("lowerarm") || n.includes("elbow"))) leftFore = node;
+  if (!headBone && (n.includes("head") || n.includes("neck")) && !n.includes("end") && !n.includes("top")) headBone = node;
  });
  obj.userData.isCustomGlb = true;
- // مهم جداً: لا نربط الجسم كله كذراع أبداً حتى لا ينقلب المجسم على الأرض
  obj.userData.left = leftArm || null;
  obj.userData.right = rightArm || null;
- obj.userData.head = headBone || null;
- let leftFore = null, rightFore = null;
- obj.traverse((node) => {
-  if (!node.name) return;
-  const n = node.name.toLowerCase();
-  if (!rightFore && (n.includes("rightforearm") || n.includes("right_forearm") || n.includes("forearm_r") || n.includes("lowerarm_r"))) rightFore = node;
-  if (!leftFore && (n.includes("leftforearm") || n.includes("left_forearm") || n.includes("forearm_l") || n.includes("lowerarm_l"))) leftFore = node;
- });
  obj.userData.leftFore = leftFore || null;
  obj.userData.rightFore = rightFore || null;
+ obj.userData.head = headBone || null;
+ obj.userData.basePosY = obj.position.y;
+ obj.userData.baseRotY = obj.rotation.y || 0;
+ obj.userData.boneCount = boneCount;
  if (leftArm) obj.userData.leftBaseRot = leftArm.rotation.clone();
  if (rightArm) obj.userData.rightBaseRot = rightArm.rotation.clone();
  if (leftFore) obj.userData.leftForeBaseRot = leftFore.rotation.clone();
  if (rightFore) obj.userData.rightForeBaseRot = rightFore.rotation.clone();
  if (headBone) obj.userData.headBaseRot = headBone.rotation.clone();
- obj.rotation.set(0, 0, 0);
+ obj.rotation.x = 0;
+ obj.rotation.z = 0;
  if (glbMixer) { try { glbMixer.stopAllAction(); } catch (e) {} glbMixer = null; }
- if (Array.isArray(animations) && animations.length && window.THREE && THREE.AnimationMixer) {
+ const clips = Array.isArray(animations) ? animations : [];
+ obj.userData.clips = clips;
+ if (clips.length && window.THREE && THREE.AnimationMixer) {
   glbMixer = new THREE.AnimationMixer(obj);
-  const idle = animations.find(a => /idle|stand|breath|wave/i.test(a.name || "")) || animations[0];
+  const idle = clips.find(a => /idle|stand|breath/i.test(a.name || "")) || clips[0];
   if (idle) glbMixer.clipAction(idle).play();
+ }
+ const cap = document.getElementById("avatarCaption");
+ if (cap) {
+  if (clips.length) cap.textContent = "✓ تم تحميل مجسم متحرك (" + clips.length + " حركة • " + boneCount + " عظمة)";
+  else if (rightArm || leftArm || headBone) cap.textContent = "✓ تم ربط هيكل المجسم (" + boneCount + " عظمة) — جاهز للإشارة";
+  else cap.textContent = "تم تحميل المجسم (بدون عظام داخلية — حركة ترحيبية لطيفة فقط)";
  }
 }
 
@@ -6912,7 +6945,7 @@ function updateGlbBoneAnimation() {
 
  const now = performance.now();
  const active = now < glbGestureState.until;
- const t = active ? (now - glbGestureState.start) / 1000 : 0;
+ const t = active ? (now - glbGestureState.start) / 1000 : now / 1000;
  const env = active ? Math.sin(Math.min(1, (glbGestureState.until - now) / 450) * Math.PI * 0.5) : 0;
  const g = glbGestureState.type;
 
@@ -6921,47 +6954,81 @@ function updateGlbBoneAnimation() {
  const rFore = model.userData.rightFore, rFBase = model.userData.rightForeBaseRot;
  const lFore = model.userData.leftFore, lFBase = model.userData.leftForeBaseRot;
  const head = model.userData.head, hBase = model.userData.headBaseRot;
-
  const lerp = (cur, target, a) => cur + (target - cur) * a;
 
+ // حركة حيوية مستمرة حتى لو المجسم بدون عظام (تنفّس + حركة لطيفة بدون وقوع)
+ const hasAnyBone = !!(rArm || lArm || rFore || lFore || head);
+ if (typeof model.userData.basePosY === "number") {
+  const bob = active ? Math.sin(t * 7) * 0.045 * env : Math.sin(t * 2.1) * 0.015;
+  model.position.y = model.userData.basePosY + bob;
+ }
+ if (!hasAnyBone) {
+  const sway = active
+   ? (g === "no" ? Math.sin(t * 11) * 0.28 * env : Math.sin(t * 5) * 0.16 * env)
+   : Math.sin(t * 1.1) * 0.04;
+  model.rotation.y = (model.userData.baseRotY || 0) + sway;
+  return;
+ }
+
+ // لو مفيش أنيميشن كليب داخلي أو في إشارة حالية، نحرّك العظام يدوياً
  if (rArm && rBase) {
   let tx = rBase.x, ty = rBase.y, tz = rBase.z;
-  if (active && g === "wave") { tz = rBase.z - 1.15 * env; tx = rBase.x - 0.35 * env; ty = rBase.y + Math.sin(t * 10) * 0.25 * env; }
-  else if (active && g === "thanks") { tz = rBase.z - 0.55 * env; tx = rBase.x - 0.75 * env; }
-  else if (active && g === "point") { tx = rBase.x - 1.05 * env; tz = rBase.z - 0.2 * env; }
-  else if (active && g === "heart") { tx = rBase.x - 0.85 * env; tz = rBase.z - 0.45 * env; }
-  rArm.rotation.x = lerp(rArm.rotation.x, tx, 0.16);
-  rArm.rotation.y = lerp(rArm.rotation.y, ty, 0.16);
-  rArm.rotation.z = lerp(rArm.rotation.z, tz, 0.16);
+  if (active && g === "wave") { tz = rBase.z - 1.2 * env; tx = rBase.x - 0.38 * env; ty = rBase.y + Math.sin(t * 10) * 0.28 * env; }
+  else if (active && g === "thanks") { tz = rBase.z - 0.55 * env; tx = rBase.x - 0.8 * env; }
+  else if (active && g === "point") { tx = rBase.x - 1.1 * env; tz = rBase.z - 0.22 * env; }
+  else if (active && g === "heart") { tx = rBase.x - 0.88 * env; tz = rBase.z - 0.45 * env; }
+  rArm.rotation.x = lerp(rArm.rotation.x, tx, 0.22);
+  rArm.rotation.y = lerp(rArm.rotation.y, ty, 0.22);
+  rArm.rotation.z = lerp(rArm.rotation.z, tz, 0.22);
  }
  if (rFore && rFBase) {
   let tx = rFBase.x, tz = rFBase.z;
-  if (active && g === "wave") { tz = rFBase.z + Math.sin(t * 11) * 0.42 * env; }
-  else if (active && g === "thanks") { tx = rFBase.x - 0.65 * env; }
-  else if (active && g === "heart") { tx = rFBase.x - 0.75 * env; }
-  rFore.rotation.x = lerp(rFore.rotation.x, tx, 0.18);
-  rFore.rotation.z = lerp(rFore.rotation.z, tz, 0.18);
+  if (active && g === "wave") { tz = rFBase.z + Math.sin(t * 11) * 0.45 * env; }
+  else if (active && g === "thanks") { tx = rFBase.x - 0.7 * env; }
+  else if (active && g === "heart") { tx = rFBase.x - 0.8 * env; }
+  rFore.rotation.x = lerp(rFore.rotation.x, tx, 0.22);
+  rFore.rotation.z = lerp(rFore.rotation.z, tz, 0.22);
  }
  if (lArm && lBase) {
   let tx = lBase.x, tz = lBase.z;
-  if (active && g === "thanks") { tz = lBase.z + 0.55 * env; tx = lBase.x - 0.75 * env; }
-  else if (active && g === "heart") { tz = lBase.z + 0.45 * env; tx = lBase.x - 0.85 * env; }
-  lArm.rotation.x = lerp(lArm.rotation.x, tx, 0.16);
-  lArm.rotation.z = lerp(lArm.rotation.z, tz, 0.16);
+  if (active && g === "thanks") { tz = lBase.z + 0.55 * env; tx = lBase.x - 0.8 * env; }
+  else if (active && g === "heart") { tz = lBase.z + 0.45 * env; tx = lBase.x - 0.88 * env; }
+  lArm.rotation.x = lerp(lArm.rotation.x, tx, 0.22);
+  lArm.rotation.z = lerp(lArm.rotation.z, tz, 0.22);
  }
  if (lFore && lFBase) {
   let tx = lFBase.x;
-  if (active && (g === "thanks" || g === "heart")) tx = lFBase.x - 0.65 * env;
-  lFore.rotation.x = lerp(lFore.rotation.x, tx, 0.18);
+  if (active && (g === "thanks" || g === "heart")) tx = lFBase.x - 0.7 * env;
+  lFore.rotation.x = lerp(lFore.rotation.x, tx, 0.22);
  }
  if (head && hBase) {
   let hx = hBase.x, hy = hBase.y;
-  if (active && g === "yes") hx = hBase.x + Math.sin(t * 9) * 0.24 * env;
-  else if (active && g === "no") hy = hBase.y + Math.sin(t * 10) * 0.34 * env;
-  head.rotation.x = lerp(head.rotation.x, hx, 0.18);
-  head.rotation.y = lerp(head.rotation.y, hy, 0.18);
+  if (active && g === "yes") hx = hBase.x + Math.sin(t * 9) * 0.26 * env;
+  else if (active && g === "no") hy = hBase.y + Math.sin(t * 10) * 0.36 * env;
+  head.rotation.x = lerp(head.rotation.x, hx, 0.22);
+  head.rotation.y = lerp(head.rotation.y, hy, 0.22);
  }
 }
+
+// تشغيل كليب داخلي إن وُجد عند استدعاء إشارة
+const _origTriggerGlb = triggerGlbGesture;
+triggerGlbGesture = function(gesture) {
+ _origTriggerGlb(gesture);
+ if (glbMixer && model && Array.isArray(model.userData?.clips) && model.userData.clips.length > 1) {
+  const rx = gesture === "wave" ? /wave|greet|hello|hi|salute/i
+   : gesture === "thanks" ? /thank|bow|clap|pray/i
+   : gesture === "yes" ? /yes|nod|agree|cheer/i
+   : gesture === "no" ? /no|shake|stop/i
+   : /wave|talk|action|jump|dance/i;
+  const match = model.userData.clips.find(c => rx.test(c.name || ""));
+  if (match) {
+   glbMixer.stopAllAction();
+   const act = glbMixer.clipAction(match);
+   act.reset().setLoop(THREE.LoopOnce, 1).play();
+   act.clampWhenFinished = false;
+  }
+ }
+};
 
 if (typeof animateAvatar === "function") {
  const _origAnimateAvatar = animateAvatar;
