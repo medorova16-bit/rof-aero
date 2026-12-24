@@ -1440,6 +1440,84 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .switch-input:checked::before{transform:translateX(-22px)}
 [dir="ltr"] .switch-input:checked::before{transform:translateX(22px)}
 
+
+/* مكونات واجهة وحدات الوصول */
+.ia-check-grid label,.ia-phrase-grid button,.ia-routine-item,.ia-learning-card{border-color:rgba(148,163,184,.28)}
+.button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+.button-row input,.button-row textarea{flex:1 1 180px;min-width:0}
+.notice{padding:13px 14px;border:1px solid rgba(56,189,248,.32);border-radius:13px;background:rgba(14,116,144,.12);color:var(--text);line-height:1.75}
+/* ===== اسندني v4.2: أدوات الوصول الشامل ===== */
+.ia-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ia-check-grid label{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);font-size:14px}
+.ia-check-grid input{width:20px;height:20px;accent-color:#35d9ee;flex-shrink:0}
+.ia-phrase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ia-phrase-grid button{min-height:86px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font-size:27px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.ia-phrase-grid button span{font-size:14px}
+.ia-big-message{padding:20px;margin:12px 0;border:2px solid #35d9ee;border-radius:16px;background:#071526;color:#fff;text-align:center;font-size:clamp(24px,6vw,38px);font-weight:900;min-height:90px;display:grid;place-items:center}
+.ia-routine-list{display:grid;gap:8px;margin:12px 0}
+.ia-routine-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.ia-routine-item input{width:22px;height:22px;accent-color:#16a34a}
+.ia-routine-item.done span{text-decoration:line-through;opacity:.6}
+.ia-learning-card{padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.ia-learn-question{font-size:23px;font-weight:900;line-height:1.6;margin:15px 0}
+.ia-learn-answer{padding:13px;border-radius:12px;background:#123b36;color:#fff;font-size:18px;line-height:1.7;margin-bottom:12px}
+.ia-scan-status{padding:12px;border:1px dashed var(--border);border-radius:12px;margin-top:10px}
+.ia-scan-focus{outline:4px solid #f59e0b !important;outline-offset:3px;scroll-margin:110px}
+.ia-sound-meter{height:14px;border-radius:99px;background:#334155;overflow:hidden;margin:14px 0}
+.ia-sound-meter>div{height:100%;width:0;background:#22c55e;transition:width .1s}
+@media(max-width:420px){.ia-check-grid{grid-template-columns:1fr}.ia-phrase-grid{gap:8px}.ia-phrase-grid button{min-height:78px}}
+
+/* ===== v4.2: ضبط الشبكة والوضع النهاري والتباين العالي للأدوات الشاملة ومحادثة للجميع ===== */
+.one-tap-row{grid-column:1 / -1}
+.place-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin:8px 0}
+body.light-mode .ia-big-message{background:#f0f9ff;color:#0f172a;border-color:#0284c7}
+body.light-mode .ia-learn-answer{background:#dcfce7;color:#14532d}
+body.light-mode .ia-sound-meter{background:#cbd5e1}
+body.light-mode .ia-check-grid label,
+body.light-mode .ia-phrase-grid button,
+body.light-mode .ia-routine-item,
+body.light-mode .ia-learning-card{background:#ffffff;color:#0f172a;border-color:#cbd5e1}
+body.light-mode #chat_everyone .ce-card{background:#ffffff;color:#0f172a;border-color:#cbd5e1}
+body.light-mode #chat_everyone input,
+body.light-mode #chat_everyone select,
+body.light-mode #chat_everyone textarea{background:#f8fafc;color:#0f172a;border-color:#94a3b8}
+body.light-mode #chat_everyone .ce-btn{background:#e2e8f0;color:#0f172a;border-color:#94a3b8}
+body.light-mode #chat_everyone .ce-btn.primary{background:#0284c7;color:#ffffff;border-color:#0369a1}
+body.light-mode #chat_everyone .ce-muted{color:#475569}
+body.light-mode #chat_everyone .ce-status{background:#e0f2fe;color:#0c4a6e}
+body.light-mode #chat_everyone .ce-messages{background:#f1f5f9;border-color:#cbd5e1}
+body.light-mode #chat_everyone .ce-msg{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}
+body.light-mode #chat_everyone .ce-msg.mine{background:#0284c7;color:#ffffff;border-color:#0284c7}
+body.light-mode #chat_everyone .ce-msg small{color:#475569}
+body.light-mode #chat_everyone .ce-msg.mine small{color:#e0f2fe}
+body.light-mode #chat_everyone .ce-big{background:#f0f9ff;color:#0f172a;border:2px solid #0284c7}
+
+body.high-contrast .ia-big-message,
+body.high-contrast .ia-learn-answer,
+body.high-contrast .ia-check-grid label,
+body.high-contrast .ia-phrase-grid button,
+body.high-contrast .ia-routine-item,
+body.high-contrast .ia-learning-card,
+body.high-contrast #chat_everyone .ce-card,
+body.high-contrast #chat_everyone .ce-messages,
+body.high-contrast #chat_everyone .ce-big,
+body.high-contrast #chat_everyone .ce-msg,
+body.high-contrast #chat_everyone .ce-status,
+body.high-contrast #chat_everyone input,
+body.high-contrast #chat_everyone select,
+body.high-contrast #chat_everyone textarea,
+body.high-contrast #chat_everyone .ce-btn{
+ background:#000000 !important;
+ color:#ffffff !important;
+ border:2px solid #ffe600 !important;
+}
+body.high-contrast #chat_everyone .ce-btn.primary,
+body.high-contrast #chat_everyone .ce-msg.mine{
+ background:#ffe600 !important;
+ color:#000000 !important;
+}
+body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
+
 </style>
 </head>
 
@@ -1454,7 +1532,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 <header>
  <div class="logo">
 <div class="logo-icon" style="padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v3.18</span></strong><small>التكنولوجيا للجميع</small></div>
+  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v4.2</span></strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
   <span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
@@ -1467,7 +1545,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
  <div class="drawer-head">
   <div class="logo">
 <div class="logo-icon" style="width:36px;height:36px;padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v3.18</span></small></div>
+   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v4.2</span></small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
  </div>
@@ -1555,6 +1633,16 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
    </div>
   </button>
  
+
+  <button class="hub-card" type="button" data-page="chat_everyone" aria-label="محادثة للجميع" style="grid-column:1/-1;min-height:112px;flex-direction:row;text-align:right;justify-content:flex-start;padding:18px 22px">
+   <div class="icon-3d cyan" aria-hidden="true">💬</div>
+   <div><h3>محادثة للجميع</h3><p>محادثة فردية وجماعية، صوت وكتابة وصور تواصل، مع وضع محلي واتصال عبر الإنترنت.</p></div>
+  </button>
+  <button class="hub-card" type="button" data-page="inclusive_hub" aria-label="أنا أقدر - أدوات إضافية لكل الفئات" style="grid-column:1/-1;min-height:112px;flex-direction:row;text-align:right;justify-content:flex-start;padding:18px 22px">
+   <div class="icon-3d pink" aria-hidden="true">💜</div>
+   <div><h3>أنا أقدر – أدوات لكل القدرات</h3><p>تواصل بالصور، روتين يومي، تعلم مبسط، التحكم بالمفاتيح، ومتابعة المرافق.</p></div>
+  </button>
+
   <div class="one-tap-row" role="group" aria-label="إجراءات سريعة بضغطة واحدة">
    <button class="one-tap-btn" type="button" id="oneTapVoiceBridgeBtn" aria-label="تحدث فوراً مع مستخدم لغة الإشارة">
     <span class="ot-ico" aria-hidden="true">🎙️</span>
@@ -2702,12 +2790,266 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
  </div>
 </section>
 
+<!-- اسندني v4.2: وحدات الوصول والتواصل الشامل ومحادثة للجميع -->
+<section class="page" id="inclusive_hub" aria-label="أنا أقدر - أدوات الوصول الشامل">
+ <button class="back" type="button" data-home>→ ارجع للرئيسية</button>
+ <div class="panel-title"><h2>💜 أنا أقدر – أدوات لكل القدرات</h2><p>مساحة قابلة للتخصيص للتواصل والتعلم والروتين اليومي والمساندة. اختار الأداة المناسبة.</p></div>
+
+ <div class="notice" role="note">الأدوات هنا مساعدة وليست تشخيصاً أو علاجاً. بعض الوظائف تحتاج أجهزة أو ملحقات خارجية، مثل شاشة برايل أو مفتاح تحكم مخصص.</div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>👤 ملف الوصول الشخصي</h3>
+  <p class="note">اختار الاحتياجات المناسبة؛ يمكنك اختيار أكثر من خيار وتغييرها في أي وقت.</p>
+  <div class="ia-check-grid">
+   <label><input type="checkbox" data-need="speech"> صعوبة الكلام أو عدم القدرة على الكلام</label>
+   <label><input type="checkbox" data-need="hearing"> ضعف أو فقدان السمع</label>
+   <label><input type="checkbox" data-need="vision"> ضعف أو فقدان البصر</label>
+   <label><input type="checkbox" data-need="mobility"> صعوبة استخدام اليدين أو الحركة</label>
+   <label><input type="checkbox" data-need="learning"> صعوبات التعلم أو الفهم</label>
+   <label><input type="checkbox" data-need="sensory"> حساسية للصوت أو الحركة</label>
+   <label><input type="checkbox" data-need="memory"> احتياج لتذكير ومساندة الذاكرة</label>
+   <label><input type="checkbox" data-need="deafblind"> احتياج سمعي وبصري معاً</label>
+  </div>
+  <button class="action" id="iaSaveNeeds" type="button">💾 حفظ ملفي</button>
+  <span class="note" id="iaNeedsStatus" aria-live="polite"></span>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>🗣️ لوحة التواصل بالصور والعبارات (AAC)</h3>
+  <p class="note">اضغط على العبارة لعرضها بخط كبير ونطقها. يمكنك كتابة رسالة خاصة أيضاً.</p>
+  <div class="ia-phrase-grid" id="iaPhraseGrid">
+   <button type="button" data-say="أنا عايز أشرب مياه">💧<span>عايز مياه</span></button>
+   <button type="button" data-say="أنا محتاج أروح الحمام">🚻<span>الحمام</span></button>
+   <button type="button" data-say="أنا جعان وعايز أكل">🍎<span>عايز أكل</span></button>
+   <button type="button" data-say="أنا تعبان ومحتاج أرتاح">🛏️<span>محتاج أرتاح</span></button>
+   <button type="button" data-say="من فضلك ساعدني">🆘<span>ساعدني</span></button>
+   <button type="button" data-say="عندي ألم">🤕<span>عندي ألم</span></button>
+   <button type="button" data-say="أنا موافق">👍<span>موافق</span></button>
+   <button type="button" data-say="أنا مش موافق">✋<span>مش موافق</span></button>
+   <button type="button" data-say="شكراً لك">💚<span>شكراً</span></button>
+   <button type="button" data-say="عايز أكلم أسرتي">👨‍👩‍👧<span>عايز أسرتي</span></button>
+  </div>
+  <div class="ia-big-message" id="iaBigMessage" aria-live="assertive">اختار عبارة لعرضها هنا</div>
+  <label for="iaCustomMessage">اكتب رسالتك</label>
+  <textarea id="iaCustomMessage" rows="3" placeholder="اكتب هنا..."></textarea>
+  <div class="button-row">
+   <button class="action" type="button" id="iaSpeakCustom">🔊 اعرض وانطق</button>
+   <button class="action secondary" type="button" id="iaClearCustom">مسح</button>
+  </div>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>📅 روتيني اليومي المصوّر</h3>
+  <p class="note">أضف خطوات اليوم بالترتيب، وعلّم كل خطوة عند إنجازها. تحفظ القائمة على هذا الجهاز.</p>
+  <div class="button-row">
+   <input id="iaRoutineInput" type="text" placeholder="مثال: أغسل أسناني" aria-label="مهمة جديدة">
+   <button class="action" type="button" id="iaAddRoutine">➕ إضافة</button>
+  </div>
+  <div id="iaRoutineList" class="ia-routine-list" aria-live="polite"></div>
+  <button class="action secondary" type="button" id="iaResetRoutine">إعادة ضبط إنجاز اليوم</button>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>🙂 أقول أنا حاسس بإيه؟</h3>
+  <p class="note">اختار شعورك لعرضه أو نطقه للمرافق.</p>
+  <div class="ia-phrase-grid">
+   <button type="button" data-feeling="أنا سعيد">😊<span>سعيد</span></button>
+   <button type="button" data-feeling="أنا حزين">😢<span>حزين</span></button>
+   <button type="button" data-feeling="أنا متوتر وعايز هدوء">😟<span>متوتر</span></button>
+   <button type="button" data-feeling="أنا محتاج وقت لوحدي">🎧<span>محتاج هدوء</span></button>
+   <button type="button" data-feeling="أنا مش فاهم، اشرح لي تاني">❓<span>مش فاهم</span></button>
+   <button type="button" data-feeling="أنا محتاج مساعدة">🤝<span>محتاج مساعدة</span></button>
+  </div>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>🔤 تعلم مبسط وبطاقات تفاعلية</h3>
+  <p class="note">تدريب قصير على كلمات أساسية. اضغط «اظهر الإجابة» ثم انتقل للبطاقة التالية.</p>
+  <div class="ia-learning-card">
+   <div class="note" id="iaLearnCount">بطاقة 1</div>
+   <div class="ia-learn-question" id="iaLearnQuestion">ما أول خطوة قبل عبور الشارع؟</div>
+   <div class="ia-learn-answer" id="iaLearnAnswer" hidden>قف، انظر في الاتجاهين، واستعن بمرافق عند الحاجة.</div>
+   <div class="button-row">
+    <button class="action secondary" type="button" id="iaShowAnswer">👁️ اظهر الإجابة</button>
+    <button class="action" type="button" id="iaNextCard">التالي ←</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>🎛️ التحكم بالمفتاح أو لوحة المفاتيح</h3>
+  <p class="note">لمن يصعب عليه اللمس الدقيق: فعّل المسح الدوري للتنقل بين عناصر هذه الصفحة، ثم اختر بالمسافة أو Enter. يمكن توصيل مفتاح خارجي متوافق مع الهاتف.</p>
+  <div class="button-row">
+   <button class="action" type="button" id="iaScanStart">▶️ بدء المسح</button>
+   <button class="action secondary" type="button" id="iaScanStop">إيقاف</button>
+   <button class="action secondary" type="button" id="iaScanSelect">اختيار العنصر المحدد</button>
+  </div>
+  <div class="ia-scan-status" id="iaScanStatus" aria-live="polite">المسح متوقف.</div>
+  <p class="note">اختصار: اضغط مفتاح المسافة أو Enter لاختيار العنصر المحدد أثناء المسح. لا يتطلب كاميرا أو تتبع عين.</p>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>🔔 تنبيه صوتي للمحيط (تجريبي)</h3>
+  <p class="note">يقيس مستوى الصوت عبر الميكروفون محلياً وينبه عند ارتفاعه. لا يميز نوع الصوت ولا يغني عن أجهزة الإنذار المعتمدة.</p>
+  <div class="button-row">
+   <button class="action" type="button" id="iaSoundStart">🎙️ بدء مراقبة مستوى الصوت</button>
+   <button class="action secondary" type="button" id="iaSoundStop">إيقاف</button>
+  </div>
+  <div class="ia-sound-meter"><div id="iaSoundBar"></div></div>
+  <div id="iaSoundStatus" class="ia-scan-status" aria-live="polite">الميكروفون غير نشط.</div>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>🦿 سجل التمارين والمتابعة الشخصية</h3>
+  <p class="note">سجل النشاط الذي أوصى به أخصائي التأهيل. التطبيق لا يقترح تمارين علاجية من تلقاء نفسه.</p>
+  <div class="button-row">
+   <input id="iaRehabInput" type="text" placeholder="اسم النشاط الذي أوصى به المختص">
+   <button class="action" type="button" id="iaAddRehab">➕ تسجيل</button>
+  </div>
+  <div id="iaRehabList" class="ia-routine-list"></div>
+ </div>
+
+ <div class="notice" style="margin-top:14px">
+  <strong>للتواصل اللمسي وبرايل:</strong> يمكن تجهيز النصوص لتُقرأ بقارئ الشاشة، أو إرسالها إلى شاشة برايل إلكترونية متوافقة عند توصيلها. الهاتف وحده لا يتحول إلى شاشة برايل حقيقية دون ملحق مناسب.
+ </div>
+ <button class="back" type="button" data-home style="margin-top:16px">→ ارجع للرئيسية</button>
+</section>
+
+
+
+
+
+
+<section class="page" id="chat_everyone" aria-label="محادثة للجميع">
+ <button class="back" type="button" data-home>→ ارجع للرئيسية</button>
+ <div class="panel-title">
+  <h2>💬 محادثة للجميع</h2>
+  <p>مساحة واحدة يتواصل فيها الجميع بالطريقة الأنسب لهم: كتابة، صوت، عبارات مصورة، ونص كبير جاهز لقارئ الشاشة أو شاشة برايل متوافقة.</p>
+ </div>
+ <style>
+  #chat_everyone .ce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+  #chat_everyone .ce-card{background:var(--panel,rgba(18,28,48,.92));border:1px solid var(--line,rgba(130,160,200,.22));border-radius:16px;padding:14px;margin:12px 0}
+  #chat_everyone .ce-card h3{margin:0 0 10px}
+  #chat_everyone label{display:block;margin:8px 0 5px;font-weight:700}
+  #chat_everyone input,#chat_everyone select,#chat_everyone textarea{width:100%;box-sizing:border-box;border-radius:11px;border:1px solid #62718b;background:#0b1424;color:#fff;padding:12px;font:inherit}
+  #chat_everyone textarea{min-height:90px;resize:vertical}
+  #chat_everyone .ce-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #chat_everyone .ce-btn{border:1px solid #61718d;background:#17243a;color:#fff;border-radius:12px;padding:10px 13px;font:inherit;cursor:pointer}
+  #chat_everyone .ce-btn.primary{background:#075985;border-color:#0ea5e9}
+  #chat_everyone .ce-btn:focus-visible,#chat_everyone input:focus-visible,#chat_everyone textarea:focus-visible,#chat_everyone select:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+  #chat_everyone .ce-muted{color:#b9c6d8;font-size:.9em;line-height:1.7}
+  #chat_everyone .ce-status{padding:10px;border-radius:10px;background:#101d30;margin-top:8px}
+  #chat_everyone .ce-messages{height: min(42vh,420px);min-height:220px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:10px;background:#07101e;border-radius:14px;border:1px solid #34445e}
+  #chat_everyone .ce-msg{max-width:92%;padding:10px 12px;border-radius:13px;background:#1c2b43;align-self:flex-start;overflow-wrap:anywhere}
+  #chat_everyone .ce-msg.mine{background:#075985;align-self:flex-end}
+  #chat_everyone .ce-msg small{display:block;color:#d3e4f3;margin-top:5px}
+  #chat_everyone .ce-big{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.5;text-align:center;padding:16px;background:#07101e;border-radius:14px;min-height:55px;overflow-wrap:anywhere}
+  #chat_everyone .ce-checks{display:flex;gap:12px;flex-wrap:wrap}
+  #chat_everyone .ce-checks label{display:flex;gap:7px;align-items:center;font-weight:500}
+  #chat_everyone .ce-checks input{width:auto}
+  #chat_everyone .ce-hidden{display:none!important}
+ </style>
+
+ <div class="ce-card">
+  <h3>⚙️ إعداد المحادثة</h3>
+  <div class="ce-grid">
+   <div><label for="ceName">اسمك الظاهر</label><input id="ceName" maxlength="35" placeholder="اكتب اسمك أو لقبك"></div>
+   <div><label for="ceRoom">كود الغرفة</label><input id="ceRoom" maxlength="40" value="ASNDNI-ROOM-1" autocomplete="off"></div>
+   <div><label for="ceType">شكل المحادثة</label><select id="ceType"><option value="direct">شخصان – محادثة فردية</option><option value="group">مجموعة – محادثة جماعية</option></select></div>
+   <div><label for="ceConnection">طريقة الاتصال</label><select id="ceConnection"><option value="local">محلي – نفس المتصفح/الأجهزة على نفس التطبيق</option><option value="internet">إنترنت – اتصال مباشر مشفر بين جهازين</option></select></div>
+  </div>
+  <label>طرق عرض الرسائل عندك</label>
+  <div class="ce-checks">
+   <label><input type="checkbox" id="ceOutText" checked> نص عادي</label>
+   <label><input type="checkbox" id="ceOutBig" checked> نص كبير</label>
+   <label><input type="checkbox" id="ceOutSpeak"> نطق صوتي</label>
+   <label><input type="checkbox" id="ceOutBraille"> تجهيز النص لقارئ/شاشة برايل</label>
+  </div>
+  <div class="ce-actions">
+   <button class="ce-btn primary" id="ceJoin" type="button">دخول / بدء الغرفة</button>
+   <button class="ce-btn" id="ceSave" type="button">حفظ إعداداتي</button>
+  </div>
+  <div class="ce-status" id="ceStatus" role="status" aria-live="polite">اختار طريقة الاتصال ثم اضغط دخول الغرفة.</div>
+  <p class="ce-muted">الوضع المحلي يعمل بين ألسنة/نوافذ التطبيق على نفس المتصفح والأصل. للاتصال عبر الإنترنت استخدم ربط WebRTC اليدوي أدناه؛ يلزم تبادل رمز الاتصال بين الطرفين. لا يوجد خادم غرف أو تسجيل حسابات مضاف في هذه النسخة.</p>
+ </div>
+
+ <div class="ce-card">
+  <h3>💬 الرسائل</h3>
+  <div class="ce-messages" id="ceMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="ce-big" id="ceBigText" aria-live="polite">ستظهر الرسالة هنا بخط كبير</div>
+  <label for="ceCompose">اكتب رسالتك</label>
+  <textarea id="ceCompose" maxlength="2000" placeholder="اكتب رسالتك هنا..."></textarea>
+  <div class="ce-actions">
+   <button class="ce-btn primary" id="ceSend" type="button">إرسال الرسالة</button>
+   <button class="ce-btn" id="ceSpeakCompose" type="button">🔊 انطق رسالتي</button>
+   <button class="ce-btn" id="ceClear" type="button">مسح العرض</button>
+  </div>
+  <div class="ce-actions" aria-label="عبارات تواصل سريعة">
+   <button class="ce-btn" data-phrase="نعم" type="button">👍 نعم</button>
+   <button class="ce-btn" data-phrase="لا" type="button">👎 لا</button>
+   <button class="ce-btn" data-phrase="محتاج مساعدة" type="button">🆘 محتاج مساعدة</button>
+   <button class="ce-btn" data-phrase="من فضلك كرر كلامك" type="button">🔁 كرر كلامك</button>
+   <button class="ce-btn" data-phrase="أنا بخير" type="button">💚 أنا بخير</button>
+   <button class="ce-btn" data-phrase="مش فاهم، وضح لي" type="button">❓ وضح لي</button>
+  </div>
+ </div>
+
+ <div class="ce-grid">
+  <div class="ce-card">
+   <h3>🎙️ تحدث ليتم تحويل كلامك إلى نص</h3>
+   <p class="ce-muted">يعتمد على دعم المتصفح للتعرف على الكلام واللغة العربية، وقد يحتاج اتصال إنترنت حسب الجهاز.</p>
+   <div class="ce-actions">
+    <button class="ce-btn primary" id="ceMicStart" type="button">ابدأ الاستماع</button>
+    <button class="ce-btn" id="ceMicStop" type="button">إيقاف</button>
+   </div>
+   <div class="ce-status" id="ceMicStatus" role="status">الميكروفون متوقف.</div>
+  </div>
+  <div class="ce-card">
+   <h3>🔊 قراءة النص بصوت</h3>
+   <p class="ce-muted">يستخدم الأصوات المتاحة على جهازك. يمكن تغيير اللغة أو الصوت من إعدادات الجهاز.</p>
+   <div class="ce-actions">
+    <button class="ce-btn" id="ceReadLast" type="button">اقرأ آخر رسالة</button>
+    <button class="ce-btn" id="ceStopVoice" type="button">إيقاف الصوت</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="ce-card" id="ceInternetPanel">
+  <h3>🌐 ربط جهاز آخر عبر الإنترنت (WebRTC)</h3>
+  <p class="ce-muted">اتصال مباشر مشفر بين جهازين دون خادم وسيط للرسائل. انسخ رمز العرض وأرسله للطرف الآخر، ثم استقبل رمز الرد. قد تمنع بعض شبكات الهاتف الاتصال المباشر؛ في هذه الحالة نحتاج لاحقاً خادم إشارة TURN/STUN أو خدمة غرف.</p>
+  <div class="ce-actions">
+   <button class="ce-btn primary" id="ceCreateOffer" type="button">أنا أبدأ الاتصال – إنشاء رمز</button>
+   <button class="ce-btn" id="ceCreateAnswer" type="button">وصلني رمز الطرف الآخر – إنشاء رد</button>
+   <button class="ce-btn" id="ceApplyAnswer" type="button">استقبال رد الطرف الآخر</button>
+  </div>
+  <label for="ceSignalIn">الصق هنا رمز الاتصال الذي وصلك</label>
+  <textarea id="ceSignalIn" placeholder="الصق رمز العرض أو الرد هنا"></textarea>
+  <label for="ceSignalOut">رمزك لمشاركته مع الطرف الآخر</label>
+  <textarea id="ceSignalOut" readonly placeholder="سيظهر الرمز هنا"></textarea>
+  <div class="ce-actions"><button class="ce-btn" id="ceCopySignal" type="button">نسخ الرمز</button><button class="ce-btn" id="ceClosePeer" type="button">إنهاء اتصال الإنترنت</button></div>
+  <div class="ce-status" id="cePeerStatus" role="status">غير متصل عبر الإنترنت.</div>
+ </div>
+
+ <div class="ce-card">
+  <h3>🧩 ملاحظات التوافق</h3>
+  <ul class="ce-muted">
+   <li>الرسائل النصية والعبارات السريعة تعمل في الوضع المحلي، وتنتقل عبر قناة البيانات عند نجاح ربط الإنترنت.</li>
+   <li>المحادثة الجماعية تعمل محلياً بين أكثر من نافذة/جهاز يستخدم نفس قناة التطبيق؛ الاتصال الجماعي عبر الإنترنت يحتاج خادم غرف/إشارة لتبادل اتصالات عدة أطراف.</li>
+   <li>ترجمة لغة الإشارة المصرية إلى نص أو العكس ليست مفعلة آلياً هنا؛ يلزم نموذج رؤية مدرّب ومراجع من مستخدمي لغة الإشارة. لا نعتبر تتبع اليد وحده ترجمة.</li>
+   <li>الأصم الكفيف يحتاج شاشة برايل إلكترونية متوافقة أو وسيلة لمسية خارجية؛ هذه الوحدة تجهز النص ولا تحول شاشة الهاتف إلى برايل.</li>
+   <li>التحكم بالعين والأجهزة المساعدة يعتمد على العتاد والتطبيقات المتوافقة المثبتة على الجهاز.</li>
+  </ul>
+ </div>
+</section>
+
 <div class="box" style="max-width:760px;margin:0 auto 14px">
  <h3>⚖️ إخلاء المسؤولية والخصوصية</h3>
  <p class="note" style="margin:0;line-height:1.8"><strong>اسندني</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
  <div class="btn-row" style="margin-top:10px"><button class="action secondary" type="button" id="openTermsBtn">🛡️ عرض نقاط السلامة والشروط</button></div>
 </div>
-<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v3.18 · 2026-12-24 · مساعد المشي الحي (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
+<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v4.2 · 2026-12-25 · أدوات الوصول الشامل + محادثة للجميع (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
+
+
 </main>
 
 <button class="read-screen-fab" type="button" id="readScreenFab" aria-label="قراءة كل الشاشة بالصوت">🔊 اقرأ الشاشة</button>
@@ -2782,8 +3124,8 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const APP_VERSION = "v3.18";
-const APP_BUILD_DATE = "2026-12-24";
+const APP_VERSION = "v4.2";
+const APP_BUILD_DATE = "2026-12-25";
 try { window.ASNIDNI_VERSION = APP_VERSION; } catch (e) {}
 /* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
 (function initManifest() {
@@ -2986,7 +3328,7 @@ function speak(text) {
  u.lang = "ar-EG";
  const v = cachedEgVoice || pickEgyptianVoice();
  if (v) { u.voice = v; u.lang = v.lang || "ar-EG"; }
- u.rate = (typeof userSpeechRate !== "undefined" ? userSpeechRate : 0.95);
+ u.rate = (typeof window.noorlySpeechRate === "number" ? window.noorlySpeechRate : 0.95);
  speechSynthesis.speak(u);
 }
 
@@ -3565,6 +3907,7 @@ document.getElementById("phraseFilters").addEventListener("click", (e) => {
  chip.classList.add("active");
  activePhraseCat = chip.dataset.cat;
  renderPhrases();
+});
 
 document.getElementById("phraseSearch")?.addEventListener("input", renderPhrases);
 document.querySelectorAll("[data-sign-tab]").forEach(btn => {
@@ -3575,7 +3918,6 @@ document.querySelectorAll("[data-sign-tab]").forEach(btn => {
    p.style.display = p.dataset.signPane === tab ? "block" : "none";
   });
  });
-});
 });
 renderPhrases();
 
@@ -3895,6 +4237,12 @@ function renderSavedPlaces() {
    savedPlaces = savedPlaces.filter(x => x.id !== p.id);
    persistPlaces();
    renderSavedPlaces();
+   showToast("تم حذف المكان: " + p.name);
+  });
+  list.appendChild(card);
+ });
+}
+
 /* ====== رادار الأماكن القريبة عبر OpenStreetMap (Overpass API) ====== */
 let nearbyPlaces = [];
 
@@ -4031,13 +4379,6 @@ document.getElementById("speakNearbyBtn").addEventListener("click", () => {
  document.getElementById("nearbyStatus").textContent = summary;
  speak(summary);
 });
-
-
-   showToast("تم حذف المكان: " + p.name);
-  });
-  list.appendChild(card);
- });
-}
 
 function resetPlaceForm() {
  document.getElementById("editPlaceId").value = "";
@@ -7127,7 +7468,7 @@ const I18N_MAP = {
 
 function applyUiLang(code) {
  const d = I18N_MAP[code] || I18N_MAP.ar;
- const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v3.18");
+ const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v4.2");
  document.documentElement.dir = d.dir;
  document.documentElement.lang = d.lang;
  document.title = d.title;
@@ -8471,7 +8812,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v3.18) ======
+// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v4.2) ======
 (function () {
  window.labClip = null;
  let lastStudioSample = null;
@@ -8550,7 +8891,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    durationMs: item.durationMs || item.samples[item.samples.length - 1].t || 1500,
    startedAt: performance.now()
   };
-  if (typeof showPage === "function") showPage("avatar_lab");
+  if (typeof openPage === "function") openPage("avatar_lab");
   if (typeof setLabStatus === "function") {
    setLabStatus("▶️ تشغيل الإشارة المسجّلة: «" + (item.word || "إشارة") + "» (" + item.samples.length + " عينة)");
   }
@@ -8592,7 +8933,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v3.18) ======
+// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v4.2) ======
 (function () {
  document.getElementById("drawerShareBtn")?.addEventListener("click", async () => {
   const shareUrl = window.location.href.split("?")[0].split("#")[0];
@@ -8625,7 +8966,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    modal.classList.add("open");
    modal.setAttribute("aria-hidden", "false");
   } else {
-   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v3.18") + " — التكنولوجيا للجميع.", "success");
+   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v4.2") + " — التكنولوجيا للجميع.", "success");
   }
  });
 
@@ -8646,13 +8987,13 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   try { sessionStorage.clear(); } catch (err) {}
   try { localStorage.removeItem("noorly_simple_mode"); } catch (err) {}
   if (typeof closeDrawer === "function") closeDrawer();
-  if (typeof showPage === "function") showPage("home");
+  if (typeof openPage === "function") openPage("home");
   showToast("اتمسحت الجلسة ورجعناك للرئيسية.", "success");
  });
 })();
 
 
-// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v3.18 ======
+// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v4.2 ======
 (function () {
  const EN_EXACT = {
   "اسندني — التكنولوجيا للجميع": "Asnidni — Tech for Everyone",
@@ -8888,7 +9229,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   const isEn = code === "en";
   if (typeof prevApply === "function") prevApply(code);
   walkAndTranslate(isEn);
-  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v3.18");
+  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v4.2");
   const brandStrong = document.querySelector("header .logo strong");
   if (brandStrong) {
    brandStrong.innerHTML = (isEn ? "Asnidni" : "اسندني") + ' <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin:0 4px">' + ver + '</span>';
@@ -8911,7 +9252,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v3.18) ======
+// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v4.2) ======
 (function () {
  const labSec = document.getElementById("avatar_lab");
  const studioSec = document.getElementById("sign_studio");
@@ -8959,7 +9300,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   btn.addEventListener("click", (e) => {
    e.preventDefault();
    e.stopPropagation();
-   if (typeof showPage === "function") showPage("avatar_lab");
+   if (typeof openPage === "function") openPage("avatar_lab");
    setLabTab("studio");
   }, true);
  });
@@ -8973,7 +9314,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v3.18 ======
+// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v4.2 ======
 (function () {
  const KEY_STORE = "asnidni_gemini_tts_key";
  const keyInput = document.getElementById("googleTtsKeyInput");
@@ -9073,7 +9414,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 
-// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v3.18 ======
+// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v4.2 ======
 (function () {
  const video = document.getElementById("lwVideo");
  const canvas = document.getElementById("lwOverlay");
@@ -9516,7 +9857,274 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  lwRenderPlaces();
 })();
 
+
+/* ===== اسندني v4.2: وظائف أدوات الوصول الشامل ===== */
+(function initInclusiveTools(){
+ const $ = id => document.getElementById(id);
+ const safeRead = (key, fallback) => { try { const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; } catch(e){ return fallback; } };
+ const safeWrite = (key, value) => { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch(e){ return false; } };
+ function say(text){
+  const msg=String(text||"").trim(); if(!msg) return;
+  $("iaBigMessage").textContent=msg;
+  if(typeof window.speak==="function"){window.speak(msg);}else if("speechSynthesis" in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang="ar-EG";u.rate=(typeof window.noorlySpeechRate==="number"?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);}catch(e){}}
+ }
+ // ملف الوصول الشخصي
+ const needs=safeRead("asnidni_access_needs",[]);
+ document.querySelectorAll("[data-need]").forEach(el=>el.checked=needs.includes(el.dataset.need));
+ $("iaSaveNeeds").addEventListener("click",()=>{
+  const selected=[...document.querySelectorAll("[data-need]:checked")].map(x=>x.dataset.need);
+  safeWrite("asnidni_access_needs",selected);
+  $("iaNeedsStatus").textContent="تم حفظ اختياراتك على هذا الجهاز.";
+ });
+ // لوحة AAC
+ $("iaPhraseGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-say]"); if(b) say(b.dataset.say);
+ });
+ document.querySelectorAll("[data-feeling]").forEach(b=>b.addEventListener("click",()=>say(b.dataset.feeling)));
+ $("iaSpeakCustom").addEventListener("click",()=>say($("iaCustomMessage").value));
+ $("iaClearCustom").addEventListener("click",()=>{$("iaCustomMessage").value="";$("iaBigMessage").textContent="اختار عبارة لعرضها هنا";});
+ // الروتين اليومي
+ let routine=safeRead("asnidni_daily_routine",[]);
+ function renderRoutine(){
+  const root=$("iaRoutineList");root.innerHTML="";
+  if(!routine.length){root.textContent="لم تضف مهام بعد.";return;}
+  routine.forEach((item,i)=>{
+   const row=document.createElement("label");row.className="ia-routine-item"+(item.done?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!item.done;cb.setAttribute("aria-label","إنجاز "+item.text);
+   cb.addEventListener("change",()=>{routine[i].done=cb.checked;safeWrite("asnidni_daily_routine",routine);renderRoutine();});
+   const span=document.createElement("span");span.textContent=item.text;span.style.flex="1";
+   const del=document.createElement("button");del.type="button";del.className="action secondary";del.textContent="حذف";del.addEventListener("click",()=>{routine.splice(i,1);safeWrite("asnidni_daily_routine",routine);renderRoutine();});
+   row.append(cb,span,del);root.append(row);
+  });
+ }
+ $("iaAddRoutine").addEventListener("click",()=>{const v=$("iaRoutineInput").value.trim();if(!v)return;routine.push({text:v,done:false});$("iaRoutineInput").value="";safeWrite("asnidni_daily_routine",routine);renderRoutine();});
+ $("iaRoutineInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("iaAddRoutine").click();});
+ $("iaResetRoutine").addEventListener("click",()=>{routine=routine.map(x=>({...x,done:false}));safeWrite("asnidni_daily_routine",routine);renderRoutine();});
+ renderRoutine();
+ // بطاقات تعلم بسيطة
+ const cards=[
+  ["ما أول خطوة قبل عبور الشارع؟","قف، انظر في الاتجاهين، واستعن بمرافق عند الحاجة."],
+  ["ماذا أفعل إذا لم أفهم التعليمات؟","اطلب إعادة الشرح بكلمات أبسط أو صور أو مثال."],
+  ["كيف أطلب استراحة؟","استخدم عبارة: أنا محتاج أرتاح قليلاً."],
+  ["ماذا أفعل إذا شعرت بالخطر؟","ابتعد إلى مكان آمن واطلب مساعدة شخص موثوق أو اتصل بالطوارئ."]
+ ];
+ let ci=0;
+ function renderCard(){ $("iaLearnCount").textContent=`بطاقة ${ci+1} من ${cards.length}`;$("iaLearnQuestion").textContent=cards[ci][0];$("iaLearnAnswer").textContent=cards[ci][1];$("iaLearnAnswer").hidden=true; }
+ $("iaShowAnswer").addEventListener("click",()=>{$("iaLearnAnswer").hidden=false;});
+ $("iaNextCard").addEventListener("click",()=>{ci=(ci+1)%cards.length;renderCard();});
+ renderCard();
+ // سجل التأهيل: تسجيل ذاتي دون وصف تمارين
+ let rehab=safeRead("asnidni_rehab_log",[]);
+ function renderRehab(){
+  const root=$("iaRehabList");root.innerHTML="";
+  if(!rehab.length){root.textContent="لا توجد أنشطة مسجلة.";return;}
+  rehab.slice().reverse().forEach(item=>{const row=document.createElement("div");row.className="ia-routine-item";const span=document.createElement("span");span.style.flex="1";span.textContent=item.text+" — "+item.date;row.append(span);root.append(row);});
+ }
+ $("iaAddRehab").addEventListener("click",()=>{const v=$("iaRehabInput").value.trim();if(!v)return;rehab.push({text:v,date:new Date().toLocaleString("ar-EG")});safeWrite("asnidni_rehab_log",rehab);$("iaRehabInput").value="";renderRehab();});
+ renderRehab();
+ // مسح عناصر التحكم: يدعم المسافة وEnter والمفاتيح الخارجية التي تحاكيهما
+ let scanTimer=null,scanIndex=0,scanTargets=[];
+ function collectTargets(){scanTargets=[...document.querySelectorAll('#inclusive_hub button:not(:disabled),#inclusive_hub input:not(:disabled),#inclusive_hub textarea:not(:disabled),#inclusive_hub [tabindex="0"]')].filter(el=>el.offsetParent!==null);}
+ function focusScan(){
+  collectTargets();if(!scanTargets.length)return;
+  scanTargets.forEach(x=>x.classList.remove("ia-scan-focus"));
+  scanIndex=(scanIndex+scanTargets.length)%scanTargets.length;
+  const el=scanTargets[scanIndex];el.classList.add("ia-scan-focus");el.focus({preventScroll:true});el.scrollIntoView({block:"nearest",behavior:"smooth"});
+  $("iaScanStatus").textContent=`العنصر ${scanIndex+1} من ${scanTargets.length}. اضغط مسافة أو Enter للاختيار.`;
+ }
+ function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;scanTargets.forEach(x=>x.classList.remove("ia-scan-focus"));$("iaScanStatus").textContent="المسح متوقف.";}
+ $("iaScanStart").addEventListener("click",()=>{stopScan();collectTargets();scanIndex=-1;focusScan();scanTimer=setInterval(focusScan,2600);});
+ $("iaScanStop").addEventListener("click",stopScan);
+ $("iaScanSelect").addEventListener("click",()=>{if(scanTargets[scanIndex])scanTargets[scanIndex].click();});
+ document.addEventListener("keydown",e=>{
+  if(!scanTimer || ![" ","Enter"].includes(e.key))return;
+  if(e.target && (e.target.tagName==="TEXTAREA" || e.target.tagName==="INPUT"))return;
+  e.preventDefault();if(scanTargets[scanIndex])scanTargets[scanIndex].click();
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopScan();});
+ // مقياس مستوى الصوت فقط - لا يتعرف على فئات الأصوات
+ let audioStream=null,audioCtx=null,raf=null,lastAlert=0;
+ async function startSound(){
+  if(!navigator.mediaDevices?.getUserMedia){$("iaSoundStatus").textContent="المتصفح لا يدعم تشغيل الميكروفون.";return;}
+  try{
+   audioStream=await navigator.mediaDevices.getUserMedia({audio:true});
+   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+   const source=audioCtx.createMediaStreamSource(audioStream),analyser=audioCtx.createAnalyser();analyser.fftSize=512;source.connect(analyser);
+   const data=new Uint8Array(analyser.frequencyBinCount);
+   const tick=()=>{
+    analyser.getByteTimeDomainData(data);let sum=0;for(const n of data){const x=(n-128)/128;sum+=x*x;}
+    const rms=Math.sqrt(sum/data.length),level=Math.min(100,Math.round(rms*260));
+    $("iaSoundBar").style.width=level+"%";
+    $("iaSoundStatus").textContent="مستوى الصوت التقريبي: "+level+"% — لا يحدد نوع الصوت.";
+    if(level>55 && Date.now()-lastAlert>5000){lastAlert=Date.now();if(typeof window.speak==="function"){window.speak("تنبيه: مستوى الصوت مرتفع");}else if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("تنبيه: مستوى الصوت مرتفع");u.lang="ar-EG";u.rate=(typeof window.noorlySpeechRate==="number"?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);}}
+    raf=requestAnimationFrame(tick);
+   };tick();
+  }catch(err){$("iaSoundStatus").textContent="لم يتم تشغيل الميكروفون. راجع إذن الكاميرا والميكروفون واتصال HTTPS.";}
+ }
+ function stopSound(){if(raf)cancelAnimationFrame(raf);raf=null;if(audioStream)audioStream.getTracks().forEach(t=>t.stop());audioStream=null;if(audioCtx)audioCtx.close().catch(()=>{});audioCtx=null;$("iaSoundBar").style.width="0%";$("iaSoundStatus").textContent="الميكروفون غير نشط.";}
+ $("iaSoundStart").addEventListener("click",startSound);$("iaSoundStop").addEventListener("click",stopSound);
+ window.addEventListener("pagehide",()=>{stopScan();stopSound();});
+})();
+
 </script>
+
+<script>
+/* اسندني v4.2 — محادثة للجميع (مدمجة مع كل إصلاحات v4.1/v4.2) */
+(function(){
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const ids = ['ceName','ceRoom','ceType','ceConnection','ceOutText','ceOutBig','ceOutSpeak','ceOutBraille','ceJoin','ceSave','ceStatus','ceMessages','ceBigText','ceCompose','ceSend','ceSpeakCompose','ceClear','ceMicStart','ceMicStop','ceMicStatus','ceReadLast','ceStopVoice','ceInternetPanel','ceCreateOffer','ceCreateAnswer','ceApplyAnswer','ceSignalIn','ceSignalOut','ceCopySignal','ceClosePeer','cePeerStatus'];
+ if(ids.some(id=>!$(id))) return;
+ let channel=null, joined=false, recognition=null, pc=null, dataChannel=null, lastMessage=null, localMode='local';
+ let localMessages=[];
+ const profileKey='asnidni_chat_everyone_profile_v1';
+ const cleanRoom=()=>String($('ceRoom').value||'ASNDNI-ROOM-1').trim().replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||'ASNDNI-ROOM-1';
+ const userName=()=>String($('ceName').value||'مستخدم اسندني').trim().slice(0,35)||'مستخدم اسندني';
+ const setStatus=(msg)=>{$('ceStatus').textContent=msg;};
+ const peerStatus=(msg)=>{$('cePeerStatus').textContent=msg;};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function loadProfile(){
+  try{const p=JSON.parse(localStorage.getItem(profileKey)||'{}'); if(p.name)$('ceName').value=p.name;if(p.room)$('ceRoom').value=p.room;if(p.type)$('ceType').value=p.type;if(p.connection)$('ceConnection').value=p.connection;['Text','Big','Speak','Braille'].forEach(k=>{const id='ceOut'+k;if(typeof p[id]==='boolean')$(id).checked=p[id];});}catch(e){}
+ }
+ function saveProfile(){
+  const p={name:userName(),room:cleanRoom(),type:$('ceType').value,connection:$('ceConnection').value};
+  ['Text','Big','Speak','Braille'].forEach(k=>p['ceOut'+k]=$('ceOut'+k).checked);
+  try{localStorage.setItem(profileKey,JSON.stringify(p));setStatus('تم حفظ إعدادات الوصول على هذا الجهاز فقط.');}catch(e){setStatus('تعذر حفظ الإعدادات في هذا المتصفح.');}
+ }
+ function speak(text){
+  const msg=String(text||'').trim();if(!msg)return;
+  if(typeof window.speak==='function'){window.speak(msg);return;}
+  if(!('speechSynthesis' in window)){setStatus('النطق الصوتي غير مدعوم في هذا المتصفح.');return;}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang='ar-EG';u.rate=(typeof window.noorlySpeechRate==='number'?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);
+ }
+ function renderMessage(m,mine){
+  lastMessage=m;
+  const el=document.createElement('div');el.className='ce-msg'+(mine?' mine':'');
+  const body=document.createElement('div');body.textContent=m.text;
+  const meta=document.createElement('small');meta.textContent=(m.name||'مستخدم')+' · '+new Date(m.time||Date.now()).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  el.append(body,meta);$('ceMessages').appendChild(el);$('ceMessages').scrollTop=$('ceMessages').scrollHeight;
+  if($('ceOutBig').checked)$('ceBigText').textContent=m.text;
+  if($('ceOutSpeak').checked && !mine)speak(m.text);
+  if($('ceOutBraille').checked){
+   $('ceBigText').setAttribute('aria-label','نص الرسالة جاهز لقارئ الشاشة أو شاشة برايل متوافقة: '+m.text);
+  }
+ }
+ function receive(m){
+  if(!m||m.kind!=='message'||!m.text||m.sender===sessionId)return;
+  renderMessage(m,false);
+ }
+ const sessionId='u'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+ function send(text){
+  text=String(text||'').trim();if(!text)return;
+  const m={kind:'message',text:text.slice(0,2000),name:userName(),time:Date.now(),sender:sessionId,room:cleanRoom()};
+  renderMessage(m,true);
+  if(localMode==='local'&&channel){try{channel.postMessage(m);}catch(e){setStatus('تعذر إرسال الرسالة محلياً.');}}
+  else if(localMode==='internet'&&dataChannel&&dataChannel.readyState==='open'){try{dataChannel.send(JSON.stringify(m));}catch(e){peerStatus('تعذر إرسال الرسالة عبر الإنترنت.');}}
+  else {setStatus('الرسالة ظاهرة عندك، لكن لا يوجد اتصال نشط لإرسالها للطرف الآخر.');}
+  $('ceCompose').value='';
+ }
+ function closeLocal(){if(channel){channel.close();channel=null;}joined=false;}
+ function join(){
+  closeLocal();localMode=$('ceConnection').value;
+  if(localMode==='local'){
+   if(!('BroadcastChannel' in window)){setStatus('هذا المتصفح لا يدعم قناة الاتصال المحلي. جرّب متصفحاً أحدث.');return;}
+   channel=new BroadcastChannel('asnidni-chat-'+cleanRoom());
+   channel.onmessage=e=>receive(e.data);
+   joined=true;
+   setStatus('دخلت الغرفة المحلية '+cleanRoom()+'. افتح التطبيق في نافذة/جهاز آخر بنفس كود الغرفة وعلى نفس أصل الموقع لتبادل الرسائل.');
+  }else{
+   if($('ceType').value==='group'){
+    setStatus('تنبيه: اخترت محادثة جماعية مع اتصال إنترنت. الربط المباشر المتاح حالياً يربط جهازين فقط؛ المحادثة الجماعية عبر الإنترنت تحتاج خادم غرف/إشارة، لذلك استخدم الوضع المحلي للمجموعة في هذه النسخة.');
+   }else{
+    setStatus('وضع الإنترنت محدد. أكمل خطوات ربط WebRTC أدناه لإنشاء اتصال مباشر بجهاز آخر.');
+   }
+   $('ceInternetPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+ }
+ function rtcReady(){
+  if(!window.RTCPeerConnection){peerStatus('WebRTC غير مدعوم في هذا المتصفح.');return false;}
+  if(!pc){
+   pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+   pc.onicecandidate=()=>{if(!pc||pc.iceGatheringState!=='complete')return;try{$('ceSignalOut').value=JSON.stringify(pc.localDescription);}catch(e){}};
+   pc.onconnectionstatechange=()=>peerStatus('حالة الاتصال: '+pc.connectionState);
+   pc.ondatachannel=e=>attachDataChannel(e.channel);
+  }
+  return true;
+ }
+ function attachDataChannel(dc){
+  dataChannel=dc;
+  dc.onopen=()=>peerStatus('تم الاتصال المباشر بالإنترنت. يمكنك الآن إرسال الرسائل للطرف الآخر.');
+  dc.onclose=()=>peerStatus('أُغلق اتصال الإنترنت.');
+  dc.onerror=()=>peerStatus('حدث خطأ في قناة الرسائل.');
+  dc.onmessage=e=>{try{receive(JSON.parse(e.data));}catch(err){}};
+ }
+ async function waitIce(){
+  if(!pc||pc.iceGatheringState==='complete')return;
+  await new Promise(resolve=>{
+   const timer=setTimeout(resolve,9000);
+   pc.addEventListener('icegatheringstatechange',function f(){if(pc&&pc.iceGatheringState==='complete'){clearTimeout(timer);pc.removeEventListener('icegatheringstatechange',f);resolve();}});
+  });
+ }
+ async function createOffer(){
+  try{
+   if(!rtcReady())return;
+   if(dataChannel&&dataChannel.readyState==='open'){peerStatus('هناك اتصال قائم بالفعل.');return;}
+   attachDataChannel(pc.createDataChannel('asnidni-chat',{ordered:true}));
+   const offer=await pc.createOffer();await pc.setLocalDescription(offer);peerStatus('جاري تجهيز رمز الاتصال...');await waitIce();
+   $('ceSignalOut').value=JSON.stringify(pc.localDescription);peerStatus('تم إنشاء رمز العرض. انسخه وأرسله للطرف الآخر.');
+  }catch(e){peerStatus('تعذر إنشاء الاتصال: '+e.message);}
+ }
+ async function createAnswer(){
+  try{
+   if(!rtcReady())return;
+   const offer=JSON.parse($('ceSignalIn').value.trim());
+   if(!offer||offer.type!=='offer')throw new Error('الرمز المدخل ليس رمز عرض صحيحاً.');
+   await pc.setRemoteDescription(offer);const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+   peerStatus('جاري تجهيز رمز الرد...');await waitIce();$('ceSignalOut').value=JSON.stringify(pc.localDescription);
+   peerStatus('تم إنشاء الرد. أرسله للطرف الذي أنشأ رمز العرض.');
+  }catch(e){peerStatus('تعذر إنشاء الرد: '+e.message);}
+ }
+ async function applyAnswer(){
+  try{
+   if(!pc)throw new Error('أنشئ رمز العرض أولاً من هذا الجهاز.');
+   const answer=JSON.parse($('ceSignalIn').value.trim());
+   if(!answer||answer.type!=='answer')throw new Error('الرمز المدخل ليس رمز رد صحيحاً.');
+   await pc.setRemoteDescription(answer);peerStatus('تم استلام الرد. انتظر اكتمال الاتصال...');
+  }catch(e){peerStatus('تعذر استقبال الرد: '+e.message);}
+ }
+ $('ceJoin').addEventListener('click',join);
+ $('ceSave').addEventListener('click',saveProfile);
+ $('ceSend').addEventListener('click',()=>send($('ceCompose').value));
+ $('ceCompose').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('ceCompose').value);}});
+ $('ceSpeakCompose').addEventListener('click',()=>speak($('ceCompose').value));
+ $('ceReadLast').addEventListener('click',()=>{if(lastMessage)speak(lastMessage.text);else setStatus('لا توجد رسالة لقراءتها بعد.');});
+ $('ceStopVoice').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();});
+ $('ceClear').addEventListener('click',()=>{$('ceMessages').innerHTML='';$('ceBigText').textContent='تم مسح عرض الرسائل من هذه الشاشة.';});
+ $('ceMicStart').addEventListener('click',()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$('ceMicStatus').textContent='التعرف على الكلام غير متاح في هذا المتصفح. استخدم الكتابة أو لوحة العبارات.';return;}
+  try{
+   recognition=new SR();recognition.lang='ar-EG';recognition.continuous=true;recognition.interimResults=true;
+   recognition.onresult=e=>{let finalText='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript+' ';else $('ceMicStatus').textContent='أسمع: '+e.results[i][0].transcript;}
+    if(finalText.trim()){$('ceCompose').value=($('ceCompose').value+' '+finalText).trim();$('ceMicStatus').textContent='تم تحويل الكلام إلى نص. راجعه ثم اضغط إرسال.';}
+   };
+   recognition.onerror=e=>$('ceMicStatus').textContent='تعذر التعرف على الكلام: '+e.error;
+   recognition.onend=()=>$('ceMicStatus').textContent+=' · انتهى الاستماع.';
+   recognition.start();$('ceMicStatus').textContent='الميكروفون يعمل. تحدث بوضوح.';
+  }catch(e){$('ceMicStatus').textContent='تعذر تشغيل الميكروفون: '+e.message;}
+ });
+ $('ceMicStop').addEventListener('click',()=>{if(recognition){recognition.stop();recognition=null;}$('ceMicStatus').textContent='الميكروفون متوقف.';});
+ document.querySelectorAll('#chat_everyone [data-phrase]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.phrase)));
+ $('ceCreateOffer').addEventListener('click',createOffer);
+ $('ceCreateAnswer').addEventListener('click',createAnswer);
+ $('ceApplyAnswer').addEventListener('click',applyAnswer);
+ $('ceCopySignal').addEventListener('click',async()=>{const v=$('ceSignalOut').value;if(!v){peerStatus('لا يوجد رمز لنسخه بعد.');return;}try{await navigator.clipboard.writeText(v);peerStatus('تم نسخ الرمز.');}catch(e){$('ceSignalOut').focus();$('ceSignalOut').select();peerStatus('حدد الرمز وانسخه يدوياً.');}});
+ $('ceClosePeer').addEventListener('click',()=>{if(dataChannel){dataChannel.close();dataChannel=null;}if(pc){pc.close();pc=null;}peerStatus('تم إنهاء اتصال الإنترنت.');});
+ $('ceConnection').addEventListener('change',()=>{localMode=$('ceConnection').value;});
+ window.addEventListener('pagehide',()=>{if(recognition)try{recognition.stop();}catch(e){}closeLocal();if(dataChannel)try{dataChannel.close();}catch(e){}if(pc)try{pc.close();}catch(e){}});
+ loadProfile();
+})();
+</script>
+
 </body>
 </html>
-
