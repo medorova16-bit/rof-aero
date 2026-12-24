@@ -7,9 +7,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="اسندني">
+<meta name="description" content="اسندني — منصة عربية شاملة للتواصل بلغة الإشارة المصرية، مساعد البصر والتنقل الصوتي، وخرائط ذوي الهمم.">
+<meta property="og:title" content="اسندني — التكنولوجيا للجميع">
+<meta property="og:description" content="تواصل لايف بلغة الإشارة ومجسم 3D، مساعد صوتي للبصر والتنقل، وخرائط وقراءة نصوص OCR في مكان واحد.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="./icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اسندني — التكنولوجيا للجميع">
+<meta name="twitter:description" content="منصة عربية شاملة للتواصل والمساعدة والتنقل.">
+<meta name="twitter:image" content="./icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
-<link rel="manifest" id="pwaManifest">
+<link rel="manifest" href="./manifest.json">
 <title>اسندني — التكنولوجيا للجميع</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1427,7 +1437,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 </svg>
 <header>
  <div class="logo">
-  <div class="logo-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#08101c"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="#08101c" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="logo-icon" style="padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
   <div><strong>اسندني</strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
@@ -1440,7 +1450,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 <aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية والإعدادات">
  <div class="drawer-head">
   <div class="logo">
-   <div class="logo-icon" style="width:36px;height:36px;font-size:19px" aria-hidden="true">ن</div>
+<div class="logo-icon" style="width:36px;height:36px;padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
    <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات</small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
@@ -1584,6 +1594,14 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
    <div>
     <h3>خريطة لغة الإشارة</h3>
     <p>معالم بصرية سريعة وربط الوجهة بمجسم 3D.</p>
+   </div>
+  </button>
+
+  <button class="hub-card" type="button" data-page="avatar_lab" aria-label="معمل شخصيات 3D" style="grid-column:span 2">
+   <div class="icon-3d blue" aria-hidden="true">🎨</div>
+   <div>
+    <h3>معمل شخصيات 3D</h3>
+    <p>صمّم شخصيتك، حرّك الأصابع والمفاصل بدقة، وصدّرها بصيغة .glb.</p>
    </div>
   </button>
  </div>
@@ -2595,32 +2613,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 <script>
 /* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
 (function initManifest() {
- try {
-  const iconSvg = encodeURIComponent(
-   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
-   '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-   '<stop offset="0%" stop-color="#35d9ee"/><stop offset="100%" stop-color="#587bff"/>' +
-   '</linearGradient></defs>' +
-   '<rect width="192" height="192" rx="44" fill="url(#g)"/>' +
-   '<text x="96" y="128" font-family="Arial,sans-serif" font-weight="bold" font-size="108" text-anchor="middle" fill="#06101c">ض</text>' +
-   '</svg>'
-  );
-  const manifest = {
-   name: "اسندني — التكنولوجيا للجميع",
-   short_name: "اسندني",
-   description: "منصة شاملة للتواصل والمساعدة والتنقل لذوي الهمم",
-   dir: "rtl",
-   lang: "ar",
-   start_url: "./",
-   display: "standalone",
-   background_color: "#080d19",
-   theme_color: "#080d19",
-   icons: [{ src: "./icon-192.png", sizes: "192x192", type: "image/png" }, { src: "./icon-512.png", sizes: "512x512", type: "image/png" }, { src: "data:image/svg+xml," + iconSvg, sizes: "192x192", type: "image/svg+xml" }]
-  };
-  const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-  const link = document.getElementById("pwaManifest");
-  if (link) link.href = URL.createObjectURL(blob);
- } catch (e) {}
+ // manifest.json is now served as a standalone file for reliable PWA & PWABuilder installs.
 })();
 
 let deferredInstallPrompt = null;
@@ -4354,11 +4347,13 @@ function buildAvatar() {
  const g = new T.Group();
  const female = document.getElementById("avatarGender").value === "female";
 
- const skin = new T.MeshStandardMaterial({ color: female ? 0xf2c8a8 : 0xe8b996, roughness: 0.45 });
- const hoodie = new T.MeshStandardMaterial({ color: female ? 0x5c2da8 : 0x1d1a38, roughness: 0.65 });
+ let savedLab = null;
+ try { savedLab = JSON.parse(localStorage.getItem("asnidni_custom_avatar_cfg") || "null"); } catch (e) {}
+ const skin = new T.MeshStandardMaterial({ color: (savedLab && savedLab.skin) || (female ? 0xf2c8a8 : 0xe8b996), roughness: 0.45 });
+ const hoodie = new T.MeshStandardMaterial({ color: (savedLab && savedLab.shirt) || (female ? 0x5c2da8 : 0x1d1a38), roughness: 0.65 });
  const innerWhite = new T.MeshStandardMaterial({ color: 0xf4f7ff, roughness: 0.5 });
  const accentPurple = new T.MeshStandardMaterial({ color: female ? 0xc0c8d8 : 0x9b6cff, metalness: 0.4, roughness: 0.3 });
- const hair = new T.MeshStandardMaterial({ color: female ? 0x4b2e21 : 0x3b2419, roughness: 0.55 });
+ const hair = new T.MeshStandardMaterial({ color: (savedLab && savedLab.hair) || (female ? 0x4b2e21 : 0x3b2419), roughness: 0.55 });
  const eyeWhite = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
  const pupil = new T.MeshStandardMaterial({ color: 0x1f1410, roughness: 0.1 });
  const lipMat = new T.MeshStandardMaterial({ color: female ? 0xd96678 : 0xc4736c, roughness: 0.4 });
@@ -5262,12 +5257,12 @@ document.getElementById("exportBackupBtn").addEventListener("click", () => {
  const url = URL.createObjectURL(blob);
  const a = document.createElement("a");
  a.href = url;
- a.download = "day_accessibility_backup.json";
+ a.download = "asnidni_backup.json";
  document.body.appendChild(a);
  a.click();
  a.remove();
  URL.revokeObjectURL(url);
- document.getElementById("backupStatus").textContent = "تم تصدير النسخة الاحتياطية بنجاح (day_accessibility_backup.json).";
+ document.getElementById("backupStatus").textContent = "تم تصدير النسخة الاحتياطية بنجاح (asnidni_backup.json).";
  showToast("تم تحميل ملف النسخة الاحتياطية.", "success");
 });
 
@@ -7775,7 +7770,10 @@ document.getElementById("labResetViewBtn")?.addEventListener("click", () => {
 });
 document.getElementById("labSaveBtn")?.addEventListener("click", () => {
  try { localStorage.setItem(LAB_CFG_KEY, JSON.stringify(labCfg)); } catch (e) {}
- showToast("تم حفظ تصميم شخصيتك بنجاح!", "success");
+ if (typeof buildAvatar === "function" && typeof scene !== "undefined" && scene) {
+  try { buildAvatar(); } catch (e) {}
+ }
+ showToast("تم حفظ تصميم شخصيتك وتطبيقه على المحادثة الحية!", "success");
 });
 
 document.getElementById("labExportGlbBtn")?.addEventListener("click", async () => {
