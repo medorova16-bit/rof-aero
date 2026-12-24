@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#080d19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ضي">
+<meta name="apple-mobile-web-app-title" content="نورلي">
 <link rel="manifest" id="pwaManifest">
-<title>ضي — التكنولوجيا للجميع</title>
+<title>نورلي — التكنولوجيا للجميع</title>
 
 <style>
 :root{
@@ -576,9 +576,9 @@ body.high-contrast .sign-pad-btn{
  position:relative;border-radius:15px;overflow:hidden;background:#000;
  margin-top:10px;border:1px solid #35d9ee44;min-height:180px;display:none;
 }
-.hand-cam-wrap video{display:block !important;width:100%;max-height:260px;margin:0;object-fit:cover;transform:scaleX(-1)}
-#handOverlayCanvas{
- position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1);
+.hand-cam-wrap video{display:block !important;width:100%;height:auto;max-height:420px;margin:0;object-fit:contain;transform:scaleX(-1);background:#000}
+#handOverlayCanvas,#recOverlayCanvas{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:scaleX(-1);
 }
 .hand-badge{
  position:absolute;top:10px;right:10px;
@@ -842,14 +842,38 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  .hero h1{font-size:calc(23px * var(--font-scale))}
  .stat-row{grid-template-columns:1fr}
 }
+
+/* === نورلي: سهولة وصول متقدمة + عدّ تنازلي SOS === */
+.skip-link{position:fixed;top:-120px;right:12px;z-index:9999;background:#4ce8ff;color:#08101c;font-weight:900;padding:10px 16px;border-radius:12px;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;outline:3px solid #fff}
+@media (prefers-reduced-motion: reduce){
+ *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+body.dyslexia-mode{letter-spacing:.06em;word-spacing:.14em;line-height:1.9}
+body.dyslexia-mode p,body.dyslexia-mode .note,body.dyslexia-mode .result{line-height:1.95}
+body.cb-redgreen{filter:url(#cb-rg-filter)}
+body.cb-blueyellow{filter:url(#cb-by-filter)}
+.sos-countdown-modal{position:fixed;inset:0;z-index:9990;background:rgba(15,4,8,.92);display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
+.sos-countdown-modal.open{display:flex}
+.sos-cd-card{max-width:340px;width:100%;background:linear-gradient(160deg,#3d0a16,#1b050b);border:2px solid #ff4d6d;border-radius:24px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.sos-cd-num{font-size:64px;font-weight:900;color:#ff4d6d;line-height:1;margin:10px 0}
+.med-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-top:7px;font-size:13px}
+
 </style>
 </head>
 
 <body>
+<a href="#mainContent" class="skip-link">تخطّي للمحتوى الرئيسي</a>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+ <defs>
+  <filter id="cb-rg-filter"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+  <filter id="cb-by-filter"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+ </defs>
+</svg>
 <header>
  <div class="logo">
-  <div class="logo-icon" aria-hidden="true">ض</div>
-  <div><strong>ضي</strong><small>التكنولوجيا للجميع</small></div>
+  <div class="logo-icon" aria-hidden="true">ن</div>
+  <div><strong>نورلي</strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
   <span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
@@ -861,8 +885,8 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية والإعدادات">
  <div class="drawer-head">
   <div class="logo">
-   <div class="logo-icon" style="width:36px;height:36px;font-size:19px" aria-hidden="true">ض</div>
-   <div><strong style="font-size:16px">ضي</strong><small>القائمة والإعدادات</small></div>
+   <div class="logo-icon" style="width:36px;height:36px;font-size:19px" aria-hidden="true">ن</div>
+   <div><strong style="font-size:16px">نورلي</strong><small>القائمة والإعدادات</small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
  </div>
@@ -903,12 +927,12 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  </nav>
 </aside>
 
-<main>
+<main id="mainContent">
 
 <!-- الصفحة الرئيسية (كروت كبيرة برموز 3D بدون لخبطة) -->
 <section class="page active" id="home" aria-label="الصفحة الرئيسية">
  <div class="hero" style="padding:18px 6px 8px;margin-bottom:8px">
-  <h1>أهلاً بك في ضي</h1>
+  <h1>أهلاً بك في نورلي</h1>
   <p>اختر المساعد الذي تحتاجه بضغطة واحدة.</p>
  </div>
 
@@ -1010,6 +1034,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    <canvas id="recOverlayCanvas"></canvas>
    <span class="hand-badge" id="recHandBadge">الكاميرا جاهزة</span>
   </div>
+  <div class="note" id="recDetailReadout" style="margin-top:6px;text-align:center">تفاصيل الرصد: بانتظار ظهور اليد...</div>
 
   <input class="field" type="text" id="recSignName" placeholder="اكتب اسم الإشارة (مثال: ازيك، يلا بينا، عاوز أكل)" style="margin-top:12px">
   <div class="chips" id="recQuickNames" aria-label="اقتراحات سريعة">
@@ -1041,7 +1066,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <!-- مساعد البصر والتنقل (قائمة منظمة بكروت 3D كبيرة) -->
 <section class="page" id="blind_hub" aria-label="مساعد البصر والتنقل">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
- <div class="panel-title"><h2>🧭 مساعد البصر والتنقل والتنقل</h2><p>كل أدوات التنقل والمساعد الصوتي في 4 كروت واضحة وسريعة.</p></div>
+ <div class="panel-title"><h2>🧭 مساعد البصر والتنقل</h2><p>كل أدوات التنقل والمساعد الصوتي في 4 كروت واضحة وسريعة.</p></div>
 
  <div class="hub-list">
   <button class="hub-card" type="button" data-page="map" aria-label="الخريطة والملاحة الذكية">
@@ -1081,7 +1106,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
 <!-- صفحة دليل الجاهزية والإطلاق -->
 <section class="page" id="guide" aria-label="دليل جاهزية الإطلاق">
  <button class="back" type="button" data-page="blind_hub">→ رجوع لمساعد البصر والتنقل</button>
- <div class="panel-title"><h2>✅ دليل جاهزية الإطلاق</h2><p>خطوات بسيطة لنقل ضي من نسخة تجريبية إلى تطبيق يعتمد عليه يومياً.</p></div>
+ <div class="panel-title"><h2>✅ دليل جاهزية الإطلاق</h2><p>خطوات بسيطة لنقل نورلي من نسخة تجريبية إلى تطبيق يعتمد عليه يومياً.</p></div>
 
  <div class="box">
   <h3>قائمة التحقق</h3>
@@ -1483,7 +1508,19 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   <div class="result" id="helpOutput" aria-live="polite">لم تتم إضافة الموقع بعد.</div>
  </div>
 
+ 
  <div class="box">
+  <h3>💊 منبّه الأدوية والمواعيد اليومية</h3>
+  <div class="grid-2">
+   <input class="field" type="text" id="medRemName" placeholder="اسم الدواء أو الموعد (مثال: دواء الضغط)">
+   <input class="field" type="time" id="medRemTime" aria-label="وقت التنبيه">
+  </div>
+  <button class="action" type="button" id="addMedRemBtn">➕ إضافة تنبيه يومي</button>
+  <div id="medRemList"></div>
+  <p class="note">يعمل التنبيه بالصوت والاهتزاز طالما التطبيق مفتوح في المتصفح أو مثبت على الهاتف.</p>
+ </div>
+
+<div class="box">
   <h3>جهات اتصال الطوارئ المحفوظة (حتى 3 أرقام)</h3>
   <div class="grid-2">
    <input class="field" type="text" id="contactName" placeholder="الاسم (مثال: أحمد / أمي)">
@@ -1618,14 +1655,35 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
   </div>
  </div>
 
+ 
  <div class="box">
+  <h3>ألوان مريحة وسرعة النطق</h3>
+  <div class="toggle-row">
+   <label for="dyslexiaToggle">وضع القراءة المريحة (تباعد أوسع للخط)</label>
+   <input class="switch-input" type="checkbox" id="dyslexiaToggle">
+  </div>
+  <p class="note" style="margin:6px 0 8px">فلتر عمى الألوان:</p>
+  <div class="btn-row" role="group" aria-label="فلاتر عمى الألوان">
+   <button class="action secondary" type="button" data-cb-mode="normal">عادي</button>
+   <button class="action secondary" type="button" data-cb-mode="redgreen">أحمر / أخضر</button>
+   <button class="action secondary" type="button" data-cb-mode="blueyellow">أزرق / أصفر</button>
+  </div>
+  <p class="note" style="margin:12px 0 8px">سرعة النطق الصوتي:</p>
+  <div class="btn-row" role="group" aria-label="سرعة النطق">
+   <button class="action secondary" type="button" data-speech-rate="0.72">بطيء</button>
+   <button class="action secondary" type="button" data-speech-rate="0.95">عادي</button>
+   <button class="action secondary" type="button" data-speech-rate="1.25">سريع</button>
+  </div>
+ </div>
+
+<div class="box">
   <h3>تثبيت التطبيق على الهاتف (PWA)</h3>
   <div class="btn-row">
-   <button class="action" type="button" id="installPwaBtn">📲 تثبيت تطبيق ضي</button>
+   <button class="action" type="button" id="installPwaBtn">📲 تثبيت تطبيق نورلي</button>
    <button class="action secondary" type="button" id="testVoice">🔊 تجربة الصوت</button>
   </div>
   <div class="result" id="pwaStatus">ملف التعريف (Manifest) مفعّل. يمكنك إضافة التطبيق للشاشة الرئيسية من قائمة المتصفح.</div>
-  <p class="note" id="swRegisterNote">عند استضافة `day_accessibility.html` مع ملف `sw.js` على HTTPS يتم تفعيل التخزين الكامل للعمل بدون إنترنت تلقائياً.</p>
+  <p class="note" id="swRegisterNote">عند استضافة `index.html` مع ملف `sw.js` على HTTPS يتم تفعيل التخزين الكامل للعمل بدون إنترنت تلقائياً.</p>
  </div>
 
  <div class="box">
@@ -1649,7 +1707,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  </div>
 </section>
 
-<footer>ضي © 2026 — التكنولوجيا للجميع</footer>
+<footer>نورلي © 2026 — التكنولوجيا للجميع</footer>
 </main>
 
 <button class="read-screen-fab" type="button" id="readScreenFab" aria-label="قراءة كل الشاشة بالصوت">🔊 اقرأ الشاشة</button>
@@ -1660,6 +1718,16 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
  <div class="btn-row">
   <button class="action" type="button" id="bigModalSpeak">🔊 نطق مرة أخرى</button>
   <button class="action secondary" type="button" id="bigModalClose">إغلاق</button>
+ </div>
+</div>
+
+
+<div class="sos-countdown-modal" id="sosCountdownModal" role="alertdialog" aria-modal="true" aria-labelledby="sosCdTitle">
+ <div class="sos-cd-card">
+  <h2 id="sosCdTitle" style="margin:0;color:#fff;font-size:19px">🆘 تأكيد فتح الطوارئ</h2>
+  <p class="note" style="margin:8px 0 0;color:#ffd0d9">سيتم فتح صفحة الطوارئ وتفعيل التنبيه خلال:</p>
+  <div class="sos-cd-num" id="sosCdNum">3</div>
+  <button class="action" type="button" id="sosCancelBtn" style="width:100%;justify-content:center;background:#ffffff;color:#1b050b;font-weight:900">إلغاء الطوارئ</button>
  </div>
 </div>
 
@@ -1681,8 +1749,8 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
    '</svg>'
   );
   const manifest = {
-   name: "ضي — التكنولوجيا للجميع",
-   short_name: "ضي",
+   name: "نورلي — التكنولوجيا للجميع",
+   short_name: "نورلي",
    description: "منصة شاملة للتواصل والمساعدة والتنقل لذوي الهمم",
    dir: "rtl",
    lang: "ar",
@@ -1703,7 +1771,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
  e.preventDefault();
  deferredInstallPrompt = e;
  const st = document.getElementById("pwaStatus");
- if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت تطبيق ضي».";
+ if (st) st.textContent = "التطبيق جاهز للتثبيت الآن! اضغط زر «تثبيت تطبيق نورلي».";
 });
 
 document.getElementById("installPwaBtn").addEventListener("click", async () => {
@@ -1712,7 +1780,7 @@ document.getElementById("installPwaBtn").addEventListener("click", async () => {
   const choice = await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
   if (choice && choice.outcome === "accepted") {
-   showToast("تم تثبيت تطبيق ضي بنجاح.", "success");
+   showToast("تم تثبيت تطبيق نورلي بنجاح.", "success");
   }
  } else {
   showToast("للتثبيت: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).");
@@ -1765,6 +1833,7 @@ function openPage(id) {
  pages.forEach(p => p.classList.remove("active"));
  target.classList.add("active");
  currentPageId = id;
+ try { sessionStorage.setItem("noorly_last_page", id); } catch (e) {}
  window.scrollTo({ top: 0, behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth" });
 
  if (id === "live") {
@@ -2010,8 +2079,8 @@ function classifyLiveGesture(lm) {
  return null;
 }
 
-function drawHandLandmarks(ctx, lm, w, h) {
- ctx.clearRect(0, 0, w, h);
+function drawHandLandmarks(ctx, lm, w, h, noClear) {
+ if (!noClear) ctx.clearRect(0, 0, w, h);
  ctx.fillStyle = "#35d9ee";
  ctx.strokeStyle = "#60e8b3";
  ctx.lineWidth = 2;
@@ -4311,7 +4380,7 @@ document.getElementById("toggleCompassBtn").addEventListener("click", async () =
 /* ====== تصدير واستيراد النسخة الاحتياطية (JSON) ====== */
 document.getElementById("exportBackupBtn").addEventListener("click", () => {
  const payload = {
-  app: "ضي (Day Accessibility)",
+  app: "نورلي (Noorly Accessibility)",
   exportedAt: new Date().toISOString(),
   savedPlaces,
   villagePlaces,
@@ -4626,7 +4695,45 @@ try {
 } catch (e) {}
 
 /* ====== صفحة تسجيل لغة الإشارة (حفظ عينات اليد لبناء نموذج AI مخصص) ====== */
-let recStream = null, recLoopActive = false, recSending = false, recLatestLm = null, recBurstTimer = null;
+let recStream = null, recLoopActive = false, recSending = false, recLatestLm = null, recLatestMeta = null, recBurstTimer = null;
+
+function round4(n) { return Math.round((Number(n) || 0) * 10000) / 10000; }
+
+function angleDeg3D(a, b, c) {
+ const v1 = { x: a.x - b.x, y: a.y - b.y, z: (a.z || 0) - (b.z || 0) };
+ const v2 = { x: c.x - b.x, y: c.y - b.y, z: (c.z || 0) - (b.z || 0) };
+ const m1 = Math.hypot(v1.x, v1.y, v1.z) || 1e-6;
+ const m2 = Math.hypot(v2.x, v2.y, v2.z) || 1e-6;
+ const cos = Math.max(-1, Math.min(1, (v1.x * v2.x + v1.y * v2.y + v1.z * v2.z) / (m1 * m2)));
+ return Math.round(Math.acos(cos) * 180 / Math.PI);
+}
+
+function extractHandDetails(lm, handednessLabel) {
+ const lm3d = lm.map(p => [round4(p.x), round4(p.y), round4(p.z || 0)]);
+ const angles = {
+  thumb: angleDeg3D(lm[1], lm[2], lm[4]),
+  index: angleDeg3D(lm[5], lm[6], lm[8]),
+  middle: angleDeg3D(lm[9], lm[10], lm[12]),
+  ring: angleDeg3D(lm[13], lm[14], lm[16]),
+  pinky: angleDeg3D(lm[17], lm[18], lm[20])
+ };
+ const palmTilt = Math.round(Math.atan2(lm[9].y - lm[0].y, lm[9].x - lm[0].x) * 180 / Math.PI);
+ const hand = handednessLabel === "Left" ? "يسار" : (handednessLabel === "Right" ? "يمين" : "غير محدد");
+ return { lm3d, angles, palmTilt, hand };
+}
+
+function buildDetailedSample(label) {
+ const base = { label, vec: normalizeLandmarks(recLatestLm), ts: Date.now() };
+ if (recLatestMeta) {
+  base.lm3d = recLatestMeta.lm3d;
+  base.angles = recLatestMeta.angles;
+  base.palmTilt = recLatestMeta.palmTilt;
+  base.handedness = recLatestMeta.hand;
+  base.handsCount = recLatestMeta.handsCount || 1;
+  if (recLatestMeta.secondHand) base.secondHand = recLatestMeta.secondHand;
+ }
+ return base;
+}
 
 function renderRecSavedList() {
  const wrap = document.getElementById("recSavedList");
@@ -4668,7 +4775,7 @@ async function startRecCamera() {
  try {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error("الكاميرا غير مدعومة.");
   if (!recStream) {
-   recStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+   recStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
   }
   const video = document.getElementById("recVideo");
   video.srcObject = recStream;
@@ -4682,23 +4789,42 @@ async function startRecCamera() {
    mpHands = new window.Hands({
     locateFile: (file) => "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/" + file
    });
-   mpHands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.65, minTrackingConfidence: 0.6 });
+   mpHands.setOptions({ maxNumHands: 2, modelComplexity: 0, minDetectionConfidence: 0.65, minTrackingConfidence: 0.6 });
   }
   mpHands.onResults((results) => {
    if (currentPageId === "sign_record") {
     const ov = document.getElementById("recOverlayCanvas");
     const badge = document.getElementById("recHandBadge");
+    const detail = document.getElementById("recDetailReadout");
     const ctx = ov.getContext("2d");
+    const w = ov.width || 320, h = ov.height || 240;
     if (!results.multiHandLandmarks || !results.multiHandLandmarks.length) {
-     ctx.clearRect(0, 0, ov.width || 320, ov.height || 240);
+     ctx.clearRect(0, 0, w, h);
      recLatestLm = null;
+     recLatestMeta = null;
      badge.textContent = "أظهر اليد أمام الكاميرا...";
+     if (detail) detail.textContent = "تفاصيل الرصد: بانتظار ظهور اليد...";
      return;
     }
-    const lm = results.multiHandLandmarks[0];
+    ctx.clearRect(0, 0, w, h);
+    const handsArr = results.multiHandLandmarks;
+    const hInfo = results.multiHandedness || [];
+    const lm = handsArr[0];
+    const d1 = extractHandDetails(lm, hInfo[0]?.label || "");
     recLatestLm = lm;
-    drawHandLandmarks(ctx, lm, ov.width || 320, ov.height || 240);
-    badge.textContent = "✓ تم رصد اليد — جاهز للتسجيل";
+    recLatestMeta = { ...d1, handsCount: handsArr.length };
+    if (typeof drawHandLandmarks === "function") {
+     drawHandLandmarks(ctx, lm, w, h);
+     if (handsArr[1]) {
+      const d2 = extractHandDetails(handsArr[1], hInfo[1]?.label || "");
+      recLatestMeta.secondHand = d2;
+      drawHandLandmarks(ctx, handsArr[1], w, h, true);
+     }
+    }
+    badge.textContent = "✓ رصد " + handsArr.length + (handsArr.length === 2 ? " يدين" : " يد (" + d1.hand + ")") + " — جاهز";
+    if (detail) {
+     detail.textContent = "21 نقطة 3D • زاوية الأصابع: إبهام " + d1.angles.thumb + "° / سبابة " + d1.angles.index + "° / وسطى " + d1.angles.middle + "° / بنصر " + d1.angles.ring + "° / خنصر " + d1.angles.pinky + "° • ميل الكف " + d1.palmTilt + "°";
+    }
    } else {
     onHandResults(results);
    }
@@ -4715,13 +4841,18 @@ async function pumpRecFrames() {
  if (!recLoopActive || !mpHands) return;
  const video = document.getElementById("recVideo");
  const ov = document.getElementById("recOverlayCanvas");
- if (video && video.readyState >= 2 && !recSending) {
-  if (ov) { ov.width = video.videoWidth || 320; ov.height = video.videoHeight || 240; }
+ if (!document.hidden && video && video.readyState >= 2 && !recSending) {
+  const vw = video.videoWidth || 320;
+  const vh = video.videoHeight || 240;
+  if (ov && (ov.width !== vw || ov.height !== vh)) {
+   ov.width = vw;
+   ov.height = vh;
+  }
   recSending = true;
   try { await mpHands.send({ image: video }); } catch (e) {}
   recSending = false;
  }
- if (recLoopActive) requestAnimationFrame(pumpRecFrames);
+ if (recLoopActive) setTimeout(pumpRecFrames, 55);
 }
 
 function stopRecCamera() {
@@ -4739,7 +4870,7 @@ document.getElementById("recSingleSampleBtn").addEventListener("click", () => {
  const name = (document.getElementById("recSignName").value || "").trim();
  if (!name) { showToast("اكتب اسم الإشارة أولاً.", "error"); return; }
  if (!recLatestLm) { showToast("أظهر يدك أمام الكاميرا أولاً.", "error"); return; }
- customSamples.push({ label: name, vec: normalizeLandmarks(recLatestLm) });
+ customSamples.push(buildDetailedSample(name));
  persistCustomModel();
  renderRecSavedList();
  renderCustomModelList();
@@ -4757,7 +4888,7 @@ document.getElementById("recBurstBtn").addEventListener("click", () => {
  document.getElementById("recStatus").textContent = "جارٍ تسجيل 10 عينات لـ «" + name + "»...";
  recBurstTimer = setInterval(() => {
   if (!recLatestLm) return;
-  customSamples.push({ label: name, vec: normalizeLandmarks(recLatestLm) });
+  customSamples.push(buildDetailedSample(name));
   taken++;
   document.getElementById("recStatus").textContent = "تم التقاط " + taken + " / 10 عينات لـ «" + name + "».";
   if (taken >= 10) {
@@ -4773,10 +4904,10 @@ document.getElementById("recBurstBtn").addEventListener("click", () => {
 
 document.getElementById("exportSignsDatasetBtn").addEventListener("click", () => {
  if (!customSamples.length) { showToast("لا توجد إشارات مسجّلة للتصدير.", "error"); return; }
- const blob = new Blob([JSON.stringify({ app: "ضي — قاعدة بيانات لغة الإشارة", count: customSamples.length, samples: customSamples }, null, 2)], { type: "application/json" });
+ const blob = new Blob([JSON.stringify({ app: "نورلي — قاعدة بيانات لغة الإشارة الدقيقة", schemaVersion: "2.0", features: ["lm3d (21x3)", "angles (5 fingers deg)", "palmTilt", "handedness", "secondHand", "ts"], count: customSamples.length, samples: customSamples }, null, 2)], { type: "application/json" });
  const url = URL.createObjectURL(blob);
  const a = document.createElement("a");
- a.href = url; a.download = "day_sign_dataset.json";
+ a.href = url; a.download = "noorly_sign_dataset.json";
  document.body.appendChild(a); a.click(); a.remove();
  URL.revokeObjectURL(url);
  showToast("تم تصدير قاعدة بيانات الإشارات.", "success");
@@ -4951,7 +5082,7 @@ function tryAutoLoadRepoGlb() {
  });
 }
 
-/* ====== حفظ تقدم قائمة التحقق لإطلاق ضي ====== */
+/* ====== حفظ تقدم قائمة التحقق لإطلاق نورلي ====== */
 const LAUNCH_KEY = "day_launch_checklist";
 let launchState = {};
 try { launchState = JSON.parse(localStorage.getItem(LAUNCH_KEY) || "{}"); } catch (e) {}
@@ -4986,9 +5117,195 @@ document.addEventListener("keydown", (e) => {
 
 document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
 document.getElementById("fontReset").addEventListener("click", () => { fontSize = 14; applyFont(); });
-document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق ضي"));
+document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق نورلي"));
 
 applyFont();
+
+/* ====== نورلي: اهتزاز مميّز + قراءة مريحة + فلاتر ألوان + عدّ تنازلي SOS + منبّه الأدوية ====== */
+window.noorlySpeechRate = 0.95;
+try {
+ const sr = parseFloat(localStorage.getItem("noorly_speech_rate") || "");
+ if (!isNaN(sr) && sr >= 0.5 && sr <= 1.8) window.noorlySpeechRate = sr;
+} catch (e) {}
+
+function vibratePattern(kind) {
+ if (!navigator.vibrate) return;
+ try {
+  if (kind === "sos") navigator.vibrate([300, 120, 300, 120, 450]);
+  else if (kind === "arrival") navigator.vibrate([200, 100, 200]);
+  else if (kind === "message") navigator.vibrate([90, 60, 90]);
+  else navigator.vibrate(40);
+ } catch (e) {}
+}
+
+// وضع القراءة المريحة
+const dyslexiaToggle = document.getElementById("dyslexiaToggle");
+try {
+ if (localStorage.getItem("noorly_dyslexia") === "1") {
+  document.body.classList.add("dyslexia-mode");
+  if (dyslexiaToggle) dyslexiaToggle.checked = true;
+ }
+} catch (e) {}
+dyslexiaToggle?.addEventListener("change", () => {
+ const on = dyslexiaToggle.checked;
+ document.body.classList.toggle("dyslexia-mode", on);
+ try { localStorage.setItem("noorly_dyslexia", on ? "1" : "0"); } catch (e) {}
+ showToast(on ? "تم تفعيل وضع القراءة المريحة." : "تم الرجوع للعرض العادي.");
+});
+
+// فلاتر عمى الألوان
+function applyColorBlindMode(mode) {
+ document.body.classList.remove("cb-redgreen", "cb-blueyellow");
+ if (mode === "redgreen") document.body.classList.add("cb-redgreen");
+ else if (mode === "blueyellow") document.body.classList.add("cb-blueyellow");
+ document.querySelectorAll("[data-cb-mode]").forEach(btn => {
+  btn.classList.toggle("secondary", btn.dataset.cbMode !== mode);
+ });
+ try { localStorage.setItem("noorly_cb_mode", mode); } catch (e) {}
+}
+try { applyColorBlindMode(localStorage.getItem("noorly_cb_mode") || "normal"); } catch (e) {}
+document.querySelectorAll("[data-cb-mode]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  applyColorBlindMode(btn.dataset.cbMode);
+  showToast("تم تطبيق فلتر الألوان: " + btn.textContent.trim());
+ });
+});
+
+// أزرار سرعة النطق
+function highlightSpeechRate() {
+ document.querySelectorAll("[data-speech-rate]").forEach(btn => {
+  const val = parseFloat(btn.dataset.speechRate);
+  btn.classList.toggle("secondary", Math.abs(val - window.noorlySpeechRate) > 0.05);
+ });
+}
+highlightSpeechRate();
+document.querySelectorAll("[data-speech-rate]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  window.noorlySpeechRate = parseFloat(btn.dataset.speechRate) || 0.95;
+  try { localStorage.setItem("noorly_speech_rate", String(window.noorlySpeechRate)); } catch (e) {}
+  highlightSpeechRate();
+  speak("تم ضبط سرعة النطق على " + btn.textContent.trim());
+ });
+});
+
+// عدّ تنازلي 3 ثواني لزر الطوارئ الرئيسي (منع الضغط بالخطأ)
+let sosCdTimer = null;
+const sosCdModal = document.getElementById("sosCountdownModal");
+const sosCdNum = document.getElementById("sosCdNum");
+function stopSosCountdown() {
+ if (sosCdTimer) { clearInterval(sosCdTimer); sosCdTimer = null; }
+ sosCdModal?.classList.remove("open");
+}
+document.getElementById("sosCancelBtn")?.addEventListener("click", () => {
+ stopSosCountdown();
+ showToast("تم إلغاء الطوارئ.");
+});
+document.querySelector(".sos-bar")?.addEventListener("click", (e) => {
+ e.preventDefault();
+ e.stopPropagation();
+ if (sosCdTimer) return;
+ let left = 3;
+ if (sosCdNum) sosCdNum.textContent = String(left);
+ sosCdModal?.classList.add("open");
+ vibratePattern("message");
+ sosCdTimer = setInterval(() => {
+  left--;
+  if (left <= 0) {
+   stopSosCountdown();
+   vibratePattern("sos");
+   openPage("help");
+   speak("تم فتح صفحة الطوارئ والمساعدة");
+  } else if (sosCdNum) {
+   sosCdNum.textContent = String(left);
+  }
+ }, 1000);
+}, true);
+
+// منبّه الأدوية والمواعيد اليومية
+const MED_REM_KEY = "noorly_med_reminders";
+let medReminders = [];
+try {
+ const saved = JSON.parse(localStorage.getItem(MED_REM_KEY) || "[]");
+ if (Array.isArray(saved)) medReminders = saved;
+} catch (e) {}
+
+function saveMedReminders() {
+ try { localStorage.setItem(MED_REM_KEY, JSON.stringify(medReminders)); } catch (e) {}
+}
+
+function renderMedReminders() {
+ const list = document.getElementById("medRemList");
+ if (!list) return;
+ list.innerHTML = "";
+ if (!medReminders.length) {
+  const empty = document.createElement("p");
+  empty.className = "note";
+  empty.style.marginTop = "8px";
+  empty.textContent = "لا توجد تنبيهات مضافة بعد.";
+  list.appendChild(empty);
+  return;
+ }
+ medReminders.forEach((item, idx) => {
+  const row = document.createElement("div");
+  row.className = "med-item";
+  const txt = document.createElement("span");
+  txt.textContent = "💊 " + item.name + " — " + item.time;
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "action secondary";
+  del.style.cssText = "padding:5px 10px;font-size:11.5px";
+  del.textContent = "حذف";
+  del.addEventListener("click", () => {
+   medReminders.splice(idx, 1);
+   saveMedReminders();
+   renderMedReminders();
+  });
+  row.appendChild(txt);
+  row.appendChild(del);
+  list.appendChild(row);
+ });
+}
+
+document.getElementById("addMedRemBtn")?.addEventListener("click", () => {
+ const name = (document.getElementById("medRemName")?.value || "").trim();
+ const time = (document.getElementById("medRemTime")?.value || "").trim();
+ if (!name || !time) {
+  showToast("أدخل اسم الدواء أو الموعد والوقت أولاً.", "error");
+  return;
+ }
+ medReminders.push({ name, time, lastFired: "" });
+ saveMedReminders();
+ renderMedReminders();
+ if (document.getElementById("medRemName")) document.getElementById("medRemName").value = "";
+ showToast("تم حفظ التنبيه اليومي: " + name + " الساعة " + time, "success");
+});
+renderMedReminders();
+
+setInterval(() => {
+ const now = new Date();
+ const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+ const today = now.toISOString().slice(0, 10);
+ let changed = false;
+ medReminders.forEach(item => {
+  if (item.time === hhmm && item.lastFired !== today) {
+   item.lastFired = today;
+   changed = true;
+   vibratePattern("arrival");
+   speak("تذكير مهم: حان موعد " + item.name);
+   showToast("💊 حان موعد: " + item.name + " (" + item.time + ")", "success");
+  }
+ });
+ if (changed) saveMedReminders();
+}, 20000);
+
+
+try {
+ const lastP = sessionStorage.getItem("noorly_last_page");
+ if (lastP && lastP !== "home" && document.getElementById(lastP)) {
+  openPage(lastP);
+ }
+} catch (e) {}
+
 </script>
 </body>
 </html>
