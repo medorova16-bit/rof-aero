@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1268,7 +1269,7 @@ footer{text-align:center;color:#71839e;font-size:11px;padding:25px}
     <button class="action secondary" type="button" id="copyRoomBtn" style="display:none;padding:7px 11px;font-size:12px">نسخ الكود</button>
    </div>
    <div style="display:flex;gap:7px;flex-wrap:wrap">
-    <input class="field" type="text" id="joinRoomInput" placeholder="أدخل كود الغرفة من التليفون الآخر (مثال: DAY-4821)" style="flex:1;min-width:170px;margin:0;padding:9px 11px;font-size:12.5px" dir="ltr">
+    <input class="field" type="text" id="joinRoomInput" placeholder="كود الغرفة (مثال: DAY-4821)" style="flex:1;min-width:170px;margin:0;padding:9px 11px;font-size:12.5px" dir="auto" autocomplete="off" autocapitalize="characters">
     <button class="action secondary" type="button" id="joinRoomBtn" style="padding:8px 13px;font-size:12px">اتصال</button>
    </div>
   </div>
@@ -3686,7 +3687,9 @@ document.getElementById("motionToggle").addEventListener("change", (e) => {
  showToast(on ? "تم تقليل الحركة." : "تم تفعيل الحركة الطبيعية.");
 });
 
-document.getElementById("fontPlus").addEventListener("click", () => { fontSize = Math.min(24, fontSize + 2); /* ====== قرية المكفوف 3D — التجول الافتراضي ورسم خط السير ====== */
+document.getElementById("fontPlus").addEventListener("click", () => { fontSize = Math.min(24, fontSize + 2); applyFont(); });
+
+/* ====== قرية المكفوف 3D — التجول الافتراضي ورسم خط السير ====== */
 const VILLAGE_PLACES_KEY = "rof_aero_village_places";
 const VILLAGE_ROUTE_KEY = "rof_aero_village_route";
 
@@ -4412,7 +4415,10 @@ document.querySelectorAll("[data-drawer-page]").forEach(btn => {
 
 document.getElementById("drawerFontPlus").addEventListener("click", () => {
  fontSize = Math.min(24, fontSize + 2);
- /* ====== تحميل مجسم 3D حقيقي (.glb / .gltf) ====== */
+ applyFont();
+});
+
+/* ====== تحميل مجسم 3D حقيقي (.glb / .gltf) ====== */
 let customGlbModel = null;
 
 document.getElementById("glbFileInput")?.addEventListener("change", (e) => {
@@ -4455,7 +4461,19 @@ document.getElementById("glbFileInput")?.addEventListener("change", (e) => {
 });
 
 /* ====== ربط تليفونين لايف عبر WebRTC (PeerJS بدون سيرفر) ====== */
-let p2pPeer = null, p2pConn = null;
+let p2pPeer = null, p2pConn = null, p2pTimeout = null;
+const P2P_ICE_CONFIG = {
+ config: {
+  iceServers: [
+   { urls: "stun:stun.l.google.com:19302" },
+   { urls: "stun:stun1.l.google.com:19302" }
+  ]
+ }
+};
+
+function clearP2pTimeout() {
+ if (p2pTimeout) { clearTimeout(p2pTimeout); p2pTimeout = null; }
+}
 
 function setP2pStatus(text, ok = false) {
  const el = document.getElementById("p2pStatus");
@@ -4464,9 +4482,29 @@ function setP2pStatus(text, ok = false) {
  el.style.color = ok ? "#60e8b3" : "#ffcb6b";
 }
 
+function ensurePeerJsLoaded() {
+ if (typeof window.Peer !== "undefined") return Promise.resolve(true);
+ return new Promise((resolve) => {
+  const existing = document.querySelector("script[data-peer-fallback]");
+  if (existing) {
+   existing.addEventListener("load", () => resolve(typeof window.Peer !== "undefined"), { once: true });
+   existing.addEventListener("error", () => resolve(false), { once: true });
+   return;
+  }
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";
+  sc.async = true;
+  sc.dataset.peerFallback = "1";
+  sc.onload = () => resolve(typeof window.Peer !== "undefined");
+  sc.onerror = () => resolve(false);
+  document.head.appendChild(sc);
+ });
+}
+
 function bindConnection(conn) {
  p2pConn = conn;
  conn.on("open", () => {
+  clearP2pTimeout();
   setP2pStatus("● متصل بالتليفون الآخر", true);
   showToast("تم ربط التليفونين بنجاح! ابدأ المحادثة.", "success");
   speak("تم ربط التليفونين بنجاح");
@@ -4477,40 +4515,60 @@ function bindConnection(conn) {
   if (data.side === "deaf") speak(data.text);
  });
  conn.on("close", () => {
+  clearP2pTimeout();
   setP2pStatus("انقطع الاتصال", false);
   p2pConn = null;
  });
- conn.on("error", () => {
+ conn.on("error", (err) => {
+  clearP2pTimeout();
   setP2pStatus("خطأ في الاتصال", false);
+  showToast("تعذر تبادل البيانات: " + ((err && (err.type || err.message)) || "حاول مرة أخرى"), "error");
  });
 }
 
-document.getElementById("createRoomBtn")?.addEventListener("click", () => {
- if (typeof window.Peer === "undefined") {
-  showToast("مكتبة ربط التليفونين (PeerJS) لم تُحمّل. تأكد من الإنترنت.", "error");
+document.getElementById("createRoomBtn")?.addEventListener("click", async () => {
+ setP2pStatus("جارٍ تجهيز محرك الربط...", false);
+ const ok = await ensurePeerJsLoaded();
+ if (!ok) {
+  setP2pStatus("مكتبة الربط لم تُحمّل", false);
+  showToast("مكتبة ربط التليفونين (PeerJS) لم تُحمّل. تأكد من الإنترنت وأعد المحاولة.", "error");
   return;
  }
- if (p2pPeer) { try { p2pPeer.destroy(); } catch (e) {} }
+ clearP2pTimeout();
+ if (p2pPeer) { try { p2pPeer.destroy(); } catch (e) {} p2pPeer = null; }
  const code = "DAY-" + Math.floor(1000 + Math.random() * 9000);
  setP2pStatus("جارٍ إنشاء الغرفة...", false);
- p2pPeer = new window.Peer(code);
+ p2pTimeout = setTimeout(() => {
+  setP2pStatus("انتهى وقت الاتصال بالسيرفر", false);
+  showToast("تعذر الوصول لسيرفر الربط حالياً. تأكد من الإنترنت وجرب تاني.", "error");
+ }, 12000);
+ try {
+  p2pPeer = new window.Peer(code, P2P_ICE_CONFIG);
+ } catch (e) {
+  clearP2pTimeout();
+  setP2pStatus("تعذر إنشاء الغرفة", false);
+  showToast("خطأ في بدء الاتصال: " + (e.message || e), "error");
+  return;
+ }
  p2pPeer.on("open", (id) => {
+  clearP2pTimeout();
   const pill = document.getElementById("myRoomCode");
-  pill.textContent = id;
-  pill.style.display = "inline-flex";
-  document.getElementById("copyRoomBtn").style.display = "inline-flex";
+  if (pill) { pill.textContent = id; pill.style.display = "inline-flex"; }
+  const cp = document.getElementById("copyRoomBtn");
+  if (cp) cp.style.display = "inline-flex";
   setP2pStatus("بانتظار انضمام التليفون الآخر...", false);
   showToast("كود الغرفة جاهز: " + id, "success");
  });
  p2pPeer.on("connection", (conn) => bindConnection(conn));
  p2pPeer.on("error", (err) => {
+  clearP2pTimeout();
   setP2pStatus("تعذر إنشاء الغرفة", false);
-  showToast("خطأ: " + (err.type || err.message), "error");
+  showToast("خطأ: " + ((err && (err.type || err.message)) || "غير معروف"), "error");
  });
 });
 
 document.getElementById("copyRoomBtn")?.addEventListener("click", async () => {
- const code = document.getElementById("myRoomCode").textContent.trim();
+ const code = (document.getElementById("myRoomCode")?.textContent || "").trim();
  if (!code) return;
  if (navigator.clipboard?.writeText) {
   try { await navigator.clipboard.writeText(code); showToast("تم نسخ كود الغرفة: " + code, "success"); return; } catch (e) {}
@@ -4519,28 +4577,53 @@ document.getElementById("copyRoomBtn")?.addEventListener("click", async () => {
  showToast("تم نسخ كود الغرفة: " + code, "success");
 });
 
-document.getElementById("joinRoomBtn")?.addEventListener("click", () => {
- const code = (document.getElementById("joinRoomInput").value || "").trim().toUpperCase();
+document.getElementById("joinRoomBtn")?.addEventListener("click", async () => {
+ const code = (document.getElementById("joinRoomInput")?.value || "").trim().toUpperCase();
  if (!code) {
   showToast("أدخل كود الغرفة من التليفون الآخر أولاً.", "error");
   return;
  }
- if (typeof window.Peer === "undefined") {
+ setP2pStatus("جارٍ تجهيز محرك الربط...", false);
+ const ok = await ensurePeerJsLoaded();
+ if (!ok) {
+  setP2pStatus("مكتبة الربط لم تُحمّل", false);
   showToast("مكتبة PeerJS غير محمّلة. تأكد من الإنترنت.", "error");
   return;
  }
- if (p2pPeer) { try { p2pPeer.destroy(); } catch (e) {} }
+ clearP2pTimeout();
+ if (p2pPeer) { try { p2pPeer.destroy(); } catch (e) {} p2pPeer = null; }
  setP2pStatus("جارٍ الاتصال بالغرفة " + code + "...", false);
- p2pPeer = new window.Peer();
+ p2pTimeout = setTimeout(() => {
+  setP2pStatus("لم يرد التليفون الآخر", false);
+  showToast("انتهى وقت الاتصال بالغرفة " + code + ". تأكد من الكود وإن الغرفة مفتوحة.", "error");
+ }, 12000);
+ try {
+  p2pPeer = new window.Peer(P2P_ICE_CONFIG);
+ } catch (e) {
+  clearP2pTimeout();
+  setP2pStatus("تعذر الاتصال بالغرفة", false);
+  showToast("خطأ: " + (e.message || e), "error");
+  return;
+ }
  p2pPeer.on("open", () => {
   const conn = p2pPeer.connect(code, { reliable: true });
   bindConnection(conn);
  });
  p2pPeer.on("error", (err) => {
+  clearP2pTimeout();
   setP2pStatus("تعذر الاتصال بالغرفة", false);
-  showToast("خطأ في الاتصال: " + (err.type || err.message), "error");
+  showToast("خطأ في الاتصال: " + ((err && (err.type || err.message)) || "غير معروف"), "error");
  });
 });
+
+// تعبئة كود الغرفة تلقائياً لو الرابط فيه ?room=DAY-XXXX
+try {
+ const roomParam = new URLSearchParams(location.search).get("room");
+ if (roomParam) {
+  const ji = document.getElementById("joinRoomInput");
+  if (ji) ji.value = roomParam.trim().toUpperCase();
+ }
+} catch (e) {}
 
 /* ====== صفحة تسجيل لغة الإشارة (حفظ عينات اليد لبناء نموذج AI مخصص) ====== */
 let recStream = null, recLoopActive = false, recSending = false, recLatestLm = null, recBurstTimer = null;
@@ -4892,8 +4975,6 @@ document.querySelectorAll("[data-check]").forEach(ch => {
 });
 updateLaunchProgress();
 
-applyFont();
-});
 document.getElementById("drawerFontMinus").addEventListener("click", () => {
  fontSize = Math.max(12, fontSize - 2);
  applyFont();
@@ -4903,7 +4984,6 @@ document.addEventListener("keydown", (e) => {
  if (e.key === "Escape" && sideDrawer.classList.contains("open")) closeDrawer();
 });
 
-applyFont(); });
 document.getElementById("fontMinus").addEventListener("click", () => { fontSize = Math.max(12, fontSize - 2); applyFont(); });
 document.getElementById("fontReset").addEventListener("click", () => { fontSize = 14; applyFont(); });
 document.getElementById("testVoice").addEventListener("click", () => speak("مرحباً بك في تطبيق ضي"));
