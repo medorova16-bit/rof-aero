@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -859,6 +858,45 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
 .sos-cd-num{font-size:64px;font-weight:900;color:#ff4d6d;line-height:1;margin:10px 0}
 .med-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-top:7px;font-size:13px}
 
+
+.terms-modal{position:fixed;inset:0;z-index:9995;background:rgba(4,9,18,.94);display:none;align-items:center;justify-content:center;padding:16px}
+.terms-modal.open{display:flex}
+.terms-card{max-width:460px;width:100%;max-height:90vh;overflow-y:auto;background:linear-gradient(165deg,#12243f,#0b1729);border:1.5px solid #4ce8ff66;border-radius:22px;padding:20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.terms-list{margin:12px 0;padding-right:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.75;color:#dbe8ff}
+.terms-check-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(76,232,255,.08);border:1px solid rgba(76,232,255,.28);margin:12px 0;font-size:13px;font-weight:700;cursor:pointer}
+.terms-check-row input{width:20px;height:20px;margin-top:2px;accent-color:#4ce8ff;flex-shrink:0}
+
+
+/* === نورلي الاحترافي: وضع المستخدم البسيط + بث الترجمة الحية + حالة الأذونات === */
+:focus-visible{outline:2.5px solid #4ce8ff;outline-offset:2px}
+.live-subtitle-banner{display:none;margin-top:8px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#0f2a47,#0a1a2e);border:1.5px solid #4ce8ff99;color:#ffffff;font-size:calc(18px * var(--font-scale));font-weight:800;line-height:1.55;text-align:center}
+.live-subtitle-banner.active{display:block}
+.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.health-pill{padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;justify-content:space-between;align-items:center}
+.health-pill b{color:#ffcb6b}
+.health-pill.ok b{color:#60e8b3}
+body.simple-user-mode .menu-btn,
+body.simple-user-mode .drawer-only-caregiver,
+body.simple-user-mode #vManageBuildingsList,
+body.simple-user-mode #vSaveNamedMapBtn,
+body.simple-user-mode #clearRecDatasetBtn,
+body.simple-user-mode #vClearRoute{display:none !important}
+body.simple-user-mode .hub-card{padding:22px 16px}
+.caregiver-exit-bar{display:none;position:fixed;top:10px;left:10px;z-index:900}
+body.simple-user-mode .caregiver-exit-bar{display:block}
+.pin-modal{position:fixed;inset:0;z-index:9996;background:rgba(4,9,18,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.pin-modal.open{display:flex}
+.pin-card{max-width:330px;width:100%;background:#10223b;border:1.5px solid #4ce8ff66;border-radius:20px;padding:18px;text-align:center}
+
+
+.sign-cards-strip{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;padding:10px;border-radius:14px;background:rgba(12,26,46,.9);border:1px solid #4ce8ff44}
+.sign-cards-strip.active{display:flex}
+.sign-seq-card{min-width:86px;padding:10px 12px;border-radius:14px;background:#163150;border:1.5px solid #4ce8ff33;text-align:center;color:#f3f8ff;transition:transform .2s,border-color .2s,background .2s}
+.sign-seq-card.playing{background:#1d4a72;border-color:#4ce8ff;transform:scale(1.06)}
+.sign-seq-card .s-ico{font-size:28px;line-height:1.2;display:block}
+.sign-seq-card .s-txt{font-size:13px;font-weight:800;display:block;margin-top:3px}
+.sign-seq-card .s-tag{font-size:10.5px;color:#8de8ff;display:block;margin-top:2px}
+
 </style>
 </head>
 
@@ -872,7 +910,7 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
 </svg>
 <header>
  <div class="logo">
-  <div class="logo-icon" aria-hidden="true">ن</div>
+  <div class="logo-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#08101c"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="#08101c" stroke-width="2" stroke-linecap="round"/></svg></div>
   <div><strong>نورلي</strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
@@ -1058,6 +1096,8 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
   <div class="chips" id="recSavedList"></div>
   <div class="btn-row" style="margin-top:10px">
    <button class="action" type="button" id="exportSignsDatasetBtn">⬇️ تصدير بيانات الإشارات (JSON)</button>
+   <label class="action secondary" for="importSignsDatasetInput" style="cursor:pointer;margin:0">⬆️ استيراد ودمج ملف إشارات</label>
+   <input type="file" id="importSignsDatasetInput" accept=".json,application/json" style="display:none">
    <button class="action danger" type="button" id="clearRecDatasetBtn">مسح الكل</button>
   </div>
  </div>
@@ -1171,6 +1211,24 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
 <section class="page" id="hearing" aria-label="قسم السمع والتواصل البصري">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>🦻 السمع والتواصل البصري</h2><p>تحويل الكلام المسموع إلى نص ظاهر بوضوح على الشاشة.</p></div>
+ <div class="hub-list" style="margin-bottom:14px">
+  <button class="hub-card" type="button" data-listen="hearingOutput" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d cyan" aria-hidden="true">🎙️</div>
+   <div><h3>استمع واكتب</h3><p>تحويل الكلام لنص فوري</p></div>
+  </button>
+  <button class="hub-card" type="button" data-page="live" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d pink" aria-hidden="true">🤟</div>
+   <div><h3>محادثة 3D</h3><p>بطاقات لغة الإشارة</p></div>
+  </button>
+  <button class="hub-card" type="button" data-open-map-mode="deaf" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d green" aria-hidden="true">🗺️</div>
+   <div><h3>الخريطة البصرية</h3><p>اتجاهات بدون صوت</p></div>
+  </button>
+  <button class="hub-card" type="button" data-speak="hearingText" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d amber" aria-hidden="true">🔊</div>
+   <div><h3>انطق رسالتي</h3><p>صوت واضح للطرف الآخر</p></div>
+  </button>
+ </div>
  <div class="box">
   <h3>التعرف على الكلام</h3>
   <div class="btn-row">
@@ -1212,6 +1270,29 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
   <p class="note">التحليل الحالي يعمل محلياً دون إنترنت لحساب شدة الإضاءة واللون الغالب، وهو مهيأ لإضافة خدمة وصف مشاهد بالذكاء الاصطناعي (Vision AI) لاحقاً.</p>
  </div>
  <div class="box">
+  <h3>📄 قارئ النصوص واللافتات وعلب الأدوية (OCR)</h3>
+  <p class="note" style="margin-top:0">صوّر أي علبة دواء أو فاتورة أو يافطة أو منيو ليقرأها التطبيق بالصوت (عربي / إنجليزي).</p>
+  <div class="btn-row">
+   <label class="action" for="ocrFileInput" style="cursor:pointer;margin:0">📸 تصوير أو اختيار صورة</label>
+   <input type="file" id="ocrFileInput" accept="image/*" capture="environment" style="display:none">
+   <button class="action secondary" type="button" id="ocrSpeakBtn">🔊 قراءة النص بالصوت</button>
+   <button class="action secondary" type="button" id="ocrAddMedBtn">💊 أضف لمنبّه الأدوية</button>
+  </div>
+  <div class="result" id="ocrOutput" aria-live="polite">اختر صورة أو التقطها بالكاميرا لبدء قراءة النص.</div>
+  <p class="note">يعمل داخل المتصفح عبر Tesseract.js (يتطلب إنترنت في أول تشغيل فقط لتحميل حزمة اللغة العربية).</p>
+ </div>
+ <div class="box">
+  <h3>💵 دليل العملات المصرية (صوتي)</h3>
+  <p class="note" style="margin-top:0">اضغط على أي فئة لسماع وصفها السريع وألوانها وملمسها (أو صوّرها بقارئ النصوص بالأعلى لقراءة الرقم):</p>
+  <div class="chips" id="egCurrencyChips">
+   <button class="chip" type="button" data-eg-curr="10 جنيه بلاستيك بوليمر: صغيرة الحجم، عليها مسجد الفتاح العليم، لونها بني وبرتقالي فاتح.">10 جنيه</button>
+   <button class="chip" type="button" data-eg-curr="20 جنيه بلاستيك بوليمر: أكبر قليلاً من العشرة، عليها مسجد محمد علي، لونها أخضر مائل للأزرق.">20 جنيه</button>
+   <button class="chip" type="button" data-eg-curr="50 جنيه ورقية: متوسطة الحجم، لونها بني مائل للأحمر، عليها مسجد أبو حريبة.">50 جنيه</button>
+   <button class="chip" type="button" data-eg-curr="100 جنيه ورقية: كبيرة الحجم، لونها أخضر ورمادي مائل للأزرق، عليها مسجد السلطان حسن وأبو الهول.">100 جنيه</button>
+   <button class="chip" type="button" data-eg-curr="200 جنيه ورقية: أكبر فئة، لونها أخضر زيتوني وأصفر، عليها مسجد قاني باي الرماح والكاتب المصري.">200 جنيه</button>
+  </div>
+ </div>
+ <div class="box">
   <h3>تحديد موقعي</h3>
   <div class="btn-row">
    <button class="action" type="button" data-location>📍 تحديد الموقع</button>
@@ -1235,6 +1316,24 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
 <section class="page" id="mobility" aria-label="قسم ذوي الهمم الحركية">
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>♿ ذوو الهمم الحركية</h2><p>أدوات صوتية للمساعدة في الكتابة والتنقل بين الصفحات.</p></div>
+ <div class="hub-list" style="margin-bottom:14px">
+  <button class="hub-card" type="button" data-listen="mobilityText" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d cyan" aria-hidden="true">🎙️</div>
+   <div><h3>إملاء صوتي</h3><p>اكتب بصوتك فوراً</p></div>
+  </button>
+  <button class="hub-card" type="button" data-listen="mobilityCommand" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d amber" aria-hidden="true">🧭</div>
+   <div><h3>أمر صوتي</h3><p>تنقّل داخل التطبيق بصوتك</p></div>
+  </button>
+  <button class="hub-card" type="button" data-open-map-mode="voice" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d green" aria-hidden="true">🗺️</div>
+   <div><h3>الخريطة الصوتية</h3><p>توجيه صوتي كامل</p></div>
+  </button>
+  <button class="hub-card" type="button" data-page="help" style="min-height:132px;padding:16px 10px">
+   <div class="icon-3d red" aria-hidden="true">🆘</div>
+   <div><h3>الطوارئ</h3><p>اتصال وأرقام مصر السريعة</p></div>
+  </button>
+ </div>
  <div class="box">
   <h3>الإملاء الصوتي</h3>
   <div class="btn-row">
@@ -1297,6 +1396,11 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
     <input class="field" type="text" id="joinRoomInput" placeholder="كود الغرفة (مثال: DAY-4821)" style="flex:1;min-width:170px;margin:0;padding:9px 11px;font-size:12.5px" dir="auto" autocomplete="off" autocapitalize="characters">
     <button class="action secondary" type="button" id="joinRoomBtn" style="padding:8px 13px;font-size:12px">اتصال</button>
    </div>
+   <div class="btn-row" style="margin-top:6px">
+    <button class="action" type="button" id="liveStreamSubBtn" style="width:100%;justify-content:center;font-size:12.5px">🎙️ بث الكلام لحظياً للتليفون الآخر</button>
+   </div>
+   <div class="live-subtitle-banner" id="liveRemoteSubtitle" aria-live="assertive"></div>
+   <div class="sign-cards-strip" id="liveSignCardsStrip" aria-label="تحويل الكلام إلى بطاقات لغة الإشارة"></div>
   </div>
 
   <div class="live-thread" id="liveHistory" aria-live="polite">
@@ -1482,6 +1586,20 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
  </div>
 
  <div class="box">
+  <h3>🚇 دليل مترو القاهرة المبسّط (خطوط 1، 2، 3)</h3>
+  <div class="btn-row" role="group" aria-label="اختيار خط المترو">
+   <button class="action" type="button" data-metro-line="1">الخط 1 (أزرق)</button>
+   <button class="action secondary" type="button" data-metro-line="2">الخط 2 (أحمر)</button>
+   <button class="action secondary" type="button" data-metro-line="3">الخط 3 (أخضر)</button>
+  </div>
+  <input class="field" type="search" id="metroSearchInput" placeholder="🔎 ابحث عن محطة (مثال: السادات / العتبة / رمسيس)" style="margin-top:8px">
+  <div class="btn-row" style="margin-bottom:6px">
+   <button class="action secondary" type="button" id="metroSpeakLineBtn">🔊 اقرأ المحطات التبادلية بالصوت</button>
+  </div>
+  <div id="metroStationsList" class="chips" style="max-height:190px;overflow-y:auto"></div>
+  <p class="note" style="margin-top:6px">المحطات المعلّمة بـ 🔄 هي محطات تبادل بين الخطوط (الشهداء، السادات، العتبة، جمال عبدالناصر، جامعة القاهرة).</p>
+ </div>
+ <div class="box">
   <h3>الخريطة المرئية</h3>
   <div class="btn-row" style="margin-bottom:10px"><button class="action" type="button" data-page="village">🏘️ فتح التجول الافتراضي (القرية الصوتية 3D)</button></div>
   <div class="btn-row">
@@ -1498,6 +1616,16 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
  <button class="back" type="button" data-home>→ العودة للرئيسية</button>
  <div class="panel-title"><h2>🆘 طلب المساعدة</h2><p>احفظ حتى 3 جهات اتصال موثوقة وأرسل لهم موقعك بضغطة واحدة عبر واتساب أو SMS.</p></div>
 
+ <div class="box">
+  <h3>🇪🇬 أرقام الطوارئ السريعة في مصر</h3>
+  <div class="btn-row" style="margin-top:6px">
+   <a class="action danger" href="tel:123" style="text-decoration:none">🚑 الإسعاف 123</a>
+   <a class="action" href="tel:122" style="text-decoration:none">🚓 النجدة 122</a>
+   <a class="action secondary" href="tel:180" style="text-decoration:none">🚒 المطافي 180</a>
+   <a class="action secondary" href="tel:16048" style="text-decoration:none">🚇 مترو القاهرة 16048</a>
+  </div>
+  <p class="note" style="margin-top:6px">بالضغط يتم فتح لوحة الاتصال مباشرة على هاتفك دون إرسال تلقائي.</p>
+ </div>
  <div class="box">
   <h3>رسالة المساعدة</h3>
   <textarea class="field" id="helpText">أحتاج إلى المساعدة. برجاء التواصل معي.</textarea>
@@ -1620,6 +1748,22 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
   <p class="note" style="margin-top:0">اضغط على اسم أي مكان لإضافته فوراً كمحطة جديدة في خط السير:</p>
   <div class="chips" id="villageLandmarkChips"></div>
  </div>
+
+ <div class="box">
+  <h3>🗂️ خرائطي ومساراتي المحفوظة</h3>
+  <p class="note" style="margin-top:0">احفظ خريطة ومسار جديد باسم خاص (مثل: طريق المسجد، طريق الصيدلية) وبدّل بينهم في أي وقت:</p>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">
+   <input class="field" type="text" id="vMapNameInput" placeholder="اسم الخريطة الجديدة (مثال: طريق المسجد)" style="flex:1;min-width:170px;margin:0">
+   <button class="action" type="button" id="vSaveNamedMapBtn">💾 حفظ باسم جديد</button>
+  </div>
+  <div id="vSavedMapsList"></div>
+ </div>
+
+ <div class="box">
+  <h3>✏️ تعديل أو نقل المباني الموجودة</h3>
+  <p class="note" style="margin-top:0">غيّر اسم أي مبنى أو إحداثياته داخل الخريطة ثلاثية الأبعاد (X يمين/يسار، Z أمام/خلف) أو احذفه:</p>
+  <div id="vManageBuildingsList"></div>
+ </div>
 </section>
 
 <!-- الإعدادات -->
@@ -1677,6 +1821,26 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
  </div>
 
 <div class="box">
+  <h3>👨‍👩‍👧 وضع المرافق / وضع المستخدم البسيط</h3>
+  <p class="note" style="margin-top:0">جهّز الخريطة والأماكن ومواعيد الدواء أولاً، ثم فعّل «وضع المستخدم البسيط» لقفل التعديلات برمز PIN وتظهر واجهة هادئة وواضحة.</p>
+  <div class="btn-row" style="margin-bottom:8px">
+   <input class="field" type="password" id="caregiverPinSetup" inputmode="numeric" maxlength="4" placeholder="رمز PIN من 4 أرقام (مثال: 1234)" style="flex:1;min-width:170px;margin:0">
+   <button class="action" type="button" id="enableSimpleModeBtn">🔒 تفعيل وضع المستخدم البسيط</button>
+  </div>
+  <div class="note" id="simpleModeStatus">الوضع الحالي: وضع المرافق (كامل الصلاحيات).</div>
+ </div>
+ <div class="box">
+  <h3>🩺 حالة الاتصال والأذونات</h3>
+  <div class="health-grid" id="healthStatusGrid">
+   <div class="health-pill" id="hlNet"><span>الإنترنت</span><b>جارٍ الفحص</b></div>
+   <div class="health-pill" id="hlMic"><span>الميكروفون</span><b>جارٍ الفحص</b></div>
+   <div class="health-pill" id="hlCam"><span>الكاميرا</span><b>جارٍ الفحص</b></div>
+   <div class="health-pill" id="hlGps"><span>الموقع GPS</span><b>جارٍ الفحص</b></div>
+  </div>
+  <button class="action secondary" type="button" id="refreshHealthBtn" style="margin-top:8px">🔄 تحديث الفحص</button>
+ </div>
+
+<div class="box">
   <h3>تثبيت التطبيق على الهاتف (PWA)</h3>
   <div class="btn-row">
    <button class="action" type="button" id="installPwaBtn">📲 تثبيت تطبيق نورلي</button>
@@ -1707,6 +1871,11 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
  </div>
 </section>
 
+<div class="box" style="max-width:760px;margin:0 auto 14px">
+ <h3>⚖️ إخلاء المسؤولية والخصوصية</h3>
+ <p class="note" style="margin:0;line-height:1.8"><strong>نورلي</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
+ <div class="btn-row" style="margin-top:10px"><button class="action secondary" type="button" id="openTermsBtn">🛡️ عرض نقاط السلامة والشروط</button></div>
+</div>
 <footer>نورلي © 2026 — التكنولوجيا للجميع</footer>
 </main>
 
@@ -1721,6 +1890,42 @@ body.cb-blueyellow{filter:url(#cb-by-filter)}
  </div>
 </div>
 
+
+
+
+<div class="caregiver-exit-bar">
+ <button class="action secondary" type="button" id="unlockCaregiverBtn" style="padding:7px 11px;font-size:12px">🔓 وضع المرافق</button>
+</div>
+<div class="pin-modal" id="caregiverPinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+ <div class="pin-card">
+  <h3 id="pinModalTitle" style="margin:0 0 6px;color:#fff">🔐 فك قفل وضع المرافق</h3>
+  <p class="note" id="pinModalHint" style="margin:0 0 10px">أدخل رمز PIN المكوّن من 4 أرقام للرجوع للإعدادات الكاملة.</p>
+  <input class="field" type="password" id="pinModalInput" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px">
+  <div class="btn-row" style="justify-content:center;margin-top:10px">
+   <button class="action" type="button" id="pinModalConfirmBtn">تأكيد</button>
+   <button class="action secondary" type="button" id="pinModalCancelBtn">إلغاء</button>
+  </div>
+ </div>
+</div>
+
+<div class="terms-modal" id="termsConsentModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+ <div class="terms-card">
+  <h2 id="termsModalTitle" style="margin:0;color:#fff;font-size:18px">🛡️ نقاط السلامة والموافقة على الشروط</h2>
+  <p class="note" style="margin:6px 0 0">قبل استخدام تطبيق <strong>نورلي</strong>، برجاء قراءة النقاط التالية والموافقة عليها:</p>
+  <ul class="terms-list">
+   <li><strong>أداة مساعدة فقط:</strong> نورلي مصمم لمساندتك في التواصل والتنقل، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو أرقام الطوارئ الرسمية.</li>
+   <li><strong>دقة الخرائط والتوجيه:</strong> إحداثيات GPS وبيانات OpenStreetMap تقريبية وقد تتأثر بالإشارة؛ احرص دائماً على الانتباه للرصيف والسيارات والعوائق الفعلية.</li>
+   <li><strong>التنبيهات ولغة الإشارة:</strong> منبّه الأدوية تذكيري فقط يعتمد على بقاء التطبيق مفتوحاً، ورصد الكاميرا لإشارات اليد تجريبي ومساعد.</li>
+   <li><strong>الخصوصية والبيانات:</strong> تُحفظ أماكنك المحفوظة وجهات الطوارئ وعينات الإشارة محلياً على جهازك فقط (`localStorage`) ولا نجمعها أو نرفعها لأي سيرفر خاص بنا.</li>
+   <li><strong>مسؤولية الاستخدام:</strong> باستخدامك للتطبيق، تقرّ بأنك المسؤول عن قراراتك الميدانية وتتحقق من صحة المعلومات الحرجة (الطبية أو الطرقية) من مصادرها الرسمية.</li>
+  </ul>
+  <label class="terms-check-row" for="termsAgreeCheckbox">
+   <input type="checkbox" id="termsAgreeCheckbox">
+   <span>قرأت نقاط السلامة وشروط الاستخدام وأوافق عليها.</span>
+  </label>
+  <button class="action" type="button" id="termsAcceptBtn" disabled style="width:100%;justify-content:center;opacity:.5">موافق وابدأ استخدام نورلي</button>
+ </div>
+</div>
 
 <div class="sos-countdown-modal" id="sosCountdownModal" role="alertdialog" aria-modal="true" aria-labelledby="sosCdTitle">
  <div class="sos-cd-card">
@@ -3323,6 +3528,7 @@ function detectGestureFromText(txt) {
 }
 
 function addLiveMessage(text, side, gestureName, fromRemote = false) {
+ if (!fromRemote && side === "hearing" && typeof window.renderLiveSignSequence === "function") window.renderLiveSignSequence(text, true);
  clearEmptyHistory();
  const history = document.getElementById("liveHistory");
  const div = document.createElement("div");
@@ -4579,8 +4785,25 @@ function bindConnection(conn) {
   speak("تم ربط التليفونين بنجاح");
  });
  conn.on("data", (data) => {
-  if (!data || data.type !== "chat") return;
+  if (!data) return;
+  if (data.type === "subtitle") {
+   const subEl = document.getElementById("liveRemoteSubtitle");
+   if (subEl) {
+    subEl.textContent = data.text || "";
+    subEl.classList.toggle("active", !!(data.text || "").trim());
+   }
+   if (data.text && typeof window.renderLiveSignSequence === "function") {
+    window.renderLiveSignSequence(data.text, !!data.final);
+   }
+   if (data.final && data.text) {
+    addLiveMessage(data.text, "hearing", undefined, true);
+    vibratePattern("message");
+   }
+   return;
+  }
+  if (data.type !== "chat") return;
   addLiveMessage(data.text, data.side || "hearing", data.gesture, true);
+  if (typeof window.renderLiveSignSequence === "function") window.renderLiveSignSequence(data.text, true);
   if (data.side === "deaf") speak(data.text);
  });
  conn.on("close", () => {
@@ -5305,6 +5528,642 @@ try {
   openPage(lastP);
  }
 } catch (e) {}
+
+
+/* ====== نورلي: حفظ عدة خرائط ومسارات مسمّاة + تعديل/نقل مباني القرية 3D ====== */
+const VILLAGE_MAPS_KEY = "noorly_village_maps";
+let savedVillageMaps = [];
+try {
+ const loadedMaps = JSON.parse(localStorage.getItem(VILLAGE_MAPS_KEY) || "[]");
+ if (Array.isArray(loadedMaps)) savedVillageMaps = loadedMaps;
+} catch (e) {}
+
+function persistVillageMaps() {
+ try { localStorage.setItem(VILLAGE_MAPS_KEY, JSON.stringify(savedVillageMaps)); } catch (e) {}
+}
+
+function refreshVillageUiAfterEdit() {
+ try {
+  localStorage.setItem(VILLAGE_PLACES_KEY, JSON.stringify(villagePlaces));
+  localStorage.setItem(VILLAGE_ROUTE_KEY, JSON.stringify(villageRoute));
+ } catch (e) {}
+ if (typeof buildVillageBuildings === "function") buildVillageBuildings();
+ if (typeof rebuildVillageRouteMesh === "function") rebuildVillageRouteMesh();
+ if (typeof renderVillageChips === "function") renderVillageChips();
+ if (typeof renderVillageSteps === "function") renderVillageSteps();
+ renderVillageManageBuildings();
+}
+
+function renderSavedVillageMaps() {
+ const wrap = document.getElementById("vSavedMapsList");
+ if (!wrap) return;
+ wrap.innerHTML = "";
+ if (!savedVillageMaps.length) {
+  const empty = document.createElement("p");
+  empty.className = "note";
+  empty.textContent = "لا توجد خرائط مسمّاة محفوظة بعد.";
+  wrap.appendChild(empty);
+  return;
+ }
+ savedVillageMaps.forEach((m, idx) => {
+  const row = document.createElement("div");
+  row.className = "med-item";
+  row.style.flexWrap = "wrap";
+  const info = document.createElement("span");
+  info.textContent = "🗺️ " + m.name + " (" + (m.places?.length || 0) + " مبنى • " + (m.route?.length || 0) + " نقطة)";
+  const btns = document.createElement("div");
+  btns.style.cssText = "display:flex;gap:6px";
+  const loadBtn = document.createElement("button");
+  loadBtn.type = "button";
+  loadBtn.className = "action";
+  loadBtn.style.cssText = "padding:5px 10px;font-size:11.5px";
+  loadBtn.textContent = "تحميل";
+  loadBtn.addEventListener("click", () => {
+   villagePlaces = Array.isArray(m.places) ? m.places.map(p => ({ ...p })) : [];
+   villageRoute = Array.isArray(m.route) ? m.route.map(r => ({ ...r })) : [];
+   refreshVillageUiAfterEdit();
+   showToast("تم تحميل خريطة «" + m.name + "».", "success");
+  });
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "action danger";
+  delBtn.style.cssText = "padding:5px 10px;font-size:11.5px";
+  delBtn.textContent = "حذف";
+  delBtn.addEventListener("click", () => {
+   savedVillageMaps.splice(idx, 1);
+   persistVillageMaps();
+   renderSavedVillageMaps();
+   showToast("تم حذف الخريطة.");
+  });
+  btns.appendChild(loadBtn);
+  btns.appendChild(delBtn);
+  row.appendChild(info);
+  row.appendChild(btns);
+  wrap.appendChild(row);
+ });
+}
+
+document.getElementById("vSaveNamedMapBtn")?.addEventListener("click", () => {
+ const inp = document.getElementById("vMapNameInput");
+ const name = (inp?.value || "").trim();
+ if (!name) {
+  showToast("اكتب اسم للخريطة الجديدة أولاً.", "error");
+  return;
+ }
+ const existingIdx = savedVillageMaps.findIndex(m => m.name === name);
+ const entry = {
+  name,
+  places: villagePlaces.map(p => ({ ...p })),
+  route: villageRoute.map(r => ({ ...r })),
+  updatedAt: Date.now()
+ };
+ if (existingIdx >= 0) savedVillageMaps[existingIdx] = entry;
+ else savedVillageMaps.unshift(entry);
+ persistVillageMaps();
+ renderSavedVillageMaps();
+ if (inp) inp.value = "";
+ showToast("تم حفظ خريطة «" + name + "» بنجاح.", "success");
+});
+
+function renderVillageManageBuildings() {
+ const wrap = document.getElementById("vManageBuildingsList");
+ if (!wrap) return;
+ wrap.innerHTML = "";
+ if (!villagePlaces.length) {
+  const empty = document.createElement("p");
+  empty.className = "note";
+  empty.textContent = "لا توجد مباني في الخريطة الحالية.";
+  wrap.appendChild(empty);
+  return;
+ }
+ villagePlaces.forEach((p, idx) => {
+  const card = document.createElement("div");
+  card.className = "med-item";
+  card.style.cssText = "flex-direction:column;align-items:stretch;gap:7px";
+
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;align-items:center";
+
+  const nameIn = document.createElement("input");
+  nameIn.type = "text";
+  nameIn.className = "field";
+  nameIn.value = p.name;
+  nameIn.style.cssText = "flex:2;min-width:120px;margin:0;padding:6px 8px;font-size:12.5px";
+  nameIn.setAttribute("aria-label", "اسم المبنى");
+
+  const xIn = document.createElement("input");
+  xIn.type = "number";
+  xIn.step = "1";
+  xIn.className = "field";
+  xIn.value = Math.round(p.x);
+  xIn.title = "الموقع يمين / يسار (X)";
+  xIn.style.cssText = "width:64px;margin:0;padding:6px 6px;font-size:12px";
+
+  const zIn = document.createElement("input");
+  zIn.type = "number";
+  zIn.step = "1";
+  zIn.className = "field";
+  zIn.value = Math.round(p.z);
+  zIn.title = "الموقع أمام / خلف (Z)";
+  zIn.style.cssText = "width:64px;margin:0;padding:6px 6px;font-size:12px";
+
+  const actions = document.createElement("div");
+  actions.style.cssText = "display:flex;gap:6px";
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "action";
+  saveBtn.style.cssText = "padding:5px 10px;font-size:11.5px";
+  saveBtn.textContent = "حفظ التعديل";
+  saveBtn.addEventListener("click", () => {
+   const newName = nameIn.value.trim();
+   if (!newName) { showToast("اكتب اسم المبنى.", "error"); return; }
+   p.name = newName;
+   p.x = Math.max(-22, Math.min(22, Number(xIn.value) || 0));
+   p.z = Math.max(-22, Math.min(22, Number(zIn.value) || 0));
+   refreshVillageUiAfterEdit();
+   showToast("تم تحديث «" + newName + "» في الخريطة 3D.", "success");
+  });
+
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "action danger";
+  delBtn.style.cssText = "padding:5px 10px;font-size:11.5px";
+  delBtn.textContent = "حذف";
+  delBtn.addEventListener("click", () => {
+   const removed = p.name;
+   villagePlaces.splice(idx, 1);
+   refreshVillageUiAfterEdit();
+   showToast("تم حذف «" + removed + "».");
+  });
+
+  actions.appendChild(saveBtn);
+  actions.appendChild(delBtn);
+  top.appendChild(nameIn);
+  top.appendChild(xIn);
+  top.appendChild(zIn);
+  card.appendChild(top);
+  card.appendChild(actions);
+  wrap.appendChild(card);
+ });
+}
+
+// تحديث القائمة تلقائياً عند رسم المباني
+if (typeof renderVillageChips === "function") {
+ const _origRenderVChips = renderVillageChips;
+ renderVillageChips = function() {
+  _origRenderVChips();
+  renderVillageManageBuildings();
+ };
+}
+
+renderSavedVillageMaps();
+renderVillageManageBuildings();
+
+
+/* ====== شاشة نقاط السلامة والموافقة على الشروط ====== */
+const TERMS_KEY = "noorly_terms_accepted_v1";
+const termsModal = document.getElementById("termsConsentModal");
+const termsCheck = document.getElementById("termsAgreeCheckbox");
+const termsAcceptBtn = document.getElementById("termsAcceptBtn");
+
+function openTermsModal() {
+ if (!termsModal) return;
+ let accepted = false;
+ try { accepted = localStorage.getItem(TERMS_KEY) === "1"; } catch (e) {}
+ if (termsCheck) termsCheck.checked = accepted;
+ if (termsAcceptBtn) {
+  termsAcceptBtn.disabled = !accepted;
+  termsAcceptBtn.style.opacity = accepted ? "1" : ".5";
+ }
+ termsModal.classList.add("open");
+}
+
+termsCheck?.addEventListener("change", () => {
+ const ok = termsCheck.checked;
+ if (termsAcceptBtn) {
+  termsAcceptBtn.disabled = !ok;
+  termsAcceptBtn.style.opacity = ok ? "1" : ".5";
+ }
+});
+
+termsAcceptBtn?.addEventListener("click", () => {
+ if (!termsCheck?.checked) return;
+ try {
+  localStorage.setItem(TERMS_KEY, "1");
+  localStorage.setItem("noorly_terms_accepted_at", new Date().toISOString());
+ } catch (e) {}
+ termsModal?.classList.remove("open");
+ showToast("شكراً لموافقتك! نتمنى لك استخداماً آمناً ومريحاً لنورلي.", "success");
+});
+
+document.getElementById("openTermsBtn")?.addEventListener("click", openTermsModal);
+
+// إظهار نافذة الموافقة تلقائياً في أول استخدام فقط
+try {
+ if (localStorage.getItem(TERMS_KEY) !== "1") {
+  setTimeout(openTermsModal, 250);
+ }
+} catch (e) {}
+
+
+/* ====== ميزات مصر: قارئ النصوص OCR + دليل العملات + مترو القاهرة + بنك الإشارات المجتمعي ====== */
+let lastOcrText = "";
+
+function loadTesseract() {
+ if (window.Tesseract) return Promise.resolve(true);
+ return new Promise((resolve) => {
+  const existing = document.querySelector("script[data-tesseract-cdn]");
+  if (existing) {
+   existing.addEventListener("load", () => resolve(!!window.Tesseract), { once: true });
+   existing.addEventListener("error", () => resolve(false), { once: true });
+   return;
+  }
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  sc.async = true;
+  sc.dataset.tesseractCdn = "1";
+  sc.onload = () => resolve(!!window.Tesseract);
+  sc.onerror = () => resolve(false);
+  document.head.appendChild(sc);
+ });
+}
+
+document.getElementById("ocrFileInput")?.addEventListener("change", async (e) => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ const out = document.getElementById("ocrOutput");
+ if (out) out.textContent = "جارٍ تجهيز محرك قراءة النصوص (عربي / إنجليزي)...";
+ const ok = await loadTesseract();
+ if (!ok) {
+  if (out) out.textContent = "تعذر تحميل محرك OCR. تأكد من الإنترنت وجرب مرة أخرى.";
+  e.target.value = "";
+  return;
+ }
+ try {
+  const res = await window.Tesseract.recognize(file, "ara+eng", {
+   logger: (m) => {
+    if (m.status === "recognizing text" && out) {
+     out.textContent = "جارٍ القراءة... " + Math.round((m.progress || 0) * 100) + "%";
+    }
+   }
+  });
+  lastOcrText = (res?.data?.text || "").trim();
+  if (lastOcrText) {
+   if (out) out.textContent = lastOcrText;
+   speak(lastOcrText.slice(0, 260));
+   vibratePattern("message");
+  } else {
+   if (out) out.textContent = "لم يتم العثور على نص واضح. جرّب إضاءة أقوى واقترب من النص.";
+   speak("لم أجد نصاً واضحاً في الصورة");
+  }
+ } catch (err) {
+  if (out) out.textContent = "تعذر تحليل الصورة. حاول بصورة أوضح.";
+ }
+ e.target.value = "";
+});
+
+document.getElementById("ocrSpeakBtn")?.addEventListener("click", () => {
+ if (!lastOcrText) { showToast("صوّر نصاً أو علبة دواء أولاً.", "error"); return; }
+ speak(lastOcrText);
+});
+
+document.getElementById("ocrAddMedBtn")?.addEventListener("click", () => {
+ if (!lastOcrText) { showToast("صوّر علبة الدواء أولاً.", "error"); return; }
+ const medName = document.getElementById("medRemName");
+ if (medName) medName.value = lastOcrText.split("\n")[0].slice(0, 48).trim();
+ openPage("help");
+ showToast("تم نقل اسم النص إلى منبّه الأدوية. اختر الوقت واضغط إضافة.", "success");
+});
+
+// دليل العملات المصرية
+document.querySelectorAll("[data-eg-curr]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  const desc = btn.dataset.egCurr;
+  speak(desc);
+  showToast(desc, "success");
+ });
+});
+
+// دليل مترو القاهرة المبسّط (خطوط 1، 2، 3)
+const CAIRO_METRO_LINES = {
+ "1": [
+  "حلوان","عين حلوان","جامعة العاصمة","وادي حوف","حدائق حلوان","المعصرة","طرة الأسمنت","كوتسيكا","طرة البلد",
+  "ثكنات المعادي","المعادي","حدائق المعادي","دار السلام","الزهراء","مار جرجس","الملك الصالح","السيدة زينب",
+  "سعد زغلول","السادات 🔄","جمال عبدالناصر 🔄","عرابي","الشهداء 🔄","غمرة","الدمرداش","منشية الصدر","كوبري القبة",
+  "حمامات القبة","سراي القبة","حدائق الزيتون","حلمية الزيتون","المطرية","عين شمس","عزبة النخل","المرج","المرج الجديدة"
+ ],
+ "2": [
+  "المنيب","ساقية مكي","أم المصريين","الجيزة","فيصل","جامعة القاهرة 🔄","البحوث","الدقي","الأوبرا","السادات 🔄",
+  "محمد نجيب","العتبة 🔄","الشهداء 🔄","مسرة","روض الفرج","سانت تريزا","الخلفاوي","المظلات","كلية الزراعة","شبرا الخيمة"
+ ],
+ "3": [
+  "عدلي منصور","الهايكستب","عمر بن الخطاب","قباء","هشام بركات","النزهة","نادي الشمس","ألف مسكن","هليوبوليس",
+  "هارون","الأهرام","كلية البنات","الاستاد","أرض المعارض","العباسية","عبده باشا","الجيش","باب الشعرية",
+  "العتبة 🔄","جمال عبدالناصر 🔄","ماسبيرو","صفاء حجازي","الكيت كات","السودان","إمبابة","البوهي","القومية",
+  "الطريق الدائري","محور روض الفرج","التوفيقية","وادي النيل","جامعة الدول العربية","بولاق الدكرور","جامعة القاهرة 🔄"
+ ]
+};
+let activeMetroLine = "1";
+
+function renderMetroStations() {
+ const list = document.getElementById("metroStationsList");
+ if (!list) return;
+ const q = (document.getElementById("metroSearchInput")?.value || "").trim();
+ list.innerHTML = "";
+ const stations = q
+  ? Object.keys(CAIRO_METRO_LINES).flatMap(ln => CAIRO_METRO_LINES[ln].filter(st => st.includes(q)).map(st => ({ ln, st })))
+  : (CAIRO_METRO_LINES[activeMetroLine] || []).map(st => ({ ln: activeMetroLine, st }));
+ if (!stations.length) {
+  const empty = document.createElement("span");
+  empty.className = "note";
+  empty.textContent = "لم يتم العثور على محطة مطابقة.";
+  list.appendChild(empty);
+  return;
+ }
+ stations.forEach(({ ln, st }) => {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.textContent = q ? ("خ" + ln + ": " + st) : st;
+  chip.addEventListener("click", () => {
+   const msg = "محطة " + st.replace("🔄", "") + "، الخط رقم " + ln + (st.includes("🔄") ? "، محطة تبادل بين الخطوط" : "");
+   speak(msg);
+   showToast(msg);
+  });
+  list.appendChild(chip);
+ });
+}
+
+document.querySelectorAll("[data-metro-line]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  activeMetroLine = btn.dataset.metroLine;
+  document.querySelectorAll("[data-metro-line]").forEach(b => b.classList.toggle("secondary", b.dataset.metroLine !== activeMetroLine));
+  if (document.getElementById("metroSearchInput")) document.getElementById("metroSearchInput").value = "";
+  renderMetroStations();
+ });
+});
+document.getElementById("metroSearchInput")?.addEventListener("input", renderMetroStations);
+document.getElementById("metroSpeakLineBtn")?.addEventListener("click", () => {
+ const interchanges = (CAIRO_METRO_LINES[activeMetroLine] || []).filter(st => st.includes("🔄")).map(st => st.replace("🔄", "").trim());
+ speak("محطات التبادل في الخط " + activeMetroLine + " هي: " + interchanges.join("، "));
+});
+renderMetroStations();
+
+// استيراد ودمج ملفات بنك الإشارات المصري (JSON)
+document.getElementById("importSignsDatasetInput")?.addEventListener("change", (e) => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = () => {
+  try {
+   const parsed = JSON.parse(String(reader.result || "{}"));
+   const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.samples) ? parsed.samples : []);
+   const valid = arr.filter(item => item && typeof item.label === "string" && Array.isArray(item.vec));
+   if (!valid.length) {
+    showToast("الملف لا يحتوي على عينات إشارة صالحة.", "error");
+    return;
+   }
+   customSamples.push(...valid);
+   if (typeof persistCustomModel === "function") persistCustomModel();
+   if (typeof renderRecSavedList === "function") renderRecSavedList();
+   if (typeof renderCustomModelList === "function") renderCustomModelList();
+   showToast("تم دمج " + valid.length + " عينة إشارة جديدة في بنك الإشارات!", "success");
+  } catch (err) {
+   showToast("تعذر قراءة ملف JSON. تأكد أنه بصيغة سليمة.", "error");
+  }
+ };
+ reader.readAsText(file);
+ e.target.value = "";
+});
+
+
+/* ====== نورلي الاحترافي: وضع المستخدم البسيط + البث الفوري للترجمة + فحص الأذونات ====== */
+const SIMPLE_MODE_KEY = "noorly_simple_mode";
+const CAREGIVER_PIN_KEY = "noorly_caregiver_pin";
+
+function applySimpleUserMode(on) {
+ document.body.classList.toggle("simple-user-mode", !!on);
+ const st = document.getElementById("simpleModeStatus");
+ if (st) st.textContent = on ? "الوضع الحالي: وضع المستخدم البسيط (التعديلات مقفلة)." : "الوضع الحالي: وضع المرافق (كامل الصلاحيات).";
+}
+
+try {
+ if (localStorage.getItem(SIMPLE_MODE_KEY) === "1") applySimpleUserMode(true);
+} catch (e) {}
+
+document.getElementById("enableSimpleModeBtn")?.addEventListener("click", () => {
+ const pinInp = document.getElementById("caregiverPinSetup");
+ const pin = (pinInp?.value || "").trim();
+ if (!/^\d{4}$/.test(pin)) {
+  showToast("اختر رمز PIN مكوّن من 4 أرقام أولاً.", "error");
+  return;
+ }
+ try {
+  localStorage.setItem(CAREGIVER_PIN_KEY, pin);
+  localStorage.setItem(SIMPLE_MODE_KEY, "1");
+ } catch (e) {}
+ if (pinInp) pinInp.value = "";
+ applySimpleUserMode(true);
+ openPage("home");
+ showToast("تم تفعيل وضع المستخدم البسيط. للرجوع استخدم زر وضع المرافق أعلى اليسار.", "success");
+});
+
+const pinModal = document.getElementById("caregiverPinModal");
+const pinModalInput = document.getElementById("pinModalInput");
+document.getElementById("unlockCaregiverBtn")?.addEventListener("click", () => {
+ if (pinModalInput) pinModalInput.value = "";
+ pinModal?.classList.add("open");
+ setTimeout(() => pinModalInput?.focus(), 100);
+});
+document.getElementById("pinModalCancelBtn")?.addEventListener("click", () => pinModal?.classList.remove("open"));
+document.getElementById("pinModalConfirmBtn")?.addEventListener("click", () => {
+ let savedPin = "1234";
+ try { savedPin = localStorage.getItem(CAREGIVER_PIN_KEY) || "1234"; } catch (e) {}
+ if ((pinModalInput?.value || "").trim() === savedPin) {
+  try { localStorage.setItem(SIMPLE_MODE_KEY, "0"); } catch (e) {}
+  applySimpleUserMode(false);
+  pinModal?.classList.remove("open");
+  showToast("تم الرجوع إلى وضع المرافق.", "success");
+ } else {
+  showToast("رمز PIN غير صحيح.", "error");
+ }
+});
+
+// البث الفوري للكلام المترجم عبر WebRTC
+let liveSubRec = null, liveSubActive = false;
+const liveSubBtn = document.getElementById("liveStreamSubBtn");
+
+function stopLiveSubtitleStream() {
+ liveSubActive = false;
+ if (liveSubRec) { try { liveSubRec.stop(); } catch (e) {} liveSubRec = null; }
+ if (liveSubBtn) {
+  liveSubBtn.textContent = "🎙️ بث الكلام لحظياً للتليفون الآخر";
+  liveSubBtn.classList.remove("danger");
+ }
+}
+
+liveSubBtn?.addEventListener("click", () => {
+ if (liveSubActive) {
+  stopLiveSubtitleStream();
+  showToast("تم إيقاف بث الترجمة الحية.");
+  return;
+ }
+ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (!SR) {
+  showToast("التعرّف على الصوت غير مدعوم في هذا المتصفح.", "error");
+  return;
+ }
+ liveSubRec = new SR();
+ liveSubRec.lang = "ar-EG";
+ liveSubRec.continuous = true;
+ liveSubRec.interimResults = true;
+ liveSubRec.onresult = (event) => {
+  let interim = "", finalTxt = "";
+  for (let i = event.resultIndex; i < event.results.length; i++) {
+   const tr = event.results[i][0].transcript;
+   if (event.results[i].isFinal) finalTxt += tr;
+   else interim += tr;
+  }
+  const text = (finalTxt || interim).trim();
+  if (!text) return;
+  const subEl = document.getElementById("liveRemoteSubtitle");
+  if (subEl) { subEl.textContent = text; subEl.classList.add("active"); }
+  if (p2pConn && p2pConn.open) {
+   try { p2pConn.send({ type: "subtitle", text, final: !!finalTxt }); } catch (e) {}
+  }
+  if (typeof window.renderLiveSignSequence === "function") window.renderLiveSignSequence(text, !!finalTxt);
+  if (finalTxt && typeof addLiveMessage === "function") addLiveMessage(finalTxt.trim(), "hearing", undefined, false);
+ };
+ liveSubRec.onerror = () => {
+  stopLiveSubtitleStream();
+  showToast("توقف الميكروفون أو لم يُسمح بالإذن.", "error");
+ };
+ liveSubRec.onend = () => {
+  if (liveSubActive) { try { liveSubRec.start(); } catch (e) { stopLiveSubtitleStream(); } }
+ };
+ try {
+  liveSubRec.start();
+  liveSubActive = true;
+  liveSubBtn.textContent = "⏹ إيقاف بث الكلام الحي";
+  liveSubBtn.classList.add("danger");
+  showToast(p2pConn?.open ? "البث الفوري يعمل الآن مع التليفون الآخر!" : "البث يعمل محلياً (اربط تليفونين لإرساله لايف).", "success");
+ } catch (e) {
+  stopLiveSubtitleStream();
+  showToast("تعذر تشغيل الميكروفون.", "error");
+ }
+});
+
+// فحص حالة الاتصال والأذونات
+async function refreshHealthStatus() {
+ const setPill = (id, text, ok) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle("ok", !!ok);
+  const b = el.querySelector("b");
+  if (b) b.textContent = text;
+ };
+ setPill("hlNet", navigator.onLine ? "متصل" : "غير متصل", navigator.onLine);
+ if (!navigator.permissions?.query) {
+  ["hlMic", "hlCam", "hlGps"].forEach(id => setPill(id, "عند الطلب", true));
+  return;
+ }
+ const mapState = (st) => st === "granted" ? ["متاح", true] : (st === "denied" ? ["مرفوض", false] : ["عند الطلب", true]);
+ for (const [name, id] of [["microphone", "hlMic"], ["camera", "hlCam"], ["geolocation", "hlGps"]]) {
+  try {
+   const res = await navigator.permissions.query({ name });
+   const [txt, ok] = mapState(res.state);
+   setPill(id, txt, ok);
+  } catch (e) {
+   setPill(id, "عند الطلب", true);
+  }
+ }
+}
+document.getElementById("refreshHealthBtn")?.addEventListener("click", refreshHealthStatus);
+window.addEventListener("online", refreshHealthStatus);
+window.addEventListener("offline", refreshHealthStatus);
+refreshHealthStatus();
+
+
+/* ====== تحويل الكتابة أو الصوت إلى بطاقات وحركات لغة الإشارة ====== */
+const SIGN_ICON_MAP = [
+ { keys: ["السلام عليكم", "أهلا", "اهلا", "مرحبا", "ازيك", "إزيك", "صباح", "مساء"], ico: "👋", gesture: "wave", tag: "تحية" },
+ { keys: ["شكرا", "شكراً", "متشكر", "تسلم", "يعطيك"], ico: "🙏", gesture: "thanks", tag: "شكر" },
+ { keys: ["أكل", "اكل", "عاوز أكل", "جعان", "طعام"], ico: "🍽️", gesture: "point", tag: "طعام" },
+ { keys: ["ميه", "مياه", "ماء", "عطشان", "أشرب"], ico: "💧", gesture: "point", tag: "ماء" },
+ { keys: ["مساعدة", "ساعدني", "النجدة", "إسعاف", "طوارئ"], ico: "🆘", gesture: "wave", tag: "طوارئ" },
+ { keys: ["دكتور", "طبيب", "مستشفى", "صيدلية", "دواء", "وجع", "ألم", "تعبان"], ico: "🩺", gesture: "heart", tag: "صحة" },
+ { keys: ["موافق", "نعم", "أيوة", "ايوه", "تمام", "حاضر", "ماشي"], ico: "👍", gesture: "yes", tag: "موافقة" },
+ { keys: ["لا", "لأ", "مش", "مرفوض", "توقف", "قف"], ico: "✋", gesture: "no", tag: "نفي/توقف" },
+ { keys: ["فين", "أين", "وين", "طريق", "مسجد", "كنيسة", "مترو"], ico: "🧭", gesture: "point", tag: "اتجاه" },
+ { keys: ["الحمد لله", "كويس", "بخير", "مبسوط"], ico: "😊", gesture: "heart", tag: "اطمئنان" },
+ { keys: ["يلا", "يلا بينا", "تعال", "امشي", "هيا"], ico: "🤝", gesture: "wave", tag: "حركة" },
+ { keys: ["استنى", "انتظر", "ثانية", "لحظة", "دقيقة"], ico: "☝️", gesture: "no", tag: "انتظار" },
+ { keys: ["مع السلامة", "باي", "وداعا"], ico: "👋", gesture: "wave", tag: "وداع" }
+];
+
+let signSeqTimer = null;
+
+function mapTextToSignCards(rawText) {
+ const clean = String(rawText || "").replace(/[.,!؟،؛:()"]/g, " ").trim();
+ if (!clean) return [];
+ const words = clean.split(/\s+/).slice(0, 10);
+ const customLabels = new Set((typeof customSamples !== "undefined" ? customSamples : []).map(x => x.label.trim()));
+ const cards = [];
+ words.forEach(w => {
+  if (customLabels.has(w)) {
+   cards.push({ word: w, ico: "🤟", gesture: "wave", tag: "إشارتك المسجّلة" });
+   return;
+  }
+  const hit = SIGN_ICON_MAP.find(item => item.keys.some(k => w.includes(k) || k.includes(w)));
+  if (hit) {
+   cards.push({ word: w, ico: hit.ico, gesture: hit.gesture, tag: hit.tag });
+  } else {
+   cards.push({ word: w, ico: "👐", gesture: "wave", tag: "إشارة نصية" });
+  }
+ });
+ return cards;
+}
+
+window.renderLiveSignSequence = function(text, playAvatar = true) {
+ const strip = document.getElementById("liveSignCardsStrip");
+ if (!strip) return;
+ if (signSeqTimer) { clearInterval(signSeqTimer); signSeqTimer = null; }
+ const cards = mapTextToSignCards(text);
+ strip.innerHTML = "";
+ if (!cards.length) {
+  strip.classList.remove("active");
+  return;
+ }
+ strip.classList.add("active");
+ const domCards = cards.map(c => {
+  const d = document.createElement("div");
+  d.className = "sign-seq-card";
+  d.innerHTML = '<span class="s-ico">' + c.ico + '</span><span class="s-txt"></span><span class="s-tag">' + c.tag + '</span>';
+  d.querySelector(".s-txt").textContent = c.word;
+  d.addEventListener("click", () => {
+   if (typeof animateAvatar === "function") animateAvatar(c.gesture);
+  });
+  strip.appendChild(d);
+  return { el: d, card: c };
+ });
+ if (!playAvatar) return;
+ let idx = 0;
+ const step = () => {
+  domCards.forEach((item, i) => item.el.classList.toggle("playing", i === idx));
+  const cur = domCards[idx];
+  if (cur && typeof animateAvatar === "function") {
+   try { animateAvatar(cur.card.gesture); } catch (e) {}
+  }
+  idx++;
+  if (idx >= domCards.length) {
+   clearInterval(signSeqTimer);
+   signSeqTimer = null;
+  }
+ };
+ step();
+ if (domCards.length > 1) signSeqTimer = setInterval(step, 1100);
+};
 
 </script>
 </body>
