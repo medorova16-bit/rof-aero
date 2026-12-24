@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نورلي">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <link rel="manifest" id="pwaManifest">
 <title>نورلي — التكنولوجيا للجميع</title>
 
@@ -2409,7 +2411,7 @@ body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1
    display: "standalone",
    background_color: "#080d19",
    theme_color: "#080d19",
-   icons: [{ src: "data:image/svg+xml," + iconSvg, sizes: "192x192", type: "image/svg+xml" }]
+   icons: [{ src: "./icon-192.png", sizes: "192x192", type: "image/png" }, { src: "./icon-512.png", sizes: "512x512", type: "image/png" }, { src: "data:image/svg+xml," + iconSvg, sizes: "192x192", type: "image/svg+xml" }]
   };
   const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
   const link = document.getElementById("pwaManifest");
@@ -2473,7 +2475,10 @@ updateNetworkBadge();
 const pages = document.querySelectorAll(".page");
 let currentPageId = "home";
 
-function openPage(id) {
+const pageHistoryStack = ["home"];
+let isHandlingPopState = false;
+
+function openPage(id, fromPop = false) {
  const target = document.getElementById(id);
  if (!target) return;
  const leavingLive = currentPageId === "live" && id !== "live";
@@ -2483,6 +2488,11 @@ function openPage(id) {
 
  pages.forEach(p => p.classList.remove("active"));
  target.classList.add("active");
+ if (!fromPop && id !== currentPageId) {
+  pageHistoryStack.push(id);
+  if (pageHistoryStack.length > 30) pageHistoryStack.shift();
+  try { history.pushState({ noorlyPage: id }, "", "#" + id); } catch (e) {}
+ }
  currentPageId = id;
  try { sessionStorage.setItem("noorly_last_page", id); } catch (e) {}
  window.scrollTo({ top: 0, behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth" });
@@ -4126,6 +4136,7 @@ function resizeAvatar() {
  renderer.setSize(w, h, false);
  camera.aspect = w / h;
  camera.updateProjectionMatrix();
+ if (typeof glbMixer !== 'undefined' && glbMixer) glbMixer.update(0.016);
  renderer.render(scene, camera);
 }
 
@@ -5141,6 +5152,50 @@ document.getElementById("drawerFontPlus").addEventListener("click", () => {
 
 /* ====== تحميل مجسم 3D حقيقي (.glb / .gltf) ====== */
 let customGlbModel = null;
+let glbMixer = null;
+function bindGlbRig(obj, animations) {
+ let leftArm = null, rightArm = null, headBone = null;
+ obj.traverse((node) => {
+  if (!node.name) return;
+  const n = node.name.toLowerCase();
+  if (!rightArm && (n.includes("rightarm") || n.includes("right_arm") || n.includes("upperarm_r") || n.includes("arm_r") || n.includes("r_upperarm") || n.includes("rightshoulder"))) {
+   rightArm = node;
+  }
+  if (!leftArm && (n.includes("leftarm") || n.includes("left_arm") || n.includes("upperarm_l") || n.includes("arm_l") || n.includes("l_upperarm") || n.includes("leftshoulder"))) {
+   leftArm = node;
+  }
+  if (!headBone && (n.includes("head") && !n.includes("end") && !n.includes("top"))) {
+   headBone = node;
+  }
+ });
+ obj.userData.isCustomGlb = true;
+ // مهم جداً: لا نربط الجسم كله كذراع أبداً حتى لا ينقلب المجسم على الأرض
+ obj.userData.left = leftArm || null;
+ obj.userData.right = rightArm || null;
+ obj.userData.head = headBone || null;
+ let leftFore = null, rightFore = null;
+ obj.traverse((node) => {
+  if (!node.name) return;
+  const n = node.name.toLowerCase();
+  if (!rightFore && (n.includes("rightforearm") || n.includes("right_forearm") || n.includes("forearm_r") || n.includes("lowerarm_r"))) rightFore = node;
+  if (!leftFore && (n.includes("leftforearm") || n.includes("left_forearm") || n.includes("forearm_l") || n.includes("lowerarm_l"))) leftFore = node;
+ });
+ obj.userData.leftFore = leftFore || null;
+ obj.userData.rightFore = rightFore || null;
+ if (leftArm) obj.userData.leftBaseRot = leftArm.rotation.clone();
+ if (rightArm) obj.userData.rightBaseRot = rightArm.rotation.clone();
+ if (leftFore) obj.userData.leftForeBaseRot = leftFore.rotation.clone();
+ if (rightFore) obj.userData.rightForeBaseRot = rightFore.rotation.clone();
+ if (headBone) obj.userData.headBaseRot = headBone.rotation.clone();
+ obj.rotation.set(0, 0, 0);
+ if (glbMixer) { try { glbMixer.stopAllAction(); } catch (e) {} glbMixer = null; }
+ if (Array.isArray(animations) && animations.length && window.THREE && THREE.AnimationMixer) {
+  glbMixer = new THREE.AnimationMixer(obj);
+  const idle = animations.find(a => /idle|stand|breath|wave/i.test(a.name || "")) || animations[0];
+  if (idle) glbMixer.clipAction(idle).play();
+ }
+}
+
 
 document.getElementById("glbFileInput")?.addEventListener("change", (e) => {
  const file = e.target.files && e.target.files[0];
@@ -5168,8 +5223,7 @@ document.getElementById("glbFileInput")?.addEventListener("change", (e) => {
   scene.add(obj);
   customGlbModel = obj;
   model = obj;
-  model.userData.left = obj;
-  model.userData.right = obj;
+  bindGlbRig(obj, gltf.animations);
   startAvatarLoop();
   document.getElementById("avatarCaption").textContent = "تم تحميل المجسم: " + file.name;
   showToast("تم تحميل مجسم .glb الحقيقي بنجاح!", "success");
@@ -5742,8 +5796,7 @@ function tryAutoLoadRepoGlb() {
   scene.add(obj);
   customGlbModel = obj;
   model = obj;
-  model.userData.left = obj;
-  model.userData.right = obj;
+  bindGlbRig(obj, gltf.animations);
   startAvatarLoop();
   const cap = document.getElementById("avatarCaption");
   if (cap) cap.textContent = "تم تحميل مجسم " + (gender === "female" ? "الأنثى" : "الذكر") + " تلقائياً.";
@@ -6778,6 +6831,153 @@ document.querySelectorAll("[data-set-theme]").forEach(btn => {
   showToast("تم تطبيق ثيم: " + btn.textContent.trim(), "success");
  });
 });
+
+
+/* ====== ضبط زر الرجوع في الموبايل (لا يخرج من التطبيق، يرجع خطوة للخلف) ====== */
+try {
+ history.replaceState({ noorlyPage: currentPageId || "home" }, "", "#" + (currentPageId || "home"));
+} catch (e) {}
+
+let lastHomeBackTs = 0;
+
+window.addEventListener("popstate", (e) => {
+ // أولاً: أغلق أي قائمة أو نافذة مفتوحة قبل الرجوع لصفحة سابقة
+ const sideDrawerEl = document.getElementById("sideDrawer");
+ if (sideDrawerEl && sideDrawerEl.classList.contains("open")) {
+  if (typeof closeDrawer === "function") closeDrawer();
+  try { history.pushState({ noorlyPage: currentPageId }, "", "#" + currentPageId); } catch (err) {}
+  return;
+ }
+ const openOverlay = document.querySelector(".qr-modal.open, .big-modal.open, .pin-modal.open, .sos-countdown-modal.open");
+ if (openOverlay) {
+  openOverlay.classList.remove("open");
+  if (typeof stopSosCountdown === "function") stopSosCountdown();
+  try { history.pushState({ noorlyPage: currentPageId }, "", "#" + currentPageId); } catch (err) {}
+  return;
+ }
+ const targetFromState = e.state && e.state.noorlyPage;
+ if (targetFromState && document.getElementById(targetFromState)) {
+  if (pageHistoryStack.length > 1) pageHistoryStack.pop();
+  openPage(targetFromState, true);
+  return;
+ }
+ if (pageHistoryStack.length > 1) {
+  pageHistoryStack.pop();
+  const prev = pageHistoryStack[pageHistoryStack.length - 1] || "home";
+  openPage(prev, true);
+  return;
+ }
+ if (currentPageId !== "home") {
+  openPage("home", true);
+  try { history.pushState({ noorlyPage: "home" }, "", "#home"); } catch (err) {}
+  return;
+ }
+ // حماية من الخروج بالخطأ من الصفحة الرئيسية
+ const now = Date.now();
+ if (now - lastHomeBackTs > 2000) {
+  lastHomeBackTs = now;
+  try { history.pushState({ noorlyPage: "home" }, "", "#home"); } catch (err) {}
+  showToast("أنت في الرئيسية — اضغط رجوع مرة أخرى للخروج.");
+ }
+});
+
+// جعل زر «العودة» داخل الصفحات الفرعية يرجع للخطوة السابقة إن وُجدت بدلاً من القفز مباشرة للرئيسية
+document.addEventListener("click", (e) => {
+ const backHome = e.target.closest("button.back[data-home]");
+ if (!backHome) return;
+ if (pageHistoryStack.length > 1) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (typeof stopCamera === "function") stopCamera();
+  if (typeof stopListening === "function") stopListening();
+  pageHistoryStack.pop();
+  const prev = pageHistoryStack[pageHistoryStack.length - 1] || "home";
+  openPage(prev, true);
+ }
+}, true);
+
+
+/* ====== محرك حركة دقيق لمجسم .glb (عظام الذراعين والساعدين والرأس دون قلب الجسم) ====== */
+let glbGestureState = { type: "", until: 0, start: 0 };
+
+function triggerGlbGesture(gesture) {
+ glbGestureState = { type: gesture || "wave", start: performance.now(), until: performance.now() + 1800 };
+}
+
+function updateGlbBoneAnimation() {
+ if (!model || !model.userData || !model.userData.isCustomGlb) return;
+ // إبقاء المجسم واقفاً معتدلاً دائماً
+ model.rotation.x = 0;
+ model.rotation.z = 0;
+
+ const now = performance.now();
+ const active = now < glbGestureState.until;
+ const t = active ? (now - glbGestureState.start) / 1000 : 0;
+ const env = active ? Math.sin(Math.min(1, (glbGestureState.until - now) / 450) * Math.PI * 0.5) : 0;
+ const g = glbGestureState.type;
+
+ const rArm = model.userData.right, rBase = model.userData.rightBaseRot;
+ const lArm = model.userData.left, lBase = model.userData.leftBaseRot;
+ const rFore = model.userData.rightFore, rFBase = model.userData.rightForeBaseRot;
+ const lFore = model.userData.leftFore, lFBase = model.userData.leftForeBaseRot;
+ const head = model.userData.head, hBase = model.userData.headBaseRot;
+
+ const lerp = (cur, target, a) => cur + (target - cur) * a;
+
+ if (rArm && rBase) {
+  let tx = rBase.x, ty = rBase.y, tz = rBase.z;
+  if (active && g === "wave") { tz = rBase.z - 1.15 * env; tx = rBase.x - 0.35 * env; ty = rBase.y + Math.sin(t * 10) * 0.25 * env; }
+  else if (active && g === "thanks") { tz = rBase.z - 0.55 * env; tx = rBase.x - 0.75 * env; }
+  else if (active && g === "point") { tx = rBase.x - 1.05 * env; tz = rBase.z - 0.2 * env; }
+  else if (active && g === "heart") { tx = rBase.x - 0.85 * env; tz = rBase.z - 0.45 * env; }
+  rArm.rotation.x = lerp(rArm.rotation.x, tx, 0.16);
+  rArm.rotation.y = lerp(rArm.rotation.y, ty, 0.16);
+  rArm.rotation.z = lerp(rArm.rotation.z, tz, 0.16);
+ }
+ if (rFore && rFBase) {
+  let tx = rFBase.x, tz = rFBase.z;
+  if (active && g === "wave") { tz = rFBase.z + Math.sin(t * 11) * 0.42 * env; }
+  else if (active && g === "thanks") { tx = rFBase.x - 0.65 * env; }
+  else if (active && g === "heart") { tx = rFBase.x - 0.75 * env; }
+  rFore.rotation.x = lerp(rFore.rotation.x, tx, 0.18);
+  rFore.rotation.z = lerp(rFore.rotation.z, tz, 0.18);
+ }
+ if (lArm && lBase) {
+  let tx = lBase.x, tz = lBase.z;
+  if (active && g === "thanks") { tz = lBase.z + 0.55 * env; tx = lBase.x - 0.75 * env; }
+  else if (active && g === "heart") { tz = lBase.z + 0.45 * env; tx = lBase.x - 0.85 * env; }
+  lArm.rotation.x = lerp(lArm.rotation.x, tx, 0.16);
+  lArm.rotation.z = lerp(lArm.rotation.z, tz, 0.16);
+ }
+ if (lFore && lFBase) {
+  let tx = lFBase.x;
+  if (active && (g === "thanks" || g === "heart")) tx = lFBase.x - 0.65 * env;
+  lFore.rotation.x = lerp(lFore.rotation.x, tx, 0.18);
+ }
+ if (head && hBase) {
+  let hx = hBase.x, hy = hBase.y;
+  if (active && g === "yes") hx = hBase.x + Math.sin(t * 9) * 0.24 * env;
+  else if (active && g === "no") hy = hBase.y + Math.sin(t * 10) * 0.34 * env;
+  head.rotation.x = lerp(head.rotation.x, hx, 0.18);
+  head.rotation.y = lerp(head.rotation.y, hy, 0.18);
+ }
+}
+
+if (typeof animateAvatar === "function") {
+ const _origAnimateAvatar = animateAvatar;
+ animateAvatar = function(gesture) {
+  if (model && model.userData && model.userData.isCustomGlb) {
+   triggerGlbGesture(gesture);
+   return;
+  }
+  return _origAnimateAvatar(gesture);
+ };
+}
+
+(function glbRigLoop() {
+ updateGlbBoneAnimation();
+ requestAnimationFrame(glbRigLoop);
+})();
 
 </script>
 </body>
