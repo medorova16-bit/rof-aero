@@ -10,6 +10,9 @@
 <link rel="manifest" id="pwaManifest">
 <title>نورلي — التكنولوجيا للجميع</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
  --base-font:14px;
@@ -897,6 +900,417 @@ body.simple-user-mode .caregiver-exit-bar{display:block}
 .sign-seq-card .s-txt{font-size:13px;font-weight:800;display:block;margin-top:3px}
 .sign-seq-card .s-tag{font-size:10.5px;color:#8de8ff;display:block;margin-top:2px}
 
+
+/* === نورلي: الوضع النهاري (Light Mode) + نافذة QR === */
+body.light-mode{background:#eef3fa !important;color:#0f172a !important}
+body.light-mode header{background:rgba(255,255,255,.92) !important;border-bottom-color:#cbd5e1 !important}
+body.light-mode .side-drawer{background:#f8fafc !important;color:#0f172a !important;border-left-color:#cbd5e1 !important}
+body.light-mode .box,body.light-mode .hub-card,body.light-mode .room-bar{background:#ffffff !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:0 6px 18px rgba(15,23,42,.08) !important}
+body.light-mode .panel-title p,body.light-mode .note,body.light-mode .hub-card p,body.light-mode header small{color:#475569 !important}
+body.light-mode .result{background:#f1f5f9 !important;color:#0f172a !important;border-color:#cbd5e1 !important}
+body.light-mode .field{background:#ffffff !important;color:#0f172a !important;border-color:#94a3b8 !important}
+body.light-mode .chip,body.light-mode .action.secondary,body.light-mode .back{background:#e2e8f0 !important;color:#0f172a !important;border-color:#cbd5e1 !important}
+body.light-mode .qr-card{background:#ffffff;color:#0f172a}
+.qr-modal{position:fixed;inset:0;z-index:9994;background:rgba(4,9,18,.9);display:none;align-items:center;justify-content:center;padding:16px}
+.qr-modal.open{display:flex}
+.qr-card{max-width:340px;width:100%;background:#10223b;border:1.5px solid #4ce8ff66;border-radius:22px;padding:20px;text-align:center;color:#fff}
+#qrBoxCanvas{display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:12px;border-radius:14px;margin:12px auto}
+
+
+/* ====== نورلي: إعادة تصميم احترافية شاملة (Design System v2) ====== */
+:root{
+ --bg:#050914;
+ --surface:rgba(17,27,48,.82);
+ --surface-2:#0b1426;
+ --border:rgba(148,184,255,.16);
+ --cyan:#22d3ee;
+ --blue:#6366f1;
+ --green:#34d399;
+ --amber:#fbbf24;
+ --red:#fb7185;
+ --text:#f8fafc;
+ --muted:#94a3b8;
+ --card-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);
+}
+
+body{
+ font-family:"Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif !important;
+ background:
+  radial-gradient(ellipse 70% 45% at 85% -8%,rgba(34,211,238,.18),transparent 62%),
+  radial-gradient(ellipse 65% 40% at 12% 0%,rgba(99,102,241,.22),transparent 60%),
+  radial-gradient(ellipse 60% 40% at 50% 108%,rgba(52,211,153,.11),transparent 60%),
+  #050914 !important;
+ background-attachment:fixed !important;
+ line-height:1.6;
+}
+
+header{
+ background:rgba(6,11,24,.78) !important;
+ backdrop-filter:blur(18px) saturate(165%) !important;
+ -webkit-backdrop-filter:blur(18px) saturate(165%) !important;
+ border-bottom:1px solid rgba(148,184,255,.14) !important;
+ box-shadow:0 8px 28px rgba(0,0,0,.28);
+ padding:11px 16px !important;
+}
+.logo-icon{
+ background:linear-gradient(135deg,#22d3ee 0%,#38bdf8 48%,#6366f1 100%) !important;
+ box-shadow:0 6px 22px rgba(34,211,238,.38),inset 0 1px 0 rgba(255,255,255,.55) !important;
+ border-radius:14px !important;
+}
+.logo strong{
+ font-weight:900 !important;
+ letter-spacing:-.01em;
+ background:linear-gradient(120deg,#ffffff 30%,#a5f3fc 100%);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+.status{
+ background:rgba(16,185,129,.12) !important;
+ border:1px solid rgba(52,211,153,.35) !important;
+ color:#6ee7b7 !important;
+ font-weight:700 !important;
+ padding:6px 12px !important;
+}
+.menu-btn{
+ background:rgba(255,255,255,.06) !important;
+ border:1px solid rgba(148,184,255,.22) !important;
+ border-radius:13px !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+ transition:background .18s,transform .15s,border-color .18s;
+}
+.menu-btn:hover{background:rgba(34,211,238,.12) !important;border-color:rgba(34,211,238,.45) !important}
+
+main{
+ max-width:860px !important;
+ padding:16px 14px 104px !important;
+}
+
+.hero{
+ background:linear-gradient(145deg,rgba(18,32,58,.86),rgba(10,18,36,.88)) !important;
+ border:1px solid rgba(148,184,255,.18) !important;
+ border-radius:26px !important;
+ padding:22px 18px !important;
+ box-shadow:var(--card-shadow) !important;
+ position:relative;
+ overflow:hidden;
+}
+.hero::after{
+ content:"";
+ position:absolute;
+ inset:-1px;
+ pointer-events:none;
+ border-radius:26px;
+ background:linear-gradient(120deg,rgba(34,211,238,.14),transparent 38%,transparent 65%,rgba(99,102,241,.16));
+}
+.hero h1{
+ font-weight:900 !important;
+ letter-spacing:-.02em;
+ font-size:calc(28px * var(--font-scale)) !important;
+ margin-bottom:6px !important;
+}
+.panel-title{
+ background:linear-gradient(145deg,rgba(17,28,51,.86),rgba(9,16,32,.9)) !important;
+ border:1px solid rgba(148,184,255,.16) !important;
+ border-radius:22px !important;
+ box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07) !important;
+ padding:16px 18px !important;
+}
+.panel-title h2{font-weight:800 !important}
+
+.hub-list{gap:14px !important;margin-top:16px !important}
+.hub-card{
+ background:linear-gradient(160deg,rgba(22,35,62,.92) 0%,rgba(11,19,37,.95) 100%) !important;
+ border:1px solid rgba(148,184,255,.16) !important;
+ border-radius:24px !important;
+ padding:22px 14px !important;
+ box-shadow:var(--card-shadow) !important;
+ transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .22s !important;
+ position:relative;
+ overflow:hidden;
+}
+.hub-card::before{
+ content:"";
+ position:absolute;
+ top:0;left:0;right:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(165,243,252,.45),transparent);
+}
+.hub-card:hover{
+ transform:translateY(-4px) !important;
+ border-color:rgba(34,211,238,.52) !important;
+ box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 28px rgba(34,211,238,.12) !important;
+}
+.hub-card:active{transform:scale(.97) !important}
+.hub-card h3{font-weight:800 !important;color:#f8fafc}
+.hub-card p{color:#94a3b8 !important;font-weight:600}
+
+.icon-3d{
+ width:62px !important;height:62px !important;
+ border-radius:19px !important;
+ box-shadow:0 12px 24px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.38) !important;
+}
+.icon-3d.cyan{background:linear-gradient(145deg,#22d3ee 0%,#2563eb 100%) !important}
+.icon-3d.green{background:linear-gradient(145deg,#34d399 0%,#059669 100%) !important}
+.icon-3d.amber{background:linear-gradient(145deg,#fbbf24 0%,#d97706 100%) !important}
+.icon-3d.pink{background:linear-gradient(145deg,#f472b6 0%,#7c3aed 100%) !important}
+.icon-3d.red{background:linear-gradient(145deg,#fb7185 0%,#be123c 100%) !important}
+
+.sos-bar{
+ background:linear-gradient(135deg,#be123c 0%,#e11d48 52%,#9f1239 100%) !important;
+ border:1px solid rgba(255,180,195,.38) !important;
+ border-radius:20px !important;
+ box-shadow:0 14px 32px rgba(225,29,72,.35),inset 0 1px 0 rgba(255,255,255,.28) !important;
+ transition:transform .18s,box-shadow .2s !important;
+}
+.sos-bar:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(225,29,72,.45) !important}
+
+.box{
+ background:linear-gradient(160deg,rgba(16,26,47,.88),rgba(9,16,31,.92)) !important;
+ border:1px solid rgba(148,184,255,.15) !important;
+ border-radius:20px !important;
+ padding:16px !important;
+ box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.box h3{font-weight:800 !important;letter-spacing:-.01em}
+
+.action{
+ background:linear-gradient(135deg,#22d3ee 0%,#38bdf8 55%,#3b82f6 100%) !important;
+ color:#04101f !important;
+ font-weight:800 !important;
+ border:none !important;
+ border-radius:13px !important;
+ box-shadow:0 8px 20px rgba(34,211,238,.25),inset 0 1px 0 rgba(255,255,255,.45) !important;
+ transition:transform .15s,filter .18s,box-shadow .18s !important;
+}
+.action:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.action:active{transform:scale(.97)}
+.action.secondary{
+ background:rgba(255,255,255,.08) !important;
+ color:#e2e8f0 !important;
+ border:1px solid rgba(148,184,255,.22) !important;
+ box-shadow:none !important;
+}
+.action.secondary:hover{background:rgba(255,255,255,.13) !important;border-color:rgba(34,211,238,.4) !important}
+.action.danger{
+ background:linear-gradient(135deg,#fb7185 0%,#e11d48 100%) !important;
+ color:#fff !important;
+ box-shadow:0 8px 20px rgba(225,29,72,.3) !important;
+}
+
+.back{
+ background:rgba(255,255,255,.06) !important;
+ border:1px solid rgba(148,184,255,.2) !important;
+ border-radius:12px !important;
+ font-weight:700 !important;
+ padding:8px 14px !important;
+}
+.chip{
+ border-radius:999px !important;
+ background:rgba(255,255,255,.07) !important;
+ border:1px solid rgba(148,184,255,.2) !important;
+ font-weight:700 !important;
+ transition:background .15s,border-color .15s,transform .12s;
+}
+.chip:hover{background:rgba(34,211,238,.14) !important;border-color:rgba(34,211,238,.45) !important}
+.chip.active{
+ background:linear-gradient(135deg,#22d3ee,#3b82f6) !important;
+ color:#04101f !important;
+ border-color:transparent !important;
+}
+
+.field{
+ background:rgba(7,13,25,.85) !important;
+ border:1px solid rgba(148,184,255,.22) !important;
+ border-radius:13px !important;
+ transition:border-color .18s,box-shadow .18s;
+}
+.field:focus{
+ border-color:#22d3ee !important;
+ box-shadow:0 0 0 3px rgba(34,211,238,.18) !important;
+ outline:none;
+}
+.result{
+ background:rgba(7,13,25,.75) !important;
+ border:1px solid rgba(148,184,255,.16) !important;
+ border-radius:14px !important;
+}
+
+#readScreenFab{
+ background:linear-gradient(135deg,#0f2a4a,#164e63) !important;
+ border:1.5px solid rgba(34,211,238,.6) !important;
+ box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 18px rgba(34,211,238,.18) !important;
+ font-weight:800 !important;
+ border-radius:999px !important;
+ padding:10px 16px !important;
+}
+
+.side-drawer{
+ background:linear-gradient(180deg,#0b1326 0%,#060b18 100%) !important;
+ border-left:1px solid rgba(148,184,255,.16) !important;
+ box-shadow:-18px 0 48px rgba(0,0,0,.55) !important;
+}
+
+/* الوضع النهاري المحسّن */
+body.light-mode{
+ background:
+  radial-gradient(ellipse 70% 45% at 85% -8%,rgba(34,211,238,.15),transparent 62%),
+  radial-gradient(ellipse 65% 40% at 12% 0%,rgba(99,102,241,.11),transparent 60%),
+  #f1f5fb !important;
+ color:#0f172a !important;
+}
+body.light-mode .logo strong{
+ background:linear-gradient(120deg,#0f172a,#0284c7);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+body.light-mode .hero,
+body.light-mode .panel-title,
+body.light-mode .box,
+body.light-mode .hub-card{
+ background:#ffffff !important;
+ border-color:#dbe4f0 !important;
+ box-shadow:0 10px 26px rgba(15,23,42,.07) !important;
+}
+body.light-mode .hub-card h3{color:#0f172a !important}
+body.light-mode .hub-card p{color:#475569 !important}
+body.light-mode .field{background:#f8fafc !important;border-color:#cbd5e1 !important;color:#0f172a !important}
+body.light-mode .result{background:#f1f5f9 !important;border-color:#cbd5e1 !important;color:#0f172a !important}
+body.light-mode .action.secondary{background:#e2e8f0 !important;color:#0f172a !important;border-color:#cbd5e1 !important}
+body.light-mode #readScreenFab{background:linear-gradient(135deg,#0284c7,#0891b2) !important;color:#fff !important;border-color:#fff !important}
+body.light-mode .side-drawer{background:#ffffff !important;color:#0f172a !important;border-left-color:#cbd5e1 !important}
+body.light-mode .back{background:#e2e8f0 !important;color:#0f172a !important;border-color:#cbd5e1 !important}
+
+
+/* === نورلي: رموز 3D تملأ الكرت بالكامل والنص مرتّب فوقها === */
+.hub-card{
+ position:relative !important;
+ overflow:hidden !important;
+ min-height:200px !important;
+ padding:16px 12px 14px !important;
+ display:flex !important;
+ flex-direction:column !important;
+ align-items:center !important;
+ justify-content:flex-start !important;
+ text-align:center !important;
+ border-radius:26px !important;
+}
+.hub-card > .icon-3d{
+ position:absolute !important;
+ inset:0 !important;
+ width:100% !important;
+ height:100% !important;
+ border-radius:0 !important;
+ font-size:clamp(74px,19vw,96px) !important;
+ display:flex !important;
+ align-items:flex-end !important;
+ justify-content:center !important;
+ padding-bottom:14px !important;
+ line-height:1 !important;
+ z-index:0 !important;
+ box-shadow:none !important;
+ filter:saturate(1.12);
+}
+.hub-card > .icon-3d::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(180deg,rgba(6,11,24,.78) 0%,rgba(6,11,24,.46) 44%,rgba(6,11,24,.08) 78%,rgba(6,11,24,.22) 100%);
+ pointer-events:none;
+}
+.hub-card > div:not(.icon-3d){
+ position:relative !important;
+ z-index:2 !important;
+ width:100% !important;
+ display:flex !important;
+ flex-direction:column !important;
+ align-items:center !important;
+ gap:4px !important;
+}
+.hub-card h3{
+ color:#ffffff !important;
+ font-size:calc(16.5px * var(--font-scale)) !important;
+ font-weight:900 !important;
+ margin:0 !important;
+ text-shadow:0 2px 10px rgba(0,0,0,.65);
+ line-height:1.3 !important;
+}
+.hub-card p{
+ color:rgba(241,245,249,.92) !important;
+ font-size:calc(11.8px * var(--font-scale)) !important;
+ font-weight:700 !important;
+ margin:0 !important;
+ text-shadow:0 2px 8px rgba(0,0,0,.7);
+ line-height:1.45 !important;
+}
+/* كروت فرعية مدمجة داخل #hearing و #mobility */
+#hearing .hub-card,#mobility .hub-card{
+ min-height:152px !important;
+}
+#hearing .hub-card > .icon-3d,#mobility .hub-card > .icon-3d{
+ font-size:clamp(54px,14vw,68px) !important;
+ padding-bottom:10px !important;
+}
+@media(max-width:390px){
+ .hub-card{min-height:184px !important;padding:14px 9px 10px !important}
+ .hub-card h3{font-size:calc(14.8px * var(--font-scale)) !important}
+ .hub-card > .icon-3d{font-size:clamp(64px,18vw,82px) !important;padding-bottom:12px !important}
+}
+/* الحفاظ على وضوح الوضع النهاري والتباين العالي */
+body.light-mode .hub-card h3{color:#ffffff !important}
+body.light-mode .hub-card p{color:rgba(255,255,255,.94) !important}
+body.high-contrast .hub-card > .icon-3d{opacity:.18 !important;background:#000 !important}
+body.high-contrast .hub-card > .icon-3d::after{display:none !important}
+
+
+/* === نورلي: نظام الثيمات المتعددة (5 ثيمات مختلفة بالكامل) === */
+body[data-theme="sunset"]{
+ --bg:#160b0f;--cyan:#fb923c;--blue:#f43f5e;--green:#fbbf24;
+ background:
+  radial-gradient(ellipse 72% 48% at 88% -8%,rgba(251,146,60,.28),transparent 62%),
+  radial-gradient(ellipse 65% 42% at 10% 0%,rgba(244,63,94,.26),transparent 60%),
+  #160b0f !important;
+}
+body[data-theme="sunset"] header{background:rgba(28,11,18,.82) !important;border-bottom-color:rgba(251,146,60,.25) !important}
+body[data-theme="sunset"] .logo-icon{background:linear-gradient(135deg,#fb923c,#f43f5e) !important;box-shadow:0 6px 22px rgba(244,63,94,.4) !important}
+body[data-theme="sunset"] .action{background:linear-gradient(135deg,#fb923c,#f43f5e) !important;color:#fff !important}
+body[data-theme="sunset"] .box,body[data-theme="sunset"] .hero,body[data-theme="sunset"] .panel-title{background:linear-gradient(160deg,rgba(42,18,26,.9),rgba(22,10,16,.94)) !important;border-color:rgba(251,146,60,.22) !important}
+body[data-theme="sunset"] .side-drawer{background:linear-gradient(180deg,#241018,#12080c) !important}
+body[data-theme="sunset"] .chip.active{background:linear-gradient(135deg,#fb923c,#f43f5e) !important;color:#fff !important}
+
+body[data-theme="emerald"]{
+ --bg:#041410;--cyan:#34d399;--blue:#0d9488;--green:#a3e635;
+ background:
+  radial-gradient(ellipse 72% 48% at 85% -8%,rgba(52,211,153,.26),transparent 62%),
+  radial-gradient(ellipse 65% 42% at 12% 0%,rgba(13,148,136,.28),transparent 60%),
+  #041410 !important;
+}
+body[data-theme="emerald"] header{background:rgba(5,26,20,.82) !important;border-bottom-color:rgba(52,211,153,.24) !important}
+body[data-theme="emerald"] .logo-icon{background:linear-gradient(135deg,#34d399,#0d9488) !important;box-shadow:0 6px 22px rgba(52,211,153,.4) !important}
+body[data-theme="emerald"] .action{background:linear-gradient(135deg,#34d399,#059669) !important;color:#022c22 !important}
+body[data-theme="emerald"] .box,body[data-theme="emerald"] .hero,body[data-theme="emerald"] .panel-title{background:linear-gradient(160deg,rgba(10,38,31,.9),rgba(5,22,18,.94)) !important;border-color:rgba(52,211,153,.2) !important}
+body[data-theme="emerald"] .side-drawer{background:linear-gradient(180deg,#07231c,#03120e) !important}
+body[data-theme="emerald"] .chip.active{background:linear-gradient(135deg,#34d399,#0d9488) !important;color:#022c22 !important}
+
+body[data-theme="royal"]{
+ --bg:#120822;--cyan:#c084fc;--blue:#ec4899;--green:#f472b6;
+ background:
+  radial-gradient(ellipse 72% 48% at 85% -8%,rgba(192,132,252,.28),transparent 62%),
+  radial-gradient(ellipse 65% 42% at 12% 0%,rgba(236,72,153,.24),transparent 60%),
+  #120822 !important;
+}
+body[data-theme="royal"] header{background:rgba(20,9,38,.82) !important;border-bottom-color:rgba(192,132,252,.26) !important}
+body[data-theme="royal"] .logo-icon{background:linear-gradient(135deg,#c084fc,#ec4899) !important;box-shadow:0 6px 22px rgba(192,132,252,.42) !important}
+body[data-theme="royal"] .action{background:linear-gradient(135deg,#c084fc,#db2777) !important;color:#fff !important}
+body[data-theme="royal"] .box,body[data-theme="royal"] .hero,body[data-theme="royal"] .panel-title{background:linear-gradient(160deg,rgba(32,14,58,.9),rgba(17,8,34,.94)) !important;border-color:rgba(192,132,252,.22) !important}
+body[data-theme="royal"] .side-drawer{background:linear-gradient(180deg,#1d0d36,#0e061c) !important}
+body[data-theme="royal"] .chip.active{background:linear-gradient(135deg,#c084fc,#ec4899) !important;color:#fff !important}
+
+/* صف ألوان الثيمات داخل الإعدادات */
+.theme-swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.theme-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--text);font-weight:800;font-size:13px;transition:transform .14s,border-color .16s}
+.theme-btn.active{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.25)}
+.theme-dot{width:22px;height:22px;border-radius:99px;flex-shrink:0;border:2px solid rgba(255,255,255,.6)}
+body.light-mode .theme-btn{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
+
 </style>
 </head>
 
@@ -1391,6 +1805,7 @@ body.simple-user-mode .caregiver-exit-bar{display:block}
     <button class="action" type="button" id="createRoomBtn" style="padding:7px 12px;font-size:12px">إنشاء غرفة</button>
     <span class="room-code-pill" id="myRoomCode" style="display:none"></span>
     <button class="action secondary" type="button" id="copyRoomBtn" style="display:none;padding:7px 11px;font-size:12px">نسخ الكود</button>
+    <button class="action secondary" type="button" id="roomQrBtn" style="display:none;padding:7px 11px;font-size:12px">📱 QR</button>
    </div>
    <div style="display:flex;gap:7px;flex-wrap:wrap">
     <input class="field" type="text" id="joinRoomInput" placeholder="كود الغرفة (مثال: DAY-4821)" style="flex:1;min-width:170px;margin:0;padding:9px 11px;font-size:12.5px" dir="auto" autocomplete="off" autocapitalize="characters">
@@ -1678,6 +2093,7 @@ body.simple-user-mode .caregiver-exit-bar{display:block}
    <button class="action" type="button" id="saveMedBtn">💾 حفظ البطاقة الطبية</button>
    <button class="action secondary" type="button" id="addMedToSosBtn">➕ إضافتها لرسالة SOS</button>
    <button class="action secondary" type="button" id="speakMedBtn">🔊 قراءة البطاقة صوتياً</button>
+   <button class="action secondary" type="button" id="medQrBtn">📱 كود QR طبي</button>
   </div>
   <div class="med-summary" id="medSummary">لم تُحفظ بيانات طبية بعد.</div>
  </div>
@@ -1772,6 +2188,26 @@ body.simple-user-mode .caregiver-exit-bar{display:block}
  <div class="panel-title"><h2>⚙️ الإعدادات وإمكانية الوصول</h2><p>تخصيص حجم الخط والتباين العالي وتثبيت التطبيق على الهاتف.</p></div>
 
  <div class="box">
+  <h3>🌓 المظهر واللغة (Light / Dark • AR / EN)</h3>
+  <div class="toggle-row">
+   <label for="lightModeToggle">الوضع النهاري الفاتح (Light Mode)</label>
+   <input class="switch-input" type="checkbox" id="lightModeToggle">
+  </div>
+  <p class="note" style="margin:8px 0 4px">اختر ثيم التطبيق والألوان:</p>
+  <div class="theme-swatches" id="themeSwatches">
+   <button class="theme-btn" type="button" data-set-theme="ocean"><span class="theme-dot" style="background:linear-gradient(135deg,#22d3ee,#6366f1)"></span>المحيط (Ocean)</button>
+   <button class="theme-btn" type="button" data-set-theme="sunset"><span class="theme-dot" style="background:linear-gradient(135deg,#fb923c,#f43f5e)"></span>الغروب (Sunset)</button>
+   <button class="theme-btn" type="button" data-set-theme="emerald"><span class="theme-dot" style="background:linear-gradient(135deg,#34d399,#0d9488)"></span>الزمرد (Emerald)</button>
+   <button class="theme-btn" type="button" data-set-theme="royal"><span class="theme-dot" style="background:linear-gradient(135deg,#c084fc,#ec4899)"></span>الملكي (Royal)</button>
+   <button class="theme-btn" type="button" data-set-theme="daylight" style="grid-column:span 2;justify-content:center"><span class="theme-dot" style="background:linear-gradient(135deg,#e2e8f0,#38bdf8)"></span>النهاري الفاتح (Daylight)</button>
+  </div>
+  <div class="btn-row" style="margin-top:8px" role="group" aria-label="اختيار اللغة">
+   <button class="action" type="button" data-ui-lang="ar">🇪🇬 العربية</button>
+   <button class="action secondary" type="button" data-ui-lang="en">🇬🇧 English</button>
+  </div>
+ </div>
+
+<div class="box">
   <h3>حجم الخط</h3>
   <div class="btn-row">
    <button class="action" type="button" id="fontPlus">تكبير الخط +</button>
@@ -1905,6 +2341,16 @@ body.simple-user-mode .caregiver-exit-bar{display:block}
    <button class="action" type="button" id="pinModalConfirmBtn">تأكيد</button>
    <button class="action secondary" type="button" id="pinModalCancelBtn">إلغاء</button>
   </div>
+ </div>
+</div>
+
+
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+ <div class="qr-card">
+  <h3 id="qrModalTitle" style="margin:0">📱 كود QR للمسح السريع</h3>
+  <p class="note" id="qrModalSub" style="margin:6px 0 0">امسح الكود بكاميرا أي هاتف آخر</p>
+  <div id="qrBoxCanvas"></div>
+  <button class="action secondary" type="button" id="qrModalCloseBtn" style="width:100%;justify-content:center">إغلاق</button>
  </div>
 </div>
 
@@ -4848,6 +5294,7 @@ document.getElementById("createRoomBtn")?.addEventListener("click", async () => 
   if (pill) { pill.textContent = id; pill.style.display = "inline-flex"; }
   const cp = document.getElementById("copyRoomBtn");
   if (cp) cp.style.display = "inline-flex";
+  const rqr = document.getElementById("roomQrBtn"); if (rqr) rqr.style.display = "inline-flex";
   setP2pStatus("بانتظار انضمام التليفون الآخر...", false);
   showToast("كود الغرفة جاهز: " + id, "success");
  });
@@ -6164,6 +6611,173 @@ window.renderLiveSignSequence = function(text, playAvatar = true) {
  step();
  if (domCards.length > 1) signSeqTimer = setInterval(step, 1100);
 };
+
+
+/* ====== الوضع النهاري + دعم AR/EN + كود QR ====== */
+const lightToggle = document.getElementById("lightModeToggle");
+function applyLightMode(on) {
+ document.body.classList.toggle("light-mode", !!on);
+ if (lightToggle) lightToggle.checked = !!on;
+ try { localStorage.setItem("noorly_light_mode", on ? "1" : "0"); } catch (e) {}
+}
+try {
+ if (localStorage.getItem("noorly_light_mode") === "1") applyLightMode(true);
+} catch (e) {}
+lightToggle?.addEventListener("change", () => {
+ applyLightMode(lightToggle.checked);
+ showToast(lightToggle.checked ? "تم تفعيل الوضع النهاري الفاتح." : "تم الرجوع للوضع الليلي.");
+});
+
+// تبديل لغة الواجهة (العربية / الإنجليزية)
+const I18N_MAP = {
+ ar: {
+  dir: "rtl", lang: "ar",
+  title: "نورلي — التكنولوجيا للجميع",
+  heroTitle: "أهلاً بك في نورلي",
+  brandName: "نورلي",
+  brandSub: "التكنولوجيا للجميع",
+  readFab: "🔊 اقرأ الشاشة",
+  cards: [
+   ["sign_hub", "مساعد لغة الإشارة", "قاموس، تسجيل، ومحادثة 3D"],
+   ["blind_hub", "مساعد البصر والتنقل", "خرائط، رادار، والقرية 3D"],
+   ["hearing", "السمع والتواصل البصري", "تحويل الكلام لنص وبطاقات سريعة"],
+   ["mobility", "ذوو الهمم الحركية", "إملاء وأوامر صوتية سريعة"]
+  ],
+  sos: "🆘 طوارئ ومساعدة (SOS)"
+ },
+ en: {
+  dir: "ltr", lang: "en",
+  title: "Noorly — Tech for Everyone",
+  heroTitle: "Welcome to Noorly",
+  brandName: "Noorly",
+  brandSub: "Tech for Everyone",
+  readFab: "🔊 Read Screen",
+  cards: [
+   ["sign_hub", "Sign Language Assistant", "Dictionary, Recorder & 3D Chat"],
+   ["blind_hub", "Vision & Navigation", "Maps, Radar & 3D Village"],
+   ["hearing", "Hearing & Visual AAC", "Live captions & quick phrase board"],
+   ["mobility", "Voice & Mobility Tools", "Voice dictation & navigation commands"]
+  ],
+  sos: "🆘 Emergency & Help (SOS)"
+ }
+};
+
+function applyUiLang(code) {
+ const d = I18N_MAP[code] || I18N_MAP.ar;
+ document.documentElement.dir = d.dir;
+ document.documentElement.lang = d.lang;
+ document.title = d.title;
+ const h1 = document.querySelector("#home h1");
+ if (h1) h1.textContent = d.heroTitle;
+ const brandStrong = document.querySelector("header .logo strong");
+ const brandSmall = document.querySelector("header .logo small");
+ if (brandStrong) brandStrong.textContent = d.brandName;
+ if (brandSmall) brandSmall.textContent = d.brandSub;
+ const fab = document.getElementById("readScreenFab");
+ if (fab && !isReadingScreen) fab.textContent = d.readFab;
+ d.cards.forEach(([page, title, desc]) => {
+  const card = document.querySelector('#home [data-page="' + page + '"]');
+  if (!card) return;
+  const h3 = card.querySelector("h3"), p = card.querySelector("p");
+  if (h3) h3.textContent = title;
+  if (p) p.textContent = desc;
+ });
+ const sosTitle = document.querySelector(".sos-bar strong");
+ if (sosTitle) sosTitle.textContent = d.sos;
+ document.querySelectorAll("[data-ui-lang]").forEach(b => b.classList.toggle("secondary", b.dataset.uiLang !== code));
+ try { localStorage.setItem("noorly_ui_lang", code); } catch (e) {}
+}
+
+try {
+ const savedLang = localStorage.getItem("noorly_ui_lang");
+ if (savedLang === "en") applyUiLang("en");
+} catch (e) {}
+document.querySelectorAll("[data-ui-lang]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  applyUiLang(btn.dataset.uiLang);
+  showToast(btn.dataset.uiLang === "en" ? "Language switched to English." : "تم التبديل إلى اللغة العربية.", "success");
+ });
+});
+
+// كود QR (غرفة WebRTC + البطاقة الطبية)
+function loadQrLib() {
+ if (window.QRCode) return Promise.resolve(true);
+ return new Promise((resolve) => {
+  const existing = document.querySelector("script[data-qr-cdn]");
+  if (existing) {
+   existing.addEventListener("load", () => resolve(!!window.QRCode), { once: true });
+   existing.addEventListener("error", () => resolve(false), { once: true });
+   return;
+  }
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js";
+  sc.async = true;
+  sc.dataset.qrCdn = "1";
+  sc.onload = () => resolve(!!window.QRCode);
+  sc.onerror = () => resolve(false);
+  document.head.appendChild(sc);
+ });
+}
+
+async function openQrModal(title, subtitle, payload) {
+ const modal = document.getElementById("qrModal");
+ const box = document.getElementById("qrBoxCanvas");
+ const t = document.getElementById("qrModalTitle");
+ const sub = document.getElementById("qrModalSub");
+ if (!modal || !box) return;
+ if (t) t.textContent = title;
+ if (sub) sub.textContent = subtitle;
+ box.innerHTML = "<span style='color:#0f172a;font-size:12px'>جارٍ توليد الكود...</span>";
+ modal.classList.add("open");
+ const ok = await loadQrLib();
+ if (!ok) {
+  box.innerHTML = "<span style='color:#b91c1c;font-size:12px'>تعذر تحميل مكتبة QR. تأكد من الإنترنت.</span>";
+  return;
+ }
+ box.innerHTML = "";
+ new window.QRCode(box, { text: String(payload || "").slice(0, 600), width: 200, height: 200 });
+}
+
+document.getElementById("qrModalCloseBtn")?.addEventListener("click", () => {
+ document.getElementById("qrModal")?.classList.remove("open");
+});
+
+document.getElementById("roomQrBtn")?.addEventListener("click", () => {
+ const code = (document.getElementById("myRoomCode")?.textContent || "").trim();
+ if (!code) { showToast("أنشئ غرفة أولاً.", "error"); return; }
+ const baseUrl = location.href.split("?")[0].split("#")[0];
+ openQrModal("🔗 رابط الغرفة الحية", "امسح الكود من التليفون الآخر للانضمام فوراً: " + code, baseUrl + "?room=" + encodeURIComponent(code));
+});
+
+document.getElementById("medQrBtn")?.addEventListener("click", () => {
+ const txt = (typeof formatMedCardText === "function" ? formatMedCardText() : "") || "لا توجد بيانات طبية محفوظة بعد.";
+ openQrModal("🩺 كود QR للبطاقة الطبية", "يمسحه المسعف أو الطبيب لقراءة بياناتك فوراً", txt);
+});
+
+
+/* ====== نظام الثيمات (Ocean / Sunset / Emerald / Royal / Daylight) ====== */
+const THEME_KEY = "noorly_theme_v1";
+function applyTheme(name) {
+ const t = ["ocean", "sunset", "emerald", "royal", "daylight"].includes(name) ? name : "ocean";
+ document.body.setAttribute("data-theme", t === "daylight" ? "ocean" : t);
+ if (typeof applyLightMode === "function") applyLightMode(t === "daylight");
+ document.querySelectorAll("[data-set-theme]").forEach(btn => {
+  btn.classList.toggle("active", btn.dataset.setTheme === t);
+ });
+ try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+try {
+ const savedT = localStorage.getItem(THEME_KEY);
+ if (savedT) applyTheme(savedT);
+ else applyTheme(document.body.classList.contains("light-mode") ? "daylight" : "ocean");
+} catch (e) {}
+
+document.querySelectorAll("[data-set-theme]").forEach(btn => {
+ btn.addEventListener("click", () => {
+  applyTheme(btn.dataset.setTheme);
+  showToast("تم تطبيق ثيم: " + btn.textContent.trim(), "success");
+ });
+});
 
 </script>
 </body>
