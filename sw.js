@@ -1,10 +1,11 @@
 
 /* اسندني (Asnidni) — Service Worker للعمل بدون إنترنت على استضافة HTTPS */
-const CACHE_NAME = "asnidni-accessibility-v5.8";
+const CACHE_NAME = "asnidni-accessibility-v6.7";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./privacy.html",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -27,10 +28,30 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
-  // لا تخزّن طلبات الخرائط الحية أو Overpass API لتبقى البيانات حديثة
   const url = req.url;
-  if (url.includes("overpass-api.de") || url.includes("openstreetmap.org")) {
+  // لا تخزّن طلبات الخرائط الحية أو Overpass أو Nominatim لتبقى البيانات حديثة
+  if (
+    url.includes("overpass-api.de") ||
+    url.includes("openstreetmap.org") ||
+    url.includes("nominatim.openstreetmap.org")
+  ) {
     event.respondWith(fetch(req).catch(() => caches.match(req)));
+    return;
+  }
+
+  // استراتيجية Network-First لملفات HTML عشان التحديثات توصل فوراً مع دعم الأوفلاين
+  if (req.mode === "navigate" || url.endsWith("/index.html") || url.endsWith("/privacy.html")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
     return;
   }
 
