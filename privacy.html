@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سياسة الخصوصية — اسندني (v8.8)</title>
+<style>
+ body{margin:0;padding:24px 16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#07111f;color:#e2e8f0;line-height:1.85}
+ main{max-width:740px;margin:0 auto;background:#0f1d31;border:1px solid rgba(148,163,184,.25);border-radius:16px;padding:22px}
+ h1,h2{color:#fff;margin-top:0}
+ h2{font-size:17px;color:#38bdf8;margin-top:20px}
+ ul{padding-right:20px}
+ a{color:#38bdf8}
+ .badge{display:inline-block;background:rgba(56,189,248,.15);color:#7dd3fc;padding:3px 10px;border-radius:999px;font-size:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+ <span class="badge">تحديث: 25 ديسمبر 2026 • النسخة v8.8</span>
+ <h1>سياسة الخصوصية وشروط الاستخدام — اسندني</h1>
+ <p>يشرح هذا المستند بدقة ما يُحفظ محلياً على جهازك وما يتصل بخدمات خارجية عند استخدامك للتطبيق.</p>
+
+ <h2>1. البيانات المحفوظة محلياً على جهازك فقط</h2>
+ <ul>
+  <li>الأماكن المحفوظة، مسار القرية ثلاثية الأبعاد، الروتين، سجل التعافي، وجهات الطوارئ.</li>
+  <li>تفضيلات الوصول (اللغة، حجم الخط، التباين، طريقة التحكم، نبرة الصوت).</li>
+  <li>مقاطع الصوت المؤقتة في <code>IndexedDB</code> لتسريع النطق وتقليل استهلاك الحصة.</li>
+  <li>مفتاح Google Gemini (إن قمت بإدخاله يدوياً للاستخدام الشخصي) يُحفظ محلياً ولا يُضمَّن داخل ملفات النسخ الاحتياطي JSON.</li>
+ </ul>
+
+ <h2>2. الاتصالات الخارجية (تحدث فقط عند تشغيلك للميزة)</h2>
+ <ul>
+  <li><strong>صوت Gemini المصري (اختياري):</strong> عند إضافة مفتاحك أو تفعيل وسيط خلفي، تُرسل الجملة المطلوبة نطقها إلى Google Gemini TTS.</li>
+  <li><strong>الخرائط والأماكن:</strong> تُستخدم خدمات OpenStreetMap وNominatim وOverpass API لجلب الخرائط والأماكن القريبة.</li>
+  <li><strong>مكالمات الفيديو/النص (WebRTC/PeerJS):</strong> تُنشئ اتصالاً بين الجهازين عبر خوادم الإشارة عند بدء مكالمة فقط.</li>
+  <li><strong>مكتبات الذكاء الاصطناعي (CDN):</strong> تُحمَّل نماذج MediaPipe وTesseract وThree.js من مصادرها عند تشغيل الميزة المرتبطة بها.</li>
+ </ul>
+
+ <h2>3. الكاميرا والميكروفون والموقع</h2>
+ <p>لا يعمل أي من هذه الأذونات تلقائياً؛ تُفعَّل فقط عند ضغطك على الميزة وتستطيع إيقافها فوراً في أي لحظة.</p>
+
+ <h2>4. إخلاء مسؤولية مهم للسلامة</h2>
+ <p>تطبيق «اسندني» أداة مساعدة تقنية تجريبية، وليس بديلاً عن العصا البيضاء، أو المرافق البشري، أو الطبيب أو الصيدلي، أو خدمات الطوارئ الرسمية. لا تعتمد على القراءة الآلية للدواء أو وصف المشهد أو تتبع لغة الإشارة في القرارات الحرجة دون تحقق بشري.</p>
+
+ <h2>5. حذف بياناتك</h2>
+ <p>يمكنك حذف كافة بياناتك المحلية في أي وقت عبر مسح بيانات الموقع من إعدادات المتصفح.</p>
+
+ <p style="margin-top:22px"><a href="./index.html">← العودة إلى تطبيق اسندني</a></p>
+</main>
+</body>
+</html>
