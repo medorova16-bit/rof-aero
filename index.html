@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1446,7 +1445,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
 .button-row input,.button-row textarea{flex:1 1 180px;min-width:0}
 .notice{padding:13px 14px;border:1px solid rgba(56,189,248,.32);border-radius:13px;background:rgba(14,116,144,.12);color:var(--text);line-height:1.75}
-/* ===== اسندني v4.2: أدوات الوصول الشامل ===== */
+/* ===== اسندني v5.6: أدوات الوصول الشامل ===== */
 .ia-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .ia-check-grid label{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);font-size:14px}
 .ia-check-grid input{width:20px;height:20px;accent-color:#35d9ee;flex-shrink:0}
@@ -1467,61 +1466,376 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .ia-sound-meter>div{height:100%;width:0;background:#22c55e;transition:width .1s}
 @media(max-width:420px){.ia-check-grid{grid-template-columns:1fr}.ia-phrase-grid{gap:8px}.ia-phrase-grid button{min-height:78px}}
 
-/* ===== v4.2: ضبط الشبكة والوضع النهاري والتباين العالي للأدوات الشاملة ومحادثة للجميع ===== */
-.one-tap-row{grid-column:1 / -1}
-.place-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin:8px 0}
-body.light-mode .ia-big-message{background:#f0f9ff;color:#0f172a;border-color:#0284c7}
-body.light-mode .ia-learn-answer{background:#dcfce7;color:#14532d}
-body.light-mode .ia-sound-meter{background:#cbd5e1}
+/* ===== v5.6: تنسيق إضافي + دعم الوضع الفاتح والتباين العالي ===== */
+.one-tap-row{grid-column:1/-1}
+.place-item{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.place-item .place-coords{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
+.place-item .place-note{font-size:13px;color:var(--muted);line-height:1.6}
+
 body.light-mode .ia-check-grid label,
 body.light-mode .ia-phrase-grid button,
 body.light-mode .ia-routine-item,
-body.light-mode .ia-learning-card{background:#ffffff;color:#0f172a;border-color:#cbd5e1}
+body.light-mode .ia-learning-card,
+body.light-mode .ia-scan-status{background:#ffffff;color:#0f172a;border-color:#cbd5e1}
+body.light-mode .ia-big-message{background:#eef6ff;color:#0f172a;border-color:#0284c7}
+body.light-mode .ia-learn-answer{background:#dcfce7;color:#14532d}
 body.light-mode #chat_everyone .ce-card{background:#ffffff;color:#0f172a;border-color:#cbd5e1}
 body.light-mode #chat_everyone input,
 body.light-mode #chat_everyone select,
 body.light-mode #chat_everyone textarea{background:#f8fafc;color:#0f172a;border-color:#94a3b8}
-body.light-mode #chat_everyone .ce-btn{background:#e2e8f0;color:#0f172a;border-color:#94a3b8}
-body.light-mode #chat_everyone .ce-btn.primary{background:#0284c7;color:#ffffff;border-color:#0369a1}
+body.light-mode #chat_everyone .ce-btn{background:#f1f5f9;color:#0f172a;border-color:#94a3b8}
+body.light-mode #chat_everyone .ce-btn.primary{background:#0284c7;color:#ffffff;border-color:#0284c7}
 body.light-mode #chat_everyone .ce-muted{color:#475569}
-body.light-mode #chat_everyone .ce-status{background:#e0f2fe;color:#0c4a6e}
-body.light-mode #chat_everyone .ce-messages{background:#f1f5f9;border-color:#cbd5e1}
-body.light-mode #chat_everyone .ce-msg{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}
-body.light-mode #chat_everyone .ce-msg.mine{background:#0284c7;color:#ffffff;border-color:#0284c7}
-body.light-mode #chat_everyone .ce-msg small{color:#475569}
+body.light-mode #chat_everyone .ce-status,
+body.light-mode #chat_everyone .ce-messages,
+body.light-mode #chat_everyone .ce-big{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
+body.light-mode #chat_everyone .ce-msg{background:#e2e8f0;color:#0f172a}
+body.light-mode #chat_everyone .ce-msg.mine{background:#0284c7;color:#ffffff}
+body.light-mode #chat_everyone .ce-msg small{color:#334155}
 body.light-mode #chat_everyone .ce-msg.mine small{color:#e0f2fe}
-body.light-mode #chat_everyone .ce-big{background:#f0f9ff;color:#0f172a;border:2px solid #0284c7}
-
-body.high-contrast .ia-big-message,
-body.high-contrast .ia-learn-answer,
 body.high-contrast .ia-check-grid label,
 body.high-contrast .ia-phrase-grid button,
 body.high-contrast .ia-routine-item,
 body.high-contrast .ia-learning-card,
+body.high-contrast .ia-scan-status,
+body.high-contrast .ia-big-message,
 body.high-contrast #chat_everyone .ce-card,
 body.high-contrast #chat_everyone .ce-messages,
 body.high-contrast #chat_everyone .ce-big,
-body.high-contrast #chat_everyone .ce-msg,
-body.high-contrast #chat_everyone .ce-status,
-body.high-contrast #chat_everyone input,
-body.high-contrast #chat_everyone select,
-body.high-contrast #chat_everyone textarea,
-body.high-contrast #chat_everyone .ce-btn{
- background:#000000 !important;
- color:#ffffff !important;
- border:2px solid #ffe600 !important;
+body.high-contrast #chat_everyone .ce-status{background:#000000 !important;color:#ffffff !important;border:2px solid #ffe600 !important}
+body.high-contrast #chat_everyone .ce-btn{background:#000000 !important;color:#ffe600 !important;border:2px solid #ffe600 !important}
+body.high-contrast #chat_everyone .ce-btn.primary{background:#ffe600 !important;color:#000000 !important;border:2px solid #ffe600 !important}
+body.high-contrast #chat_everyone .ce-muted{color:#facc15 !important}
+
+.cp-sec-label{
+ margin:16px 2px 6px;font-size:12.5px;font-weight:800;
+ color:#7dd3fc;letter-spacing:.2px;display:flex;align-items:center;gap:6px;
 }
-body.high-contrast #chat_everyone .ce-btn.primary,
-body.high-contrast #chat_everyone .ce-msg.mine{
- background:#ffe600 !important;
- color:#000000 !important;
+body.light-mode .cp-sec-label{color:#0369a1}
+body.high-contrast .cp-sec-label{color:#ffe600 !important}
+#inclusive_hub.ia-focus-mode [data-ia-tool]{display:none !important}
+#inclusive_hub.ia-focus-mode [data-ia-tool].ia-focused{display:block !important}
+#inclusive_hub.ia-focus-mode > .notice{display:none}
+
+/* ===== v5.6: شاشة اختيار القسم (أنا أقدر) ===== */
+.cp-backdrop{
+ position:fixed;inset:0;z-index:220;
+ background:radial-gradient(circle at 50% 0%,#162a4a 0%,#070c17 65%);
+ overflow-y:auto;padding:22px 16px 36px;
+ display:none;align-items:flex-start;justify-content:center;
 }
-body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
+.cp-backdrop.open{display:flex;animation:show .22s ease}
+.cp-shell{
+ width:100%;max-width:760px;margin:auto;
+ background:rgba(15,23,42,.92);
+ border:1px solid rgba(53,217,238,.28);
+ border-radius:24px;padding:22px 18px 24px;
+ box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.cp-head{text-align:center;margin-bottom:16px}
+.cp-badge{
+ display:inline-block;padding:4px 12px;border-radius:999px;
+ background:rgba(53,217,238,.14);border:1px solid rgba(53,217,238,.4);
+ color:#7dd3fc;font-size:12px;font-weight:700;margin-bottom:8px;
+}
+.cp-head h2{margin:0 0 6px;font-size:clamp(22px,5vw,28px);font-weight:900;color:#ffffff}
+.cp-head p{margin:0;color:#cbd5e1;font-size:14px;line-height:1.7}
+.cp-name-row{
+ display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+ background:rgba(9,19,33,.8);border:1px solid var(--border);
+ border-radius:16px;padding:11px 13px;margin:14px 0;
+}
+.cp-name-row label{font-size:13px;font-weight:700;color:#e2e8f0;white-space:nowrap}
+.cp-name-row input{
+ flex:1 1 180px;min-width:0;padding:10px 12px;border-radius:11px;
+ border:1px solid rgba(148,163,184,.35);background:#0b1424;color:#ffffff;font:inherit;
+}
+.cp-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0;
+}
+
+.cp-card{
+ width:100%;text-align:right;color:var(--text);
+ background:linear-gradient(155deg,#15233b,#0d1728);
+ border:1px solid rgba(255,255,255,.14);border-radius:18px;
+ padding:14px 14px;min-height:86px;
+ display:flex;align-items:center;gap:12px;
+ transition:transform .14s,border-color .16s,background .16s;
+}
+.cp-card:hover,.cp-card:focus-visible{
+ border-color:#35d9ee;transform:translateY(-2px);background:linear-gradient(155deg,#1a2f50,#101d32);
+}
+.cp-card.active-sec{border:2px solid #35d9ee;box-shadow:0 0 0 3px rgba(53,217,238,.18)}
+.cp-ico{
+ width:48px;height:48px;border-radius:14px;flex-shrink:0;
+ display:grid;place-items:center;font-size:25px;
+ background:rgba(53,217,238,.14);border:1px solid rgba(53,217,238,.28);
+}
+.cp-card strong{display:block;font-size:15.5px;margin-bottom:3px;color:#fff}
+.cp-card small{display:block;font-size:12px;color:#9fb2cb;line-height:1.5}
+.cp-all-btn{
+ width:100%;padding:14px 16px;border-radius:16px;
+ border:1px solid rgba(53,217,238,.5);
+ background:linear-gradient(135deg,#0284c7,#2563eb);
+ color:#ffffff;font-weight:800;font-size:15px;
+ display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;
+}
+.cp-all-btn:hover{filter:brightness(1.08)}
+.cp-foot{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+ margin-top:14px;padding-top:12px;border-top:1px solid var(--border);
+}
+.cp-remember{
+ display:flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1;cursor:pointer;
+}
+.cp-remember input{width:19px;height:19px;accent-color:#35d9ee}
+.cp-close-btn{
+ background:transparent;color:#cbd5e1;border:1px solid var(--border);
+ border-radius:11px;padding:8px 14px;font-size:13px;
+}
+.cp-user-pill{
+ display:none;font-size:11px;color:#7dd3fc;background:rgba(53,217,238,.12);
+ border:1px solid rgba(53,217,238,.32);border-radius:99px;padding:4px 9px;white-space:nowrap;
+}
+
+body.light-mode .cp-backdrop{background:linear-gradient(180deg,#e0f2fe 0%,#f8fafc 65%)}
+body.light-mode .cp-shell{background:#ffffff;border-color:#cbd5e1;box-shadow:0 20px 50px rgba(15,23,42,.15)}
+body.light-mode .cp-head h2{color:#0f172a}
+body.light-mode .cp-head p,body.light-mode .cp-remember,body.light-mode .cp-close-btn{color:#334155}
+body.light-mode .cp-name-row{background:#f1f5f9;border-color:#cbd5e1}
+body.light-mode .cp-name-row label{color:#0f172a}
+body.light-mode .cp-name-row input{background:#ffffff;color:#0f172a;border-color:#94a3b8}
+body.light-mode .cp-card{background:#f8fafc;border-color:#cbd5e1;color:#0f172a}
+body.light-mode .cp-card strong{color:#0f172a}
+body.light-mode .cp-card small{color:#475569}
+body.light-mode .cp-badge{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+
+body.high-contrast .cp-backdrop{background:#000000}
+body.high-contrast .cp-shell,
+body.high-contrast .cp-name-row,
+body.high-contrast .cp-card{background:#000000 !important;border:2px solid #ffe600 !important;box-shadow:none !important}
+body.high-contrast .cp-head h2,body.high-contrast .cp-card strong,body.high-contrast .cp-name-row label{color:#ffffff !important}
+body.high-contrast .cp-head p,body.high-contrast .cp-card small,body.high-contrast .cp-remember{color:#facc15 !important}
+body.high-contrast .cp-all-btn{background:#ffe600 !important;color:#000000 !important;border:2px solid #ffe600 !important}
+body.high-contrast .cp-close-btn{color:#ffe600 !important;border-color:#ffe600 !important}
+
+/* ===== v5.6: شاشة افتتاحية كاملة (16 رمز 3D مضيء + الجملة + صوت مقدمة) ===== */
+.sp-overlay{
+ position:fixed;inset:0;width:100vw;height:100dvh;min-height:100vh;z-index:300;
+ background:radial-gradient(circle at 50% 38%,#1e3f73 0%,#0b1730 52%,#03060d 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:clamp(22px,4vh,38px);padding:20px;text-align:center;overflow:hidden;
+ opacity:1;transition:opacity .55s ease,transform .55s ease;
+}
+.sp-overlay.sp-hide{opacity:0;transform:scale(1.04);pointer-events:none}
+.sp-aura{
+ position:absolute;width:min(88vw,640px);height:min(88vw,640px);border-radius:50%;
+ background:radial-gradient(circle,rgba(56,217,232,.2) 0%,rgba(139,92,246,.14) 38%,transparent 70%);
+ filter:blur(26px);pointer-events:none;
+ animation:spAura 4.5s ease-in-out infinite;
+}
+.sp-glow-stage{
+ position:relative;z-index:2;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:clamp(14px,3.2vw,28px);
+ width:100%;max-width:560px;justify-items:center;align-items:center;
+}
+.sp-ico3d{
+ width:clamp(60px,15.5vw,92px);height:clamp(60px,15.5vw,92px);
+ border-radius:clamp(18px,4.5vw,28px);
+ display:grid;place-items:center;
+ font-size:clamp(30px,7.5vw,44px);
+ transform:perspective(400px) rotateX(10deg);
+ opacity:0;
+ animation:spGlowIn .65s cubic-bezier(.22,.9,.28,1) forwards, spFloat 3.4s ease-in-out infinite;
+ animation-delay:var(--d,0s), calc(var(--d,0s) + .65s);
+ box-shadow:
+  0 0 28px var(--glow,rgba(53,217,238,.6)),
+  0 16px 32px rgba(0,0,0,.55),
+  inset 0 3px 6px rgba(255,255,255,.65),
+  inset 0 -9px 16px rgba(0,0,0,.34);
+}
+.sp-c1{background:linear-gradient(145deg,#a78bfa,#5b21b6);--glow:rgba(167,139,250,.75)}
+.sp-c2{background:linear-gradient(145deg,#38d9e8,#1d4ed8);--glow:rgba(56,217,232,.78)}
+.sp-c3{background:linear-gradient(145deg,#34d399,#047857);--glow:rgba(52,211,153,.75)}
+.sp-c4{background:linear-gradient(145deg,#f472b6,#9d174d);--glow:rgba(244,114,182,.75)}
+.sp-c5{background:linear-gradient(145deg,#60a5fa,#1e40af);--glow:rgba(96,165,250,.78)}
+.sp-c6{background:linear-gradient(145deg,#fbbf24,#b45309);--glow:rgba(251,191,36,.75)}
+.sp-c7{background:linear-gradient(145deg,#2dd4bf,#0f766e);--glow:rgba(45,212,191,.75)}
+.sp-c8{background:linear-gradient(145deg,#fb7185,#be123c);--glow:rgba(251,113,133,.78)}
+.sp-slogan{
+ position:relative;z-index:2;
+ margin:0;max-width:600px;padding:0 12px;
+ font-size:clamp(22px,5.6vw,34px);font-weight:900;line-height:1.65;
+ color:#f8fafc;
+ text-shadow:0 0 26px rgba(56,217,232,.62),0 8px 24px rgba(0,0,0,.65);
+ opacity:0;transform:translateY(14px);
+ animation:spTextIn .85s ease .8s forwards;
+}
+@keyframes spGlowIn{from{opacity:0;transform:perspective(400px) rotateX(16deg) scale(.72) translateY(18px)}to{opacity:1;transform:perspective(400px) rotateX(10deg) scale(1) translateY(0)}}
+@keyframes spFloat{0%,100%{transform:perspective(400px) rotateX(10deg) translateY(0)}50%{transform:perspective(400px) rotateX(10deg) translateY(-9px)}}
+@keyframes spTextIn{to{opacity:1;transform:translateY(0)}}
+@keyframes spAura{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.12);opacity:1}}
+
+body.reduce-motion .sp-ico3d,
+body.reduce-motion .sp-slogan,
+body.reduce-motion .sp-aura{animation:none !important;opacity:1;transform:none}
+body.light-mode .sp-overlay{background:radial-gradient(circle at 50% 38%,#bae6fd 0%,#f0f9ff 58%,#ffffff 100%)}
+body.light-mode .sp-slogan{color:#0f172a;text-shadow:0 0 18px rgba(14,165,233,.3)}
+body.high-contrast .sp-overlay{background:#000000}
+body.high-contrast .sp-aura{display:none}
+body.high-contrast .sp-ico3d{border:2px solid #ffe600 !important}
+body.high-contrast .sp-slogan{color:#ffe600 !important;text-shadow:none}
+/* ===== v5.6: تحديد الاحتياج ثم زر دخول ===== */
+.cp-card{position:relative}
+.cp-card .cp-chk{
+ position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;
+ border:2px solid rgba(148,163,184,.45);display:grid;place-items:center;
+ font-size:13px;font-weight:900;color:transparent;background:rgba(15,23,42,.5);
+ transition:all .15s ease;
+}
+.cp-card.active-sec{
+ border:2px solid #35d9ee !important;
+ background:linear-gradient(155deg,#183459,#0d1e38) !important;
+ box-shadow:0 0 0 3px rgba(53,217,238,.22),0 10px 24px rgba(0,0,0,.35) !important;
+}
+.cp-card.active-sec .cp-chk{
+ background:#35d9ee;border-color:#35d9ee;color:#061322;
+}
+.cp-enter-btn{
+ width:100%;padding:15px 18px;border-radius:16px;border:0;
+ background:linear-gradient(135deg,#06b6d4,#2563eb);
+ color:#ffffff;font-weight:900;font-size:17px;
+ display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
+ box-shadow:0 10px 26px rgba(6,182,212,.32);
+ transition:opacity .15s,transform .12s;
+}
+.cp-enter-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.cp-enter-btn:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cp-all-btn{
+ width:100%;padding:10px 14px;border-radius:13px;margin-top:8px;
+ background:transparent !important;border:1px dashed var(--border) !important;
+ color:var(--muted) !important;font-size:13.5px !important;font-weight:700 !important;
+}
+.cp-all-btn:hover{border-color:#35d9ee !important;color:var(--text) !important}
+.cp-hint{font-size:12.5px;color:#7dd3fc;text-align:center;min-height:18px;margin:8px 0 0}
+body.light-mode .cp-card.active-sec{background:#e0f2fe !important;border-color:#0284c7 !important}
+body.light-mode .cp-card.active-sec .cp-chk{background:#0284c7;border-color:#0284c7;color:#fff}
+body.light-mode .cp-hint{color:#0369a1}
+body.high-contrast .cp-card.active-sec .cp-chk{background:#ffe600 !important;border-color:#ffe600 !important;color:#000 !important}
+body.high-contrast .cp-enter-btn{background:#ffe600 !important;color:#000 !important;border:2px solid #ffe600 !important}
+
+/* ===== v5.6: وسائل الاختيار المتعددة (نطق / صوت / مسح تلقائي / ثبات للمؤشر) ===== */
+.cp-mm-bar{
+ display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+ margin:10px 0 6px;padding:10px;border-radius:16px;
+ background:rgba(9,19,33,.72);border:1px solid var(--border);
+}
+.cp-mm-btn{
+ border:1px solid rgba(148,163,184,.38);background:#122038;color:#e2e8f0;
+ border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;
+ display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.cp-mm-btn.on{
+ background:rgba(53,217,238,.2);border-color:#35d9ee;color:#ffffff;
+ box-shadow:0 0 0 2px rgba(53,217,238,.22);
+}
+.cp-mm-note{
+ font-size:11.5px;color:#94a3b8;text-align:center;line-height:1.55;margin:4px 0 10px;
+}
+.cp-card.cp-scanning{
+ outline:4px solid #facc15 !important;outline-offset:2px;
+ transform:scale(1.02);
+}
+.cp-card .cp-dwell-bar{
+ position:absolute;bottom:0;right:0;height:4px;width:0;
+ background:linear-gradient(90deg,#35d9ee,#60e8b3);
+ border-radius:0 0 16px 16px;pointer-events:none;
+ transition:width 1.8s linear;
+}
+.cp-card.cp-dwelling .cp-dwell-bar{width:100%}
+.cp-enter-btn.cp-scanning{outline:4px solid #facc15 !important;outline-offset:3px}
+body.light-mode .cp-mm-bar{background:#f1f5f9;border-color:#cbd5e1}
+body.light-mode .cp-mm-btn{background:#ffffff;color:#0f172a;border-color:#94a3b8}
+body.light-mode .cp-mm-btn.on{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
+body.light-mode .cp-mm-note{color:#475569}
+body.high-contrast .cp-mm-bar,
+body.high-contrast .cp-mm-btn{background:#000 !important;color:#fff !important;border:2px solid #ffe600 !important}
+body.high-contrast .cp-mm-btn.on{background:#ffe600 !important;color:#000 !important}
+
+/* ===== v5.6: كروت جنب بعض على الموبايل والكمبيوتر ===== */
+#categoryPortal .cp-grid{
+ display:grid !important;
+ grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+ gap:10px !important;
+}
+@media(min-width:700px){
+ #categoryPortal .cp-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:12px !important;
+ }
+}
+#categoryPortal .cp-card{
+ flex-direction:column !important;
+ align-items:center !important;
+ justify-content:center !important;
+ text-align:center !important;
+ padding:14px 10px 12px !important;
+ min-height:118px !important;
+ gap:8px !important;
+}
+#categoryPortal .cp-card .cp-ico{
+ width:46px !important;height:46px !important;font-size:24px !important;
+}
+#categoryPortal .cp-card strong{
+ font-size:13.5px !important;line-height:1.35 !important;margin-bottom:2px !important;
+}
+#categoryPortal .cp-card small{
+ font-size:11px !important;line-height:1.4 !important;
+}
+#categoryPortal .cp-mm-bar{
+ display:grid !important;
+ grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+ gap:7px !important;
+}
+@media(min-width:640px){
+ #categoryPortal .cp-mm-bar{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+ }
+}
+#categoryPortal .cp-mm-btn{
+ justify-content:center !important;
+ padding:8px 8px !important;
+ font-size:12px !important;
+ width:100% !important;
+}
 
 </style>
 </head>
 
 <body>
+<div class="sp-overlay" id="splashShowcase" aria-label="اسندني لأن التواصل حق للجميع، والاختلاف مش عائق.">
+ <div class="sp-aura" aria-hidden="true"></div>
+ <div class="sp-glow-stage" aria-hidden="true">
+  <div class="sp-ico3d sp-c1" style="--d:.05s">🤟</div>
+  <div class="sp-ico3d sp-c2" style="--d:.10s">🦯</div>
+  <div class="sp-ico3d sp-c3" style="--d:.15s">🦻</div>
+  <div class="sp-ico3d sp-c4" style="--d:.20s">♿</div>
+  <div class="sp-ico3d sp-c5" style="--d:.25s">💬</div>
+  <div class="sp-ico3d sp-c6" style="--d:.30s">🗣️</div>
+  <div class="sp-ico3d sp-c7" style="--d:.35s">🗺️</div>
+  <div class="sp-ico3d sp-c8" style="--d:.40s">🆘</div>
+  <div class="sp-ico3d sp-c3" style="--d:.45s">👤</div>
+  <div class="sp-ico3d sp-c6" style="--d:.50s">📅</div>
+  <div class="sp-ico3d sp-c4" style="--d:.55s">🙂</div>
+  <div class="sp-ico3d sp-c1" style="--d:.60s">🔤</div>
+  <div class="sp-ico3d sp-c5" style="--d:.65s">🎛️</div>
+  <div class="sp-ico3d sp-c8" style="--d:.70s">🔔</div>
+  <div class="sp-ico3d sp-c7" style="--d:.75s">🦿</div>
+  <div class="sp-ico3d sp-c2" style="--d:.80s">🤝</div>
+ </div>
+ <p class="sp-slogan">اسندني لأن التواصل حق للجميع، والاختلاف مش عائق.</p>
+</div>
 <a href="#mainContent" class="skip-link">تخطّي للمحتوى الرئيسي</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
  <defs>
@@ -1532,10 +1846,10 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
 <header>
  <div class="logo">
 <div class="logo-icon" style="padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABAIDBQcIBgEA/8QANxAAAgEDAwMDAgUCAwkAAAAAAQIDBAURAAYhBxIxE0FRImEIFDJxgRWRIzNCFhdSYnKCscHR/8QAGgEAAgMBAQAAAAAAAAAAAAAAAwQAAgUBBv/EADARAAEEAQIEBAUDBQAAAAAAAAEAAgMRBCExBRNBURJhgbEGccHR8AcUQhYjMpGh/9oADAMBAAIRAxEAPwDFOvhyde4ycDTiJraSd0vFTOnljPvpccfHjRKRauGoLnpgRnHjSvTOjFgPxpYgPxrtIRkQJj0gxn41ImHTbQ49tSlBIo1ozplk5+NSTxcaHeP51whFa9AkYODr0edOOnONIA5wdUIRQbSlXRUcem4199FxJqwCG9yXHHnHGum21tqS81PqykJRxsPVbOGYe4X7/f21CQx/bWiejvSqj3ltO3TUu64UeWaRrlRgAvDEGwUUA93eQBy304fI8YLMGVh4sglz75Y7dT0GimJiyZchZGLIFrm6Pa+0qmBUNkpnXGBJFLIGP/cG51Gb72pYbft6lrrXHTW94j6ZhLO0lV3EY5YnlR3HPwf21sas2nsy8brqoLnse0rSxQRtFdS0cfryEv3xBVw2UVVYseCG+x1n78Q9osFus+3xaNrx2CX89XU7xN2mSoiiKBJwQSexu4lcnODpf+p8PiL2xRY/LcexBG19K9vmicT+HJcUHJEujelHXWvl1+yz0vqilalQKVkdXI7AWLDIGG8j9R4zg8fA11lZ0n3TS0lRI6UUksTKqwRThmmyMt2nAH0nggkZOcZ0ztPb1TunfFn2zSqzNX1iQgZIC5/UxxyAFBJxzga05U9KbvcbVBctlbgt+57XMmYaiWYRSSgEqT3AFH5B54/nzogycSOQMypPDf5r28vkVkMw8/JHMw2ggHXv021Hr8wsb3Oy3K1yCO5W+opGb9ImjK937Hwf41ESxYzrRW/9o3a1F9vblpoqSaanFVH6cyzdo7mAbjgHKn+NUHUxkSEMqAr9J7RgHHGdP5uEyFkc0Lw+N4NEeWhTXgliPhlFFQ0kemCuD99SEqaEdec6zHBMMclxjxo2FeNCxjnR0A8a6EKQqZpnooLZUQTUcdRUTrG0NQsxH5fBywKjgkjgg+NWD0pul/2jfxuiyzxo5X0mp5RlKiPOSrY5HI4I8effGq2hVnYIv6mIUfueNWjRUdZQUMVXSRNPTqPTkgUchRwGX5/bW7wjAxsoP/eC2AVXz+yXhm/bP5wdRvTXr+ei0PF1tob5akhuPTyaolJ7jHNPC8AYe+WHcCP+nOqC6nXfdu994G/XaiVqdU9CkjoEaSKCMHPb47u4nksRyfHAAE9abvapZFdbktNICC5ZgpOP+JWGDgcZ4PHnXU02xpdt9O6Ldly3FVQ26eKCUTCCHsJlb/Lz3d0ZwQAe1lz5xnAw5OG8O4VKQ0U5xppsn09vuqzcT4rxVsrKBawAkVV77n29lWHTdL3t3qFZ93pt67VVBb60JUGnp27iGUo6pnHdIFkyFGT48DnWzxaLXuna9VbYLjS1W3alAsdLRRmnaEhlbtLxsCoDLypUNyQTqlbVe9vV17p7Ht2ue4zQu9VNUvK0wgT/AFsD+lWYkKAAP1fbU7V2W2VlU1TPSL67fqljZo2b9ypGf51Mz4afnVJzA147CxX3HkvP4X6jR8IcIZcdxY4WbNG9jQr/ABOwvU1dDZI663bpZDebbLvGrkmu8VLNGsFA7FnX9QBCnKkMT2liACTnOsYC31lRRVNXBSzSQUwVp5FXuEQY4HcfueNatr6nYCXj/Yi8WukjNWO6JaiIdk7eD2uD3K+ffIPwdUL1O2TNsTc35SknmktNehlpXdvqIUjujfHBZSRz7gqfOdXj4VJgQBnMLwP9DroOl36rRHxizjc4ZyeUTq2/5DSzelkVt089VWsy+dBSDnUjOPOgJBk6GVsxlfR+dHQHkajozzo2FsagUkClYyyqHHcuPqDDjx7g6t6w1t2ioEaGSkmiwSoqEIYD7sp/9ap6OV3jVC5YAdqgngZPgfHJ1b0LLYtivUz5zHT9qg/6nYdqj+5z+wOt/hTmCGXmDQV9Vl5oaYi1wuypmnrJb9b5PytJYyJEaNJxE8uWK4BHdge4551WcdTVtSQ0LS1LxRnEdMZGZVY8YVc4DZ44Guv6YNJJTTwdxKRSKF/5fH/0652kuVDTbvnuMncClW81O+O6NWEjEd6jkjx4PGkDCySVrW0L7n6lZGLGY55YIttOvfoVYe3o6np9Rz3E3CEVUqKKqKUZh7VOfT4+rIJP1j+xHnsv95lLBTepX2OtjbGQ1PJHMjfGCSpH8jVH3LcC33dNJJVqBQxzxqYw3crDvHc3IGf5HjUr1CraqnaGkVyizFy+OCcfGtzHkgYx9X4WdupSU3AMbMkacttu6kGtumm/qoXfu6I9z7rNyplmjjjQRp34DdwYsWGCccnjn2zqd3V1I2rujonDYa3btad2U1RTsl4nnE3qIqYlJJwUDEkCNRj9LE5Gq5NQI1kQRxOHTsy657eRyvwePP3OgKh072MfcEz9IY5OPvrzGT/fd4nE73offuvT4ETMZoZG0UBQsAkDyO49EFMeToGTRUzZ0FI31HQnLRjCajbnGi438HUcj/30THJ76q0oz2qWhlZHRkK5Ug4YdwOPka6er3U9fYGtslltsbntK1MZcMhH+oDOPkfHOuNjkxo1BKsauyMFb9LEcH9tHbI4NLQdCkZYg6vF0U5ZrzX2mVmiioajvIJFTF3/APgjTldcprjcJqyWOkgklwSlNF6aA4xkLn39/vrpuiNkl3N1ysFkitlouTVMjqKW8BzSyYic/wCJ2fVjjIx7ge2uu2l0PXqJX3Sksu+dt0e40qatYdtusqyOIWbPY2MBSAe3PsOffXHSj+R2SzoQ53iA129lUcMs8NXHO/o1CIwYxSAhHx7HHtpV1ulXc6hZGSlgVMhVhT5+SeTqyZdqVa/hQi3EbLYhncpt/wCfxJ/UC3pE+mT+j0ff5zqKu3RDqPZpNwLc7RBCNvx00tzIqo39BKj/ACiMH6858LnHvorclzWGIGgd9ta/6rtJA8lXTuccnJ+dBzPrU9X0lg6c9AOs9i3BFabrebS1peC5RQZMQmYMRGzjuXIbBxjOsnSyZJ50sHh2o/OqOxn56kfRIlfknQjtzpckmh2bnVXFOsamM4OdPJJpoga9HByNUBpFq0akng+day2dNsfqj0D2Htqk3dDtjcOy6ieqnpqq0S1sNV3zBxMTGp4yFBDcckY8ZyIr/wB9dBtreW59oVVRU7ZvldapamL0JpKOUxmSPIbtYjyMgHH21Y6peSMkaLYXUDrnsDpjuCzV20do7L3Bv2nEv9Wu0Nomt8cE2O1SiEhu8gt3A/3GcCptkfiQbY0aV9s6b7Tm3Gvrsb/PHJ+ZdpWYsxAYDw5XAxwANUbdLzc77e6q8Xiumra+rkM09TOxZ5XPlmJ8k6F9T7agY2qKHyzutJP+KmGTbibdfo5sM2UVTVz2/wBCX02qTj/FH1/S3ke/Bxo6t/GReLiLn/UemWzKk3UxrcPUhlP5qKPPpxv9fPbnhvt41l/1DpJkPzqeBvZdEau7d34k9zbute/KK4WW1xrvBqMztF3g0q02AixjPOQoyWz76o+STOkvJxpln13RuyKyOl876Zzk5OvSCTk6+A1Qo4FL/9k=" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v4.2</span></strong><small>التكنولوجيا للجميع</small></div>
+  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v5.6</span></strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
-  <span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
+  <span class="cp-user-pill" id="headerUserPill" aria-live="polite"></span><button class="icon-btn" type="button" id="openCategoryPortalBtn" aria-label="تغيير القسم أو الفئة">🔀 القسم</button><span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
   <button class="menu-btn" type="button" id="menuOpenBtn" aria-label="فتح القائمة والإعدادات" aria-expanded="false" aria-controls="sideDrawer">☰</button>
  </div>
 </header>
@@ -1545,7 +1859,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
  <div class="drawer-head">
   <div class="logo">
 <div class="logo-icon" style="width:36px;height:36px;padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v4.2</span></small></div>
+   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v5.6</span></small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
  </div>
@@ -1570,6 +1884,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
 
  <div class="drawer-section-label">الإعدادات</div>
  <nav class="drawer-nav" aria-label="قائمة التطبيق">
+  <button class="drawer-link" type="button" id="drawerSwitchSectionBtn">🔀 اختر قسمك أو قدرتك</button>
   <button class="drawer-link" type="button" data-drawer-page="settings">⚙️ الإعدادات والمظهر</button>
  </nav>
 
@@ -2790,14 +3105,15 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
  </div>
 </section>
 
-<!-- اسندني v4.2: وحدات الوصول والتواصل الشامل ومحادثة للجميع -->
+<!-- اسندني v5.6: وحدات الوصول والتواصل الشامل -->
 <section class="page" id="inclusive_hub" aria-label="أنا أقدر - أدوات الوصول الشامل">
  <button class="back" type="button" data-home>→ ارجع للرئيسية</button>
  <div class="panel-title"><h2>💜 أنا أقدر – أدوات لكل القدرات</h2><p>مساحة قابلة للتخصيص للتواصل والتعلم والروتين اليومي والمساندة. اختار الأداة المناسبة.</p></div>
+ <div id="iaFocusBar" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(53,217,238,.12);border:1px solid rgba(53,217,238,.38)"><strong id="iaFocusTitle" style="font-size:14px">وضع الأداة المنفصلة</strong><button class="action secondary" type="button" id="iaShowAllToolsBtn" style="padding:7px 12px;font-size:12.5px">📋 عرض كل الأدوات</button></div>
 
  <div class="notice" role="note">الأدوات هنا مساعدة وليست تشخيصاً أو علاجاً. بعض الوظائف تحتاج أجهزة أو ملحقات خارجية، مثل شاشة برايل أو مفتاح تحكم مخصص.</div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="profile" style="margin-top:14px">
   <h3>👤 ملف الوصول الشخصي</h3>
   <p class="note">اختار الاحتياجات المناسبة؛ يمكنك اختيار أكثر من خيار وتغييرها في أي وقت.</p>
   <div class="ia-check-grid">
@@ -2814,7 +3130,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   <span class="note" id="iaNeedsStatus" aria-live="polite"></span>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="aac" style="margin-top:14px">
   <h3>🗣️ لوحة التواصل بالصور والعبارات (AAC)</h3>
   <p class="note">اضغط على العبارة لعرضها بخط كبير ونطقها. يمكنك كتابة رسالة خاصة أيضاً.</p>
   <div class="ia-phrase-grid" id="iaPhraseGrid">
@@ -2838,7 +3154,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   </div>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="routine" style="margin-top:14px">
   <h3>📅 روتيني اليومي المصوّر</h3>
   <p class="note">أضف خطوات اليوم بالترتيب، وعلّم كل خطوة عند إنجازها. تحفظ القائمة على هذا الجهاز.</p>
   <div class="button-row">
@@ -2849,7 +3165,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   <button class="action secondary" type="button" id="iaResetRoutine">إعادة ضبط إنجاز اليوم</button>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="feelings" style="margin-top:14px">
   <h3>🙂 أقول أنا حاسس بإيه؟</h3>
   <p class="note">اختار شعورك لعرضه أو نطقه للمرافق.</p>
   <div class="ia-phrase-grid">
@@ -2862,7 +3178,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   </div>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="learning" style="margin-top:14px">
   <h3>🔤 تعلم مبسط وبطاقات تفاعلية</h3>
   <p class="note">تدريب قصير على كلمات أساسية. اضغط «اظهر الإجابة» ثم انتقل للبطاقة التالية.</p>
   <div class="ia-learning-card">
@@ -2876,7 +3192,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   </div>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="switch" style="margin-top:14px">
   <h3>🎛️ التحكم بالمفتاح أو لوحة المفاتيح</h3>
   <p class="note">لمن يصعب عليه اللمس الدقيق: فعّل المسح الدوري للتنقل بين عناصر هذه الصفحة، ثم اختر بالمسافة أو Enter. يمكن توصيل مفتاح خارجي متوافق مع الهاتف.</p>
   <div class="button-row">
@@ -2888,7 +3204,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   <p class="note">اختصار: اضغط مفتاح المسافة أو Enter لاختيار العنصر المحدد أثناء المسح. لا يتطلب كاميرا أو تتبع عين.</p>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="sound" style="margin-top:14px">
   <h3>🔔 تنبيه صوتي للمحيط (تجريبي)</h3>
   <p class="note">يقيس مستوى الصوت عبر الميكروفون محلياً وينبه عند ارتفاعه. لا يميز نوع الصوت ولا يغني عن أجهزة الإنذار المعتمدة.</p>
   <div class="button-row">
@@ -2899,7 +3215,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   <div id="iaSoundStatus" class="ia-scan-status" aria-live="polite">الميكروفون غير نشط.</div>
  </div>
 
- <div class="box" style="margin-top:14px">
+ <div class="box" data-ia-tool="rehab" style="margin-top:14px">
   <h3>🦿 سجل التمارين والمتابعة الشخصية</h3>
   <p class="note">سجل النشاط الذي أوصى به أخصائي التأهيل. التطبيق لا يقترح تمارين علاجية من تلقاء نفسه.</p>
   <div class="button-row">
@@ -2928,7 +3244,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
  </div>
  <style>
   #chat_everyone .ce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-  #chat_everyone .ce-card{background:var(--panel,rgba(18,28,48,.92));border:1px solid var(--line,rgba(130,160,200,.22));border-radius:16px;padding:14px;margin:12px 0}
+  #chat_everyone .ce-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin:12px 0}
   #chat_everyone .ce-card h3{margin:0 0 10px}
   #chat_everyone label{display:block;margin:8px 0 5px;font-weight:700}
   #chat_everyone input,#chat_everyone select,#chat_everyone textarea{width:100%;box-sizing:border-box;border-radius:11px;border:1px solid #62718b;background:#0b1424;color:#fff;padding:12px;font:inherit}
@@ -2949,6 +3265,12 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
   #chat_everyone .ce-checks input{width:auto}
   #chat_everyone .ce-hidden{display:none!important}
  </style>
+
+
+ <div class="ce-card" style="border:1px solid #0ea5e9">
+  <h3>🧪 جرّب المحادثة قبل الاستخدام الحقيقي</h3>
+  <p class="ce-muted">محاكي يضم شخصيات افتراضية باحتياجات مختلفة. اكتب رسالة من شخصية وشاهد كيف تتكيف الرسالة مع طريقة استقبال كل شخص.</p>
+ </div>
 
  <div class="ce-card">
   <h3>⚙️ إعداد المحادثة</h3>
@@ -3047,8 +3369,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
  <p class="note" style="margin:0;line-height:1.8"><strong>اسندني</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
  <div class="btn-row" style="margin-top:10px"><button class="action secondary" type="button" id="openTermsBtn">🛡️ عرض نقاط السلامة والشروط</button></div>
 </div>
-<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v4.2 · 2026-12-25 · أدوات الوصول الشامل + محادثة للجميع (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
-
+<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v5.6 · 2026-12-25 · أدوات الوصول والتواصل الشامل (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
 
 </main>
 
@@ -3124,7 +3445,7 @@ body.high-contrast #chat_everyone .ce-msg.mine small{color:#000000 !important}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const APP_VERSION = "v4.2";
+const APP_VERSION = "v5.6";
 const APP_BUILD_DATE = "2026-12-25";
 try { window.ASNIDNI_VERSION = APP_VERSION; } catch (e) {}
 /* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
@@ -4379,6 +4700,7 @@ document.getElementById("speakNearbyBtn").addEventListener("click", () => {
  document.getElementById("nearbyStatus").textContent = summary;
  speak(summary);
 });
+
 
 function resetPlaceForm() {
  document.getElementById("editPlaceId").value = "";
@@ -7468,7 +7790,7 @@ const I18N_MAP = {
 
 function applyUiLang(code) {
  const d = I18N_MAP[code] || I18N_MAP.ar;
- const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v4.2");
+ const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v5.6");
  document.documentElement.dir = d.dir;
  document.documentElement.lang = d.lang;
  document.title = d.title;
@@ -8812,7 +9134,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v4.2) ======
+// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v5.6) ======
 (function () {
  window.labClip = null;
  let lastStudioSample = null;
@@ -8891,7 +9213,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    durationMs: item.durationMs || item.samples[item.samples.length - 1].t || 1500,
    startedAt: performance.now()
   };
-  if (typeof openPage === "function") openPage("avatar_lab");
+  if (typeof showPage === "function") openPage("avatar_lab");
   if (typeof setLabStatus === "function") {
    setLabStatus("▶️ تشغيل الإشارة المسجّلة: «" + (item.word || "إشارة") + "» (" + item.samples.length + " عينة)");
   }
@@ -8933,7 +9255,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v4.2) ======
+// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v5.6) ======
 (function () {
  document.getElementById("drawerShareBtn")?.addEventListener("click", async () => {
   const shareUrl = window.location.href.split("?")[0].split("#")[0];
@@ -8966,7 +9288,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    modal.classList.add("open");
    modal.setAttribute("aria-hidden", "false");
   } else {
-   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v4.2") + " — التكنولوجيا للجميع.", "success");
+   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v5.6") + " — التكنولوجيا للجميع.", "success");
   }
  });
 
@@ -8987,13 +9309,13 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   try { sessionStorage.clear(); } catch (err) {}
   try { localStorage.removeItem("noorly_simple_mode"); } catch (err) {}
   if (typeof closeDrawer === "function") closeDrawer();
-  if (typeof openPage === "function") openPage("home");
+  if (typeof showPage === "function") openPage("home");
   showToast("اتمسحت الجلسة ورجعناك للرئيسية.", "success");
  });
 })();
 
 
-// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v4.2 ======
+// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v5.6 ======
 (function () {
  const EN_EXACT = {
   "اسندني — التكنولوجيا للجميع": "Asnidni — Tech for Everyone",
@@ -9229,7 +9551,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   const isEn = code === "en";
   if (typeof prevApply === "function") prevApply(code);
   walkAndTranslate(isEn);
-  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v4.2");
+  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v5.6");
   const brandStrong = document.querySelector("header .logo strong");
   if (brandStrong) {
    brandStrong.innerHTML = (isEn ? "Asnidni" : "اسندني") + ' <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin:0 4px">' + ver + '</span>';
@@ -9252,7 +9574,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v4.2) ======
+// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v5.6) ======
 (function () {
  const labSec = document.getElementById("avatar_lab");
  const studioSec = document.getElementById("sign_studio");
@@ -9300,7 +9622,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   btn.addEventListener("click", (e) => {
    e.preventDefault();
    e.stopPropagation();
-   if (typeof openPage === "function") openPage("avatar_lab");
+   if (typeof showPage === "function") openPage("avatar_lab");
    setLabTab("studio");
   }, true);
  });
@@ -9314,7 +9636,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v4.2 ======
+// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v5.6 ======
 (function () {
  const KEY_STORE = "asnidni_gemini_tts_key";
  const keyInput = document.getElementById("googleTtsKeyInput");
@@ -9414,7 +9736,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 
-// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v4.2 ======
+// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v5.6 ======
 (function () {
  const video = document.getElementById("lwVideo");
  const canvas = document.getElementById("lwOverlay");
@@ -9858,7 +10180,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-/* ===== اسندني v4.2: وظائف أدوات الوصول الشامل ===== */
+/* ===== اسندني 4.0: وظائف أدوات الوصول الشامل ===== */
 (function initInclusiveTools(){
  const $ = id => document.getElementById(id);
  const safeRead = (key, fallback) => { try { const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; } catch(e){ return fallback; } };
@@ -9866,7 +10188,8 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  function say(text){
   const msg=String(text||"").trim(); if(!msg) return;
   $("iaBigMessage").textContent=msg;
-  if(typeof window.speak==="function"){window.speak(msg);}else if("speechSynthesis" in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang="ar-EG";u.rate=(typeof window.noorlySpeechRate==="number"?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);}catch(e){}}
+  if(typeof window.speak==="function"){ try{window.speak(msg);return;}catch(e){} }
+  if("speechSynthesis" in window){ try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(msg);u.lang="ar-EG";u.rate=(typeof window.noorlySpeechRate==="number"?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);}catch(e){} }
  }
  // ملف الوصول الشخصي
  const needs=safeRead("asnidni_access_needs",[]);
@@ -9956,7 +10279,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     const rms=Math.sqrt(sum/data.length),level=Math.min(100,Math.round(rms*260));
     $("iaSoundBar").style.width=level+"%";
     $("iaSoundStatus").textContent="مستوى الصوت التقريبي: "+level+"% — لا يحدد نوع الصوت.";
-    if(level>55 && Date.now()-lastAlert>5000){lastAlert=Date.now();if(typeof window.speak==="function"){window.speak("تنبيه: مستوى الصوت مرتفع");}else if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("تنبيه: مستوى الصوت مرتفع");u.lang="ar-EG";u.rate=(typeof window.noorlySpeechRate==="number"?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);}}
+    if(level>55 && Date.now()-lastAlert>5000){lastAlert=Date.now();if(typeof window.speak==="function"){try{window.speak("تنبيه: مستوى الصوت مرتفع");}catch(e){}}else if("speechSynthesis" in window){speechSynthesis.cancel();const _u=new SpeechSynthesisUtterance("تنبيه: مستوى الصوت مرتفع");_u.lang="ar-EG";_u.rate=(typeof window.noorlySpeechRate==="number"?window.noorlySpeechRate:0.95);speechSynthesis.speak(_u);}}
     raf=requestAnimationFrame(tick);
    };tick();
   }catch(err){$("iaSoundStatus").textContent="لم يتم تشغيل الميكروفون. راجع إذن الكاميرا والميكروفون واتصال HTTPS.";}
@@ -9969,7 +10292,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* اسندني v4.2 — محادثة للجميع (مدمجة مع كل إصلاحات v4.1/v4.2) */
+/* اسندني v5.6 — محادثة للجميع */
 (function(){
  'use strict';
  const $ = id => document.getElementById(id);
@@ -9992,10 +10315,8 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   try{localStorage.setItem(profileKey,JSON.stringify(p));setStatus('تم حفظ إعدادات الوصول على هذا الجهاز فقط.');}catch(e){setStatus('تعذر حفظ الإعدادات في هذا المتصفح.');}
  }
  function speak(text){
-  const msg=String(text||'').trim();if(!msg)return;
-  if(typeof window.speak==='function'){window.speak(msg);return;}
   if(!('speechSynthesis' in window)){setStatus('النطق الصوتي غير مدعوم في هذا المتصفح.');return;}
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang='ar-EG';u.rate=(typeof window.noorlySpeechRate==='number'?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);
+  if(typeof window.speak==='function'){try{window.speak(String(text||''));return;}catch(e){}}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text||''));u.lang='ar-EG';u.rate=(typeof window.noorlySpeechRate==='number'?window.noorlySpeechRate:0.95);speechSynthesis.speak(u);
  }
  function renderMessage(m,mine){
   lastMessage=m;
@@ -10126,5 +10447,564 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 </script>
 
+<!-- ===== v5.6: شاشة التصنيف واختيار القسم (أنا أقدر) ===== -->
+<div class="cp-backdrop" id="categoryPortal" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+ <div class="cp-shell">
+  <div class="cp-head">
+   <span class="cp-badge">✨ خطوة واحدة للبدء</span>
+   <h2 id="cpTitle">حدّد احتياجاتك</h2>
+   <p>اختار الحاجة اللي تناسبك، وبعدين دوس «دخول» وهنفتح لك القسم اللي اخترته بس.</p>
+  </div>
+
+  <div class="cp-name-row">
+   <label for="cpUserName">اسمك (اختياري):</label>
+   <input type="text" id="cpUserName" maxlength="32" placeholder="مثلاً: أحمد أو سارة" autocomplete="given-name">
+  </div>
+
+  <div class="cp-mm-bar" role="group" aria-label="وسائل الاختيار والمساعدة">
+   <button class="cp-mm-btn on" type="button" id="cpSpeakToggle" aria-pressed="true">🔊 نطق الكروت</button>
+   <button class="cp-mm-btn" type="button" id="cpVoiceBtn">🎙️ اختر بصوتك</button>
+   <button class="cp-mm-btn" type="button" id="cpScanBtn" aria-pressed="false">🔄 مسح تلقائي</button>
+   <button class="cp-mm-btn" type="button" id="cpDwellBtn" aria-pressed="false">👁️ تحديد بالثبات</button>
+  </div>
+  <p class="cp-mm-note" id="cpMmStatus" aria-live="polite">المس أي كارت لسماع اسمه، وبعدين دوس «دخول» أو اضغطه مرة ثانية. («تحديد بالثبات» متوافق مع مؤشرات العين والرأس الخارجية.)</p>
+
+  <div class="cp-grid" role="list">
+   <button class="cp-card" type="button" data-cp-target="sign_hub" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🤟</span>
+    <span><strong>مساعد لغة الإشارة</strong><small>ترجمة الإشارة، عبارات مصوّرة، استوديو 3D ومحادثة حية.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="blind_hub" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🦯</span>
+    <span><strong>مساعد البصر والتنقل</strong><small>قارئ شاشة، مشي حي بالكاميرا، خريطة صوتية وGPS.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="hearing" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🦻</span>
+    <span><strong>السمع والكلام</strong><small>تحويل الكلام لنص، تنبيهات بصرية وعبارات سريعة.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="mobility" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">♿</span>
+    <span><strong>ذوو الهمم الحركية</strong><small>أزرار كبيرة، اختصارات وتحكم مبسّط وسريع.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="chat_everyone" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">💬</span>
+    <span><strong>محادثة للجميع</strong><small>تواصل فردي وجماعي + محاكي الشخصيات السبع.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="help" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🆘</span>
+    <span><strong>طوارئ ومساعدة</strong><small>نداء سريع، جهات الطوارئ وإرسال موقعك فوراً.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="profile" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">👤</span>
+    <span><strong>ملف الوصول الشخصي</strong><small>حدّد احتياجاتك (سمع، بصر، كلام، حركة، تعلم، ذاكرة).</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="aac" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🗣️</span>
+    <span><strong>التواصل بالصور والعبارات (AAC)</strong><small>لوحة عبارات كبيرة تنطق فوراً + كتابة رسالتك.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="routine" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">📅</span>
+    <span><strong>روتيني اليومي المصوّر</strong><small>خطوات اليوم بالترتيب وعلامة إنجاز لكل مهمة.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="feelings" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🙂</span>
+    <span><strong>أقول أنا حاسس بإيه؟</strong><small>بطاقات مشاعر واضحة للعرض والنطق للمرافق.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="learning" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🔤</span>
+    <span><strong>تعلّم مبسّط وبطاقات تفاعلية</strong><small>تدريب قصير ببطاقات السؤال والإجابة.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="switch" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🎛️</span>
+    <span><strong>التحكم بالمفتاح ولوحة المفاتيح</strong><small>مسح دوري واختيار بالمسافة أو Enter.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="sound" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🔔</span>
+    <span><strong>تنبيه صوتي للمحيط (تجريبي)</strong><small>قياس مستوى الصوت وتنبيه عند ارتفاعه.</small></span>
+   </button>
+   <button class="cp-card" type="button" data-cp-target="inclusive_hub" data-cp-tool="rehab" role="listitem">
+    <span class="cp-chk" aria-hidden="true">✓</span>
+    <span class="cp-dwell-bar" aria-hidden="true"></span>
+    <span class="cp-ico" aria-hidden="true">🦿</span>
+    <span><strong>سجل التمارين والمتابعة الشخصية</strong><small>تسجيل ومتابعة أنشطة أخصائي التأهيل.</small></span>
+   </button>
+  </div>
+
+  <div class="cp-hint" id="cpSelectionHint" aria-live="polite">اختر احتياجاً واحداً على الأقل للمتابعة.</div>
+  <button class="cp-enter-btn" type="button" id="cpEnterBtn" disabled>دخول ←</button>
+  <button class="cp-all-btn" type="button" id="cpOpenAllBtn">أو افتح كل الأقسام (الشاشة الرئيسية)</button>
+
+  <div class="cp-foot">
+   <label class="cp-remember"><input type="checkbox" id="cpRemember" checked> افتكر اختياري وافتحه مباشرة المرة الجاية</label>
+   <button class="cp-close-btn" type="button" id="cpCloseBtn">إغلاق مؤقت</button>
+  </div>
+ </div>
+</div>
+
+<script>
+/* ===== v5.6: شاشة حدّد احتياجاتك — نطق + صوت + مسح تلقائي + ثبات ===== */
+(function(){
+ 'use strict';
+ const KEY_SEC = 'asnidni_selected_section';
+ const KEY_TOOL = 'asnidni_selected_tool';
+ const KEY_NAME = 'asnidni_user_name';
+ const KEY_AUTO = 'asnidni_auto_open';
+ const LABELS = {
+  sign_hub: 'مساعد لغة الإشارة',
+  blind_hub: 'مساعد البصر والتنقل',
+  hearing: 'السمع والكلام',
+  mobility: 'ذوو الهمم الحركية',
+  chat_everyone: 'محادثة للجميع',
+  inclusive_hub: 'كل الأدوات',
+  help: 'طوارئ ومساعدة',
+  home: 'كل الأقسام'
+ };
+ const TOOL_LABELS = {
+  profile: 'ملف الوصول الشخصي',
+  aac: 'لوحة التواصل بالصور والعبارات (AAC)',
+  routine: 'روتيني اليومي المصوّر',
+  feelings: 'أقول أنا حاسس بإيه؟',
+  learning: 'تعلّم مبسّط وبطاقات تفاعلية',
+  switch: 'التحكم بالمفتاح أو لوحة المفاتيح',
+  sound: 'تنبيه صوتي للمحيط (تجريبي)',
+  rehab: 'سجل التمارين والمتابعة الشخصية'
+ };
+ const VOICE_MATCH = [
+  { k: ['إشارة', 'اشارة', 'صم', 'بكم', 'sign'], t: 'sign_hub', tl: 'all' },
+  { k: ['بصر', 'كفيف', 'مشي', 'كاميرا', 'عمى', 'blind'], t: 'blind_hub', tl: 'all' },
+  { k: ['سمع', 'كلام', 'hearing'], t: 'hearing', tl: 'all' },
+  { k: ['حرك', 'كرسي', 'إيد', 'يد', 'mobility'], t: 'mobility', tl: 'all' },
+  { k: ['محادث', 'دردش', 'شات', 'chat'], t: 'chat_everyone', tl: 'all' },
+  { k: ['طوار', 'نجد', 'مساعد', 'sos', 'help'], t: 'help', tl: 'all' },
+  { k: ['ملف', 'وصول', 'profile'], t: 'inclusive_hub', tl: 'profile' },
+  { k: ['صور', 'عبارات', 'aac'], t: 'inclusive_hub', tl: 'aac' },
+  { k: ['روتين', 'يومي', 'مهام', 'routine'], t: 'inclusive_hub', tl: 'routine' },
+  { k: ['مشاعر', 'حاسس', 'شعور', 'feeling'], t: 'inclusive_hub', tl: 'feelings' },
+  { k: ['تعلم', 'تعلّم', 'بطاق', 'learn'], t: 'inclusive_hub', tl: 'learning' },
+  { k: ['مفتاح', 'كيبورد', 'switch'], t: 'inclusive_hub', tl: 'switch' },
+  { k: ['تنبيه', 'صوت المحيط', 'sound'], t: 'inclusive_hub', tl: 'sound' },
+  { k: ['تمارين', 'تأهيل', 'متابع', 'rehab'], t: 'inclusive_hub', tl: 'rehab' },
+  { k: ['الكل', 'كل الأقسام', 'الرئيسية', 'all'], t: 'home', tl: 'all' }
+ ];
+
+ const portal = document.getElementById('categoryPortal');
+ if (!portal) return;
+ const nameInput = document.getElementById('cpUserName');
+ const rememberChk = document.getElementById('cpRemember');
+ const userPill = document.getElementById('headerUserPill');
+ const enterBtn = document.getElementById('cpEnterBtn');
+ const hintEl = document.getElementById('cpSelectionHint');
+ const openAllBtn = document.getElementById('cpOpenAllBtn');
+ const mmStatus = document.getElementById('cpMmStatus');
+ const speakToggle = document.getElementById('cpSpeakToggle');
+ const voiceBtn = document.getElementById('cpVoiceBtn');
+ const scanBtn = document.getElementById('cpScanBtn');
+ const dwellBtn = document.getElementById('cpDwellBtn');
+ const ihSection = document.getElementById('inclusive_hub');
+ const ihFocusBar = document.getElementById('iaFocusBar');
+ const ihFocusTitle = document.getElementById('iaFocusTitle');
+
+ let pendingTarget = '';
+ let pendingTool = 'all';
+ let speakOn = true;
+ let scanTimer = null;
+ let scanIdx = -1;
+ let dwellOn = false;
+ let dwellTimer = null;
+ let dwellEl = null;
+
+ function safeGet(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
+ function safeSet(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
+
+ function speakMsg(txt){
+  if (!speakOn || !txt) return;
+  try {
+   if (typeof window.speak === 'function') { window.speak(txt); return; }
+   if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ar-EG';
+    u.rate = (typeof window.noorlySpeechRate === 'number' ? window.noorlySpeechRate : 0.95);
+    speechSynthesis.speak(u);
+   }
+  } catch(e) {}
+ }
+
+ function getLabel(target, tool){
+  return (target === 'inclusive_hub' && tool && tool !== 'all' && TOOL_LABELS[tool])
+   ? TOOL_LABELS[tool]
+   : (LABELS[target] || target);
+ }
+
+ function applyInclusiveTool(tool){
+  if (!ihSection) return;
+  const boxes = ihSection.querySelectorAll('[data-ia-tool]');
+  if (tool && tool !== 'all' && TOOL_LABELS[tool]) {
+   ihSection.classList.add('ia-focus-mode');
+   boxes.forEach(b => b.classList.toggle('ia-focused', b.dataset.iaTool === tool));
+   if (ihFocusBar) ihFocusBar.style.display = 'flex';
+   if (ihFocusTitle) ihFocusTitle.textContent = 'أداة منفصلة: ' + TOOL_LABELS[tool];
+  } else {
+   ihSection.classList.remove('ia-focus-mode');
+   boxes.forEach(b => b.classList.remove('ia-focused'));
+   if (ihFocusBar) ihFocusBar.style.display = 'none';
+  }
+ }
+
+ document.getElementById('iaShowAllToolsBtn')?.addEventListener('click', () => {
+  safeSet(KEY_TOOL, 'all');
+  applyInclusiveTool('all');
+ });
+
+ function refreshHeaderPill(){
+  const nm = (safeGet(KEY_NAME) || '').trim();
+  if (userPill) {
+   if (nm) {
+    userPill.textContent = 'أهلاً ' + nm;
+    userPill.style.display = 'inline-block';
+   } else {
+    userPill.style.display = 'none';
+   }
+  }
+ }
+
+ function updateSelectionUI(){
+  portal.querySelectorAll('[data-cp-target]').forEach(btn => {
+   const t = btn.dataset.cpTarget;
+   const tl = btn.dataset.cpTool || 'all';
+   const active = (t === pendingTarget && tl === pendingTool);
+   btn.classList.toggle('active-sec', active);
+   btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  if (pendingTarget) {
+   enterBtn.disabled = false;
+   enterBtn.textContent = 'دخول إلى: ' + getLabel(pendingTarget, pendingTool) + ' ←';
+   if (hintEl) hintEl.textContent = 'تم اختيار: ' + getLabel(pendingTarget, pendingTool);
+  } else {
+   enterBtn.disabled = true;
+   enterBtn.textContent = 'دخول ←';
+   if (hintEl) hintEl.textContent = 'اختر احتياجاً واحداً للمتابعة.';
+  }
+ }
+
+ function stopScan(){
+  if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+  portal.querySelectorAll('.cp-scanning').forEach(el => el.classList.remove('cp-scanning'));
+  scanIdx = -1;
+  if (scanBtn) { scanBtn.classList.remove('on'); scanBtn.setAttribute('aria-pressed', 'false'); scanBtn.textContent = '🔄 مسح تلقائي'; }
+ }
+
+ function startScan(){
+  stopScan();
+  const items = [...portal.querySelectorAll('[data-cp-target]'), enterBtn].filter(Boolean);
+  if (!items.length) return;
+  if (scanBtn) { scanBtn.classList.add('on'); scanBtn.setAttribute('aria-pressed', 'true'); scanBtn.textContent = '⏹️ إيقاف المسح'; }
+  if (mmStatus) mmStatus.textContent = 'المسح التلقائي شغّال: اضغط المسافة أو Enter لاختيار الكارت المضيء.';
+  const step = () => {
+   items.forEach(el => el.classList.remove('cp-scanning'));
+   scanIdx = (scanIdx + 1) % items.length;
+   const cur = items[scanIdx];
+   cur.classList.add('cp-scanning');
+   cur.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+   if (cur === enterBtn) {
+    speakMsg(enterBtn.disabled ? 'زر الدخول غير مفعّل بعد' : enterBtn.textContent);
+   } else {
+    speakMsg(getLabel(cur.dataset.cpTarget, cur.dataset.cpTool || 'all'));
+   }
+  };
+  step();
+  scanTimer = setInterval(step, 2400);
+ }
+
+ function clearDwell(){
+  if (dwellTimer) { clearTimeout(dwellTimer); dwellTimer = null; }
+  if (dwellEl) { dwellEl.classList.remove('cp-dwelling'); dwellEl = null; }
+ }
+
+ function enterSelected(target, tool){
+  if (!target) {
+   if (hintEl) hintEl.textContent = 'من فضلك اختار احتياجك الأول وبعدين دوس دخول.';
+   speakMsg('من فضلك اختار احتياجك الأول وبعدين دوس دخول.');
+   return;
+  }
+  stopScan();
+  clearDwell();
+  const nm = nameInput.value.trim();
+  safeSet(KEY_NAME, nm);
+  safeSet(KEY_SEC, target);
+  safeSet(KEY_TOOL, tool || 'all');
+  safeSet(KEY_AUTO, rememberChk.checked ? '1' : '0');
+  refreshHeaderPill();
+  closePortal();
+  if (target === 'inclusive_hub') applyInclusiveTool(tool || 'all');
+  else applyInclusiveTool('all');
+  if (typeof openPage === 'function') openPage(target);
+  const label = getLabel(target, tool);
+  const greet = nm ? ('أهلاً بيك يا ' + nm + '! ') : '';
+  if (typeof showToast === 'function') showToast(greet + 'فتحنالك: ' + label, 'success');
+  speakMsg(greet + 'تم فتح قسم ' + label);
+ }
+
+ function selectCard(btn, allowSecondTapEnter){
+  const t = btn.dataset.cpTarget;
+  const tl = btn.dataset.cpTool || 'all';
+  const same = (pendingTarget === t && pendingTool === tl);
+  if (same && allowSecondTapEnter) {
+   enterSelected(t, tl);
+   return;
+  }
+  pendingTarget = t;
+  pendingTool = tl;
+  updateSelectionUI();
+  const desc = btn.querySelector('small')?.textContent || '';
+  speakMsg('كارت ' + getLabel(t, tl) + '. ' + desc + ' اضغط دخول أو اضغط الكارت مرة ثانية للدخول.');
+ }
+
+ function openPortal(){
+  if (typeof closeDrawer === 'function') closeDrawer();
+  nameInput.value = safeGet(KEY_NAME) || '';
+  rememberChk.checked = safeGet(KEY_AUTO) !== '0';
+  const cur = safeGet(KEY_SEC) || '';
+  if (cur && cur !== 'home') {
+   pendingTarget = cur;
+   pendingTool = safeGet(KEY_TOOL) || 'all';
+  } else {
+   pendingTarget = '';
+   pendingTool = 'all';
+  }
+  updateSelectionUI();
+  portal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  speakMsg('شاشة حدّد احتياجاتك. اختار الكارت المناسب ودوس دخول.');
+ }
+
+ function closePortal(){
+  stopScan();
+  clearDwell();
+  portal.classList.remove('open');
+  document.body.style.overflow = '';
+ }
+
+ // Card click + focus speak + optional dwell-to-select (for external eye/head pointers)
+ portal.querySelectorAll('[data-cp-target]').forEach(btn => {
+  btn.addEventListener('click', () => selectCard(btn, true));
+  btn.addEventListener('pointerenter', () => {
+   if (!dwellOn) return;
+   clearDwell();
+   dwellEl = btn;
+   btn.classList.add('cp-dwelling');
+   dwellTimer = setTimeout(() => {
+    btn.classList.remove('cp-dwelling');
+    selectCard(btn, false);
+   }, 1800);
+  });
+  btn.addEventListener('pointerleave', () => {
+   if (dwellEl === btn) clearDwell();
+  });
+ });
+
+ // Multi-modal toolbar handlers
+ speakToggle?.addEventListener('click', () => {
+  speakOn = !speakOn;
+  speakToggle.classList.toggle('on', speakOn);
+  speakToggle.setAttribute('aria-pressed', speakOn ? 'true' : 'false');
+  speakToggle.textContent = speakOn ? '🔊 نطق الكروت' : '🔇 النطق متوقف';
+  if (mmStatus) mmStatus.textContent = speakOn ? 'نطق الكروت مفعّل.' : 'تم إيقاف نطق الكروت.';
+ });
+
+ scanBtn?.addEventListener('click', () => {
+  if (scanTimer) stopScan(); else startScan();
+ });
+
+ dwellBtn?.addEventListener('click', () => {
+  dwellOn = !dwellOn;
+  clearDwell();
+  dwellBtn.classList.toggle('on', dwellOn);
+  dwellBtn.setAttribute('aria-pressed', dwellOn ? 'true' : 'false');
+  if (mmStatus) {
+   mmStatus.textContent = dwellOn
+    ? 'تحديد بالثبات مفعّل: اثبت بالمؤشر (أو مؤشر العين/الرأس الخارجي) 1.8 ثانية على أي كارت لاختياره.'
+    : 'تم إيقاف التحديد بالثبات.';
+  }
+ });
+
+ voiceBtn?.addEventListener('click', () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+   if (mmStatus) mmStatus.textContent = 'الاختيار بالصوت غير مدعوم في هذا المتصفح. جرّب Chrome.';
+   return;
+  }
+  try {
+   const rec = new SR();
+   rec.lang = 'ar-EG';
+   rec.interimResults = false;
+   if (mmStatus) mmStatus.textContent = '🎙️ اسمعك الآن... قول اسم القسم (مثل: لغة الإشارة، البصر، السمع، طوارئ، دخول).';
+   rec.onresult = (ev) => {
+    const said = (ev.results?.[0]?.[0]?.transcript || '').trim();
+    if (!said) return;
+    if (said.includes('دخول') || said.includes('افتح')) {
+     if (pendingTarget) { enterSelected(pendingTarget, pendingTool); return; }
+    }
+    const found = VOICE_MATCH.find(m => m.k.some(w => said.includes(w)));
+    if (found) {
+     if (found.t === 'home') {
+      enterSelected('home', 'all');
+     } else {
+      pendingTarget = found.t;
+      pendingTool = found.tl;
+      updateSelectionUI();
+      speakMsg('تم اختيار ' + getLabel(found.t, found.tl) + '. قول دخول أو اضغط زر دخول.');
+      if (mmStatus) mmStatus.textContent = 'سمعت «' + said + '» — تم اختيار: ' + getLabel(found.t, found.tl);
+     }
+    } else {
+     if (mmStatus) mmStatus.textContent = 'سمعت «' + said + '» ومش لاقي قسم مطابق. جرّب كلمة أقصر.';
+     speakMsg('مش لاقي قسم مطابق. قول اسم القسم تاني.');
+    }
+   };
+   rec.onerror = () => {
+    if (mmStatus) mmStatus.textContent = 'تعذر التعرف على الصوت. تأكد من إذن الميكروفون.';
+   };
+   rec.start();
+  } catch(e) {
+   if (mmStatus) mmStatus.textContent = 'تعذر تشغيل الميكروفون.';
+  }
+ });
+
+ // Keyboard Space/Enter selects the currently auto-scanned item
+ portal.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closePortal(); return; }
+  if (scanTimer && (e.key === ' ' || e.key === 'Enter')) {
+   e.preventDefault();
+   const cur = portal.querySelector('.cp-scanning');
+   if (cur) {
+    if (cur === enterBtn) enterSelected(pendingTarget, pendingTool);
+    else selectCard(cur, true);
+   }
+  }
+ });
+
+ enterBtn?.addEventListener('click', () => enterSelected(pendingTarget, pendingTool));
+ openAllBtn?.addEventListener('click', () => enterSelected('home', 'all'));
+
+ document.getElementById('openCategoryPortalBtn')?.addEventListener('click', openPortal);
+ document.getElementById('drawerSwitchSectionBtn')?.addEventListener('click', openPortal);
+ document.getElementById('cpCloseBtn')?.addEventListener('click', closePortal);
+
+ window.openCategoryPortal = openPortal;
+ window.applyInclusiveTool = applyInclusiveTool;
+
+ refreshHeaderPill();
+ const savedSec = safeGet(KEY_SEC);
+ const savedTool = safeGet(KEY_TOOL) || 'all';
+ const autoOpen = safeGet(KEY_AUTO) !== '0';
+ function afterSplash(){
+  if (!savedSec || !autoOpen) {
+   openPortal();
+  } else if (savedSec && savedSec !== 'home' && document.getElementById(savedSec)) {
+   if (savedSec === 'inclusive_hub') applyInclusiveTool(savedTool);
+   if (typeof openPage === 'function') openPage(savedSec);
+  }
+ }
+ if (document.getElementById('splashShowcase')) {
+  window.addEventListener('asnidni:splash-done', afterSplash, { once: true });
+ } else {
+  setTimeout(afterSplash, 120);
+ }
+})();
+</script>
+
+
+<script>
+/* ===== v5.6: مؤقّت شاشة العرض الافتتاحية (8 ثوانٍ + نغمة ترحيب Web Audio) ===== */
+(function(){
+ 'use strict';
+ const el = document.getElementById('splashShowcase');
+ if (!el) return;
+ let closed = false;
+ let soundPlayed = false;
+
+ function playIntroChime(){
+  if (soundPlayed || closed) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+   const ctx = new AC();
+   if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+   }
+   const now = ctx.currentTime + 0.04;
+   // Warm ascending Cmaj9 arpeggio + gentle pad chord
+   const notes = [
+    { f: 261.63, t: 0.00, d: 2.8, v: 0.08, type: 'sine' },     // C4
+    { f: 329.63, t: 0.22, d: 2.6, v: 0.08, type: 'sine' },     // E4
+    { f: 392.00, t: 0.44, d: 2.4, v: 0.08, type: 'triangle' }, // G4
+    { f: 493.88, t: 0.68, d: 2.6, v: 0.07, type: 'sine' },     // B4
+    { f: 523.25, t: 0.96, d: 3.1, v: 0.09, type: 'sine' },     // C5
+    { f: 587.33, t: 1.24, d: 3.0, v: 0.06, type: 'sine' },     // D5
+    { f: 659.25, t: 1.56, d: 3.2, v: 0.06, type: 'triangle' }  // E5
+   ];
+   const master = ctx.createGain();
+   master.gain.setValueAtTime(0.9, now);
+   master.connect(ctx.destination);
+   notes.forEach(n => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = n.type;
+    osc.frequency.setValueAtTime(n.f, now + n.t);
+    g.gain.setValueAtTime(0.0001, now + n.t);
+    g.gain.exponentialRampToValueAtTime(n.v, now + n.t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+    osc.connect(g);
+    g.connect(master);
+    osc.start(now + n.t);
+    osc.stop(now + n.t + n.d + 0.05);
+   });
+   soundPlayed = true;
+   setTimeout(() => { try { ctx.close(); } catch(e) {} }, 5500);
+  } catch(e) {}
+ }
+
+ // Try autoplay immediately; if browser blocks autoplay, play smoothly on first touch
+ playIntroChime();
+ const unlock = () => { if (!soundPlayed) playIntroChime(); };
+ window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+ window.addEventListener('touchstart', unlock, { once: true, passive: true });
+
+ function finish(){
+  if (closed) return;
+  closed = true;
+  el.classList.add('sp-hide');
+  try { window.dispatchEvent(new Event('asnidni:splash-done')); } catch(e) {}
+  setTimeout(() => { try { el.remove(); } catch(e) {} }, 580);
+ }
+ setTimeout(finish, 8000);
+})();
+</script>
 </body>
 </html>
