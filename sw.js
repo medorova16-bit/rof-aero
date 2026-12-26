@@ -1,6 +1,6 @@
-```javascript
+
 /* اسندني (Asnidni) — Service Worker للعمل بدون إنترنت على استضافة HTTPS */
-const CACHE_NAME = "asnidni-accessibility-v9.1";
+const CACHE_NAME = "asnidni-accessibility-v9.5";
 const ASSETS = [
   "./",
   "./index.html",
