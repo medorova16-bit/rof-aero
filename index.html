@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.openstreetmap.org; media-src 'self' blob: data: mediastream:; connect-src 'self' https://generativelanguage.googleapis.com https://cdn.jsdelivr.net https://storage.googleapis.com https://nominatim.openstreetmap.org https://overpass-api.de https://*.openstreetmap.org https://*.peerjs.com wss://*.peerjs.com https://*.workers.dev; worker-src 'self' blob:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.openstreetmap.org; media-src 'self' blob: data: mediastream:; connect-src 'self' https://generativelanguage.googleapis.com https://cdn.jsdelivr.net https://storage.googleapis.com https://nominatim.openstreetmap.org https://overpass-api.de https://*.openstreetmap.org https://*.peerjs.com wss://*.peerjs.com https://*.workers.dev https://*.tts.speech.microsoft.com; worker-src 'self' blob:;">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
@@ -1449,7 +1449,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
 .button-row input,.button-row textarea{flex:1 1 180px;min-width:0}
 .notice{padding:13px 14px;border:1px solid rgba(56,189,248,.32);border-radius:13px;background:rgba(14,116,144,.12);color:var(--text);line-height:1.75}
-/* ===== اسندني v8.8: أدوات الوصول الشامل ===== */
+/* ===== اسندني v9.1: أدوات الوصول الشامل ===== */
 .ia-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .ia-check-grid label{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);font-size:14px}
 .ia-check-grid input{width:20px;height:20px;accent-color:#35d9ee;flex-shrink:0}
@@ -1470,7 +1470,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .ia-sound-meter>div{height:100%;width:0;background:#22c55e;transition:width .1s}
 @media(max-width:420px){.ia-check-grid{grid-template-columns:1fr}.ia-phrase-grid{gap:8px}.ia-phrase-grid button{min-height:78px}}
 
-/* ===== v8.8: تنسيق إضافي + دعم الوضع الفاتح والتباين العالي ===== */
+/* ===== v9.1: تنسيق إضافي + دعم الوضع الفاتح والتباين العالي ===== */
 .one-tap-row{grid-column:1/-1}
 .place-item{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .place-item .place-coords{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
@@ -1521,7 +1521,7 @@ body.high-contrast .cp-sec-label{color:#ffe600 !important}
 #inclusive_hub.ia-focus-mode [data-ia-tool].ia-focused{display:block !important}
 #inclusive_hub.ia-focus-mode > .notice{display:none}
 
-/* ===== v8.8: شاشة اختيار القسم (أنا أقدر) ===== */
+/* ===== v9.1: شاشة اختيار القسم (أنا أقدر) ===== */
 .cp-backdrop{
  position:fixed;inset:0;z-index:220;
  background:radial-gradient(circle at 50% 0%,#162a4a 0%,#070c17 65%);
@@ -1623,7 +1623,7 @@ body.high-contrast .cp-head p,body.high-contrast .cp-card small,body.high-contra
 body.high-contrast .cp-all-btn{background:#ffe600 !important;color:#000000 !important;border:2px solid #ffe600 !important}
 body.high-contrast .cp-close-btn{color:#ffe600 !important;border-color:#ffe600 !important}
 
-/* ===== v8.8: شاشة افتتاحية بشكل مصفوفة وخوارزميات عصبية + رموز 3D حرة ===== */
+/* ===== v9.1: شاشة افتتاحية بشكل مصفوفة وخوارزميات عصبية + رموز 3D حرة ===== */
 .sp-overlay{
  position:fixed;inset:0;width:100vw;height:100dvh;min-height:100vh;z-index:300;
  background:radial-gradient(circle at 50% 48%,#132c54 0%,#071022 56%,#02050b 100%);
@@ -1723,7 +1723,7 @@ body.light-mode .sp-w{background:none;-webkit-background-clip:initial;background
 body.high-contrast .sp-w{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;color:#ffe600 !important}
 body.high-contrast .sp-slogan{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;color:#ffe600 !important;filter:none !important}
 
-/* ===== v8.8: تحديد الاحتياج ثم زر دخول ===== */
+/* ===== v9.1: تحديد الاحتياج ثم زر دخول ===== */
 .cp-card{position:relative}
 .cp-card .cp-chk{
  position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;
@@ -1762,7 +1762,7 @@ body.light-mode .cp-hint{color:#0369a1}
 body.high-contrast .cp-card.active-sec .cp-chk{background:#ffe600 !important;border-color:#ffe600 !important;color:#000 !important}
 body.high-contrast .cp-enter-btn{background:#ffe600 !important;color:#000 !important;border:2px solid #ffe600 !important}
 
-/* ===== v8.8: وسائل الاختيار المتعددة (نطق / صوت / مسح تلقائي / ثبات للمؤشر) ===== */
+/* ===== v9.1: وسائل الاختيار المتعددة (نطق / صوت / مسح تلقائي / ثبات للمؤشر) ===== */
 .cp-mm-bar{
  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
  margin:10px 0 6px;padding:10px;border-radius:16px;
@@ -1800,7 +1800,7 @@ body.high-contrast .cp-mm-bar,
 body.high-contrast .cp-mm-btn{background:#000 !important;color:#fff !important;border:2px solid #ffe600 !important}
 body.high-contrast .cp-mm-btn.on{background:#ffe600 !important;color:#000 !important}
 
-/* ===== v8.8: كروت جنب بعض على الموبايل والكمبيوتر ===== */
+/* ===== v9.1: كروت جنب بعض على الموبايل والكمبيوتر ===== */
 #categoryPortal .cp-grid{
  display:grid !important;
  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
@@ -1847,7 +1847,7 @@ body.high-contrast .cp-mm-btn.on{background:#ffe600 !important;color:#000 !impor
  width:100% !important;
 }
 
-/* ===== v8.8: قسم التعافي وبناء عادات صحية ===== */
+/* ===== v9.1: قسم التعافي وبناء عادات صحية ===== */
 .rc-streak-box{
  text-align:center;padding:22px 16px;border-radius:20px;margin:12px 0;
  background:linear-gradient(155deg,#102a43,#091929);
@@ -1873,7 +1873,7 @@ body.high-contrast .rc-tip-list li,
 body.high-contrast .rc-log-item{background:#000 !important;border:2px solid #ffe600 !important}
 body.high-contrast .rc-days{color:#ffe600 !important}
 
-/* ===== v8.8: خطة 30 يوم + قفل PIN + أزرار وصول سريعة + نسخة احتياطية ===== */
+/* ===== v9.1: خطة 30 يوم + قفل PIN + أزرار وصول سريعة + نسخة احتياطية ===== */
 .rc-plan-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:10px}
 @media(max-width:460px){.rc-plan-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .rc-day-btn{
@@ -1899,7 +1899,7 @@ body.light-mode .rc-pin-input{background:#ffffff;color:#0f172a;border-color:#94a
 body.high-contrast .rc-day-btn.done{background:#ffe600 !important;color:#000 !important;border-color:#ffe600 !important}
 body.high-contrast .rc-pin-gate{background:#000 !important;border:2px solid #ffe600 !important}
 
-/* ===== v8.8: شاشة الترحيب بالأعضاء والموافقة على بنود الخصوصية ===== */
+/* ===== v9.1: شاشة الترحيب بالأعضاء والموافقة على بنود الخصوصية ===== */
 .pv-backdrop{
  position:fixed;inset:0;z-index:260;
  background:radial-gradient(circle at 50% 10%,#172f52 0%,#070e1c 68%);
@@ -1945,7 +1945,7 @@ body.high-contrast .pv-backdrop{background:#000}
 body.high-contrast .pv-card,body.high-contrast .pv-list li,body.high-contrast .pv-check-row{background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important}
 body.high-contrast .pv-agree-btn{background:#ffe600 !important;color:#000 !important;border:2px solid #ffe600 !important}
 
-/* ===== v8.8: طبقة التسهيل التلقائي حسب احتياج المستخدم ===== */
+/* ===== v9.1: طبقة التسهيل التلقائي حسب احتياج المستخدم ===== */
 #adaptiveAssistBar{
  position:fixed;left:12px;right:12px;bottom:14px;z-index:85;
  max-width:560px;margin:auto;
@@ -1996,10 +1996,10 @@ body.high-contrast .aa-label{color:#ffe600 !important}
 body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;border:2px solid #ffe600 !important}
 
 
-/* v8.8: منع ظهور شاشة الخصوصية أو الإعداد القديم المنفصل نهائياً */
+/* v9.1: منع ظهور شاشة الخصوصية أو الإعداد القديم المنفصل نهائياً */
 #privacyConsentModal, #quickSetupModal, #termsConsentModal, .pv-backdrop, .qs-backdrop, .terms-modal { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 
-/* ===== v8.8: صفحة إعداد الصوت المصري العامي الكاملة بعد شاشة الافتتاح ===== */
+/* ===== v9.1: صفحة إعداد الصوت المصري العامي الكاملة بعد شاشة الافتتاح ===== */
 .vsp-backdrop {
   position: fixed; inset: 0; z-index: 295;
   display: none; flex-direction: column;
@@ -2056,7 +2056,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
   background: rgba(15,23,42,0.7); color: #94a3b8;
 }
 
-/* ===== v8.8: شاشة بنود الخدمة النظيفة فقط (بدون إعدادات) ===== */
+/* ===== v9.1: شاشة بنود الخدمة النظيفة فقط (بدون إعدادات) ===== */
 .ctg-backdrop {
   position: fixed; inset: 0; z-index: 294;
   display: none; flex-direction: column;
@@ -2110,7 +2110,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
   color: #f8fafc; font-size: 13.5px; font-weight: 700; cursor: pointer;
 }
 
-/* ===== v8.8: شريط أساليب التفاعل السريع أعلى شاشة حدّد احتياجاتك ===== */
+/* ===== v9.1: شريط أساليب التفاعل السريع أعلى شاشة حدّد احتياجاتك ===== */
 .cp-modes-wrap { margin: 8px 0 12px; }
 .cp-modes-label { font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 6px; font-weight: 600; }
 .cp-modes-strip {
@@ -2147,7 +2147,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
 }
 #categoryPortal .cp-shell { padding-bottom: 136px !important; }
 
-/* ===== v8.8: وضع المسح التلقائي بالصوت للي مش بيحرك إيديه ===== */
+/* ===== v9.1: وضع المسح التلقائي بالصوت للي مش بيحرك إيديه ===== */
 .cp-mode-pill.scan-full { grid-column: 1 / -1; min-height: 46px; font-size: 13px; border-color: rgba(52,211,153,0.45); background: rgba(6,78,59,0.32); color: #d1fae5; }
 .cp-mode-pill.scan-full.on { background: rgba(16,185,129,0.28); border-color: #34d399; color: #fff; box-shadow: 0 0 0 2px rgba(52,211,153,0.35); }
 .cp-scan-status {
@@ -2164,7 +2164,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
   transition: transform .18s, box-shadow .18s;
 }
 
-/* ===== v8.8: التحكم بحركة الرأس عبر الكاميرا الأمامية ===== */
+/* ===== v9.1: التحكم بحركة الرأس عبر الكاميرا الأمامية ===== */
 .cp-mode-pill.head-full { grid-column: 1 / -1; min-height: 46px; font-size: 13px; border-color: rgba(167,139,250,0.5); background: rgba(76,29,149,0.28); color: #ede9fe; }
 .cp-mode-pill.head-full.on { background: rgba(139,92,246,0.34); border-color: #a78bfa; color: #fff; box-shadow: 0 0 0 2px rgba(167,139,250,0.35); }
 .cp-head-panel {
@@ -2182,13 +2182,13 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
 .cp-head-info { flex: 1; font-size: 12px; color: #e2e8f0; line-height: 1.5; }
 .cp-head-dir { font-weight: 800; color: #c4b5fd; font-size: 12.5px; margin-bottom: 2px; }
 
-/* ===== v8.8: الاختيار برمش العين (MediaPipe FaceLandmarker) ===== */
+/* ===== v9.1: الاختيار برمش العين (MediaPipe FaceLandmarker) ===== */
 .cp-mode-pill.blink-full { grid-column: 1 / -1; min-height: 46px; font-size: 13px; border-color: rgba(251,191,36,0.5); background: rgba(120,53,15,0.28); color: #fef3c7; }
 .cp-mode-pill.blink-full.on { background: rgba(245,158,11,0.3); border-color: #fbbf24; color: #fff; box-shadow: 0 0 0 2px rgba(251,191,36,0.35); }
 </style>
 
 <style id="asnidniV67Compat">
-/* ===== v8.8: توافق أندرويد و iOS الكامل ===== */
+/* ===== v9.1: توافق أندرويد و iOS الكامل ===== */
 html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: contain;
@@ -2234,7 +2234,7 @@ button {
 
 
 <style id="asnidniV68SimplePortal">
-/* ===== v8.8: تبسيط شاشة «حدّد احتياجاتك» وإزالة التكدّس ===== */
+/* ===== v9.1: تبسيط شاشة «حدّد احتياجاتك» وإزالة التكدّس ===== */
 #categoryPortal .cp-shell {
   padding: 16px 14px 20px !important;
 }
@@ -2335,7 +2335,7 @@ button {
 
 
 <style id="asnidniV69SetupFlow">
-/* ===== v8.8: شاشة إعدادات البرنامج والصوت قبل التصنيفات ===== */
+/* ===== v9.1: شاشة إعدادات البرنامج والصوت قبل التصنيفات ===== */
 .qs-backdrop {
   position: fixed;
   inset: 0;
@@ -2409,7 +2409,7 @@ button {
 
 
 <style id="asnidniV70ArchCss">
-/* ===== v8.8: الهيكل الموحّد (الإعدادات + الشروط + قفل الاختصاص + المعاينة) ===== */
+/* ===== v9.1: الهيكل الموحّد (الإعدادات + الشروط + قفل الاختصاص + المعاينة) ===== */
 .usg-backdrop {
   position: fixed; inset: 0; z-index: 265; display: none;
   align-items: flex-start; justify-content: center; overflow-y: auto;
@@ -2588,7 +2588,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
 <header>
  <div class="logo">
 <div class="logo-icon" style="padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABAIDBQcIBgEA/8QANxAAAgEDAwMDAgUCAwkAAAAAAQIDBAURAAYhBxIxE0FRImEIFDJxgRWRIzNCFhdSYnKCscHR/8QAGgEAAgMBAQAAAAAAAAAAAAAAAwQAAgUBBv/EADARAAEEAQIEBAUDBQAAAAAAAAEAAgMRBCExBRNBURJhgbEGccHR8AcUQhYjMpGh/9oADAMBAAIRAxEAPwDFOvhyde4ycDTiJraSd0vFTOnljPvpccfHjRKRauGoLnpgRnHjSvTOjFgPxpYgPxrtIRkQJj0gxn41ImHTbQ49tSlBIo1ozplk5+NSTxcaHeP51whFa9AkYODr0edOOnONIA5wdUIRQbSlXRUcem4199FxJqwCG9yXHHnHGum21tqS81PqykJRxsPVbOGYe4X7/f21CQx/bWiejvSqj3ltO3TUu64UeWaRrlRgAvDEGwUUA93eQBy304fI8YLMGVh4sglz75Y7dT0GimJiyZchZGLIFrm6Pa+0qmBUNkpnXGBJFLIGP/cG51Gb72pYbft6lrrXHTW94j6ZhLO0lV3EY5YnlR3HPwf21sas2nsy8brqoLnse0rSxQRtFdS0cfryEv3xBVw2UVVYseCG+x1n78Q9osFus+3xaNrx2CX89XU7xN2mSoiiKBJwQSexu4lcnODpf+p8PiL2xRY/LcexBG19K9vmicT+HJcUHJEujelHXWvl1+yz0vqilalQKVkdXI7AWLDIGG8j9R4zg8fA11lZ0n3TS0lRI6UUksTKqwRThmmyMt2nAH0nggkZOcZ0ztPb1TunfFn2zSqzNX1iQgZIC5/UxxyAFBJxzga05U9KbvcbVBctlbgt+57XMmYaiWYRSSgEqT3AFH5B54/nzogycSOQMypPDf5r28vkVkMw8/JHMw2ggHXv021Hr8wsb3Oy3K1yCO5W+opGb9ImjK937Hwf41ESxYzrRW/9o3a1F9vblpoqSaanFVH6cyzdo7mAbjgHKn+NUHUxkSEMqAr9J7RgHHGdP5uEyFkc0Lw+N4NEeWhTXgliPhlFFQ0kemCuD99SEqaEdec6zHBMMclxjxo2FeNCxjnR0A8a6EKQqZpnooLZUQTUcdRUTrG0NQsxH5fBywKjgkjgg+NWD0pul/2jfxuiyzxo5X0mp5RlKiPOSrY5HI4I8effGq2hVnYIv6mIUfueNWjRUdZQUMVXSRNPTqPTkgUchRwGX5/bW7wjAxsoP/eC2AVXz+yXhm/bP5wdRvTXr+ei0PF1tob5akhuPTyaolJ7jHNPC8AYe+WHcCP+nOqC6nXfdu994G/XaiVqdU9CkjoEaSKCMHPb47u4nksRyfHAAE9abvapZFdbktNICC5ZgpOP+JWGDgcZ4PHnXU02xpdt9O6Ldly3FVQ26eKCUTCCHsJlb/Lz3d0ZwQAe1lz5xnAw5OG8O4VKQ0U5xppsn09vuqzcT4rxVsrKBawAkVV77n29lWHTdL3t3qFZ93pt67VVBb60JUGnp27iGUo6pnHdIFkyFGT48DnWzxaLXuna9VbYLjS1W3alAsdLRRmnaEhlbtLxsCoDLypUNyQTqlbVe9vV17p7Ht2ue4zQu9VNUvK0wgT/AFsD+lWYkKAAP1fbU7V2W2VlU1TPSL67fqljZo2b9ypGf51Mz4afnVJzA147CxX3HkvP4X6jR8IcIZcdxY4WbNG9jQr/ABOwvU1dDZI663bpZDebbLvGrkmu8VLNGsFA7FnX9QBCnKkMT2liACTnOsYC31lRRVNXBSzSQUwVp5FXuEQY4HcfueNatr6nYCXj/Yi8WukjNWO6JaiIdk7eD2uD3K+ffIPwdUL1O2TNsTc35SknmktNehlpXdvqIUjujfHBZSRz7gqfOdXj4VJgQBnMLwP9DroOl36rRHxizjc4ZyeUTq2/5DSzelkVt089VWsy+dBSDnUjOPOgJBk6GVsxlfR+dHQHkajozzo2FsagUkClYyyqHHcuPqDDjx7g6t6w1t2ioEaGSkmiwSoqEIYD7sp/9ap6OV3jVC5YAdqgngZPgfHJ1b0LLYtivUz5zHT9qg/6nYdqj+5z+wOt/hTmCGXmDQV9Vl5oaYi1wuypmnrJb9b5PytJYyJEaNJxE8uWK4BHdge4551WcdTVtSQ0LS1LxRnEdMZGZVY8YVc4DZ44Guv6YNJJTTwdxKRSKF/5fH/0652kuVDTbvnuMncClW81O+O6NWEjEd6jkjx4PGkDCySVrW0L7n6lZGLGY55YIttOvfoVYe3o6np9Rz3E3CEVUqKKqKUZh7VOfT4+rIJP1j+xHnsv95lLBTepX2OtjbGQ1PJHMjfGCSpH8jVH3LcC33dNJJVqBQxzxqYw3crDvHc3IGf5HjUr1CraqnaGkVyizFy+OCcfGtzHkgYx9X4WdupSU3AMbMkacttu6kGtumm/qoXfu6I9z7rNyplmjjjQRp34DdwYsWGCccnjn2zqd3V1I2rujonDYa3btad2U1RTsl4nnE3qIqYlJJwUDEkCNRj9LE5Gq5NQI1kQRxOHTsy657eRyvwePP3OgKh072MfcEz9IY5OPvrzGT/fd4nE73offuvT4ETMZoZG0UBQsAkDyO49EFMeToGTRUzZ0FI31HQnLRjCajbnGi438HUcj/30THJ76q0oz2qWhlZHRkK5Ug4YdwOPka6er3U9fYGtslltsbntK1MZcMhH+oDOPkfHOuNjkxo1BKsauyMFb9LEcH9tHbI4NLQdCkZYg6vF0U5ZrzX2mVmiioajvIJFTF3/APgjTldcprjcJqyWOkgklwSlNF6aA4xkLn39/vrpuiNkl3N1ysFkitlouTVMjqKW8BzSyYic/wCJ2fVjjIx7ge2uu2l0PXqJX3Sksu+dt0e40qatYdtusqyOIWbPY2MBSAe3PsOffXHSj+R2SzoQ53iA129lUcMs8NXHO/o1CIwYxSAhHx7HHtpV1ulXc6hZGSlgVMhVhT5+SeTqyZdqVa/hQi3EbLYhncpt/wCfxJ/UC3pE+mT+j0ff5zqKu3RDqPZpNwLc7RBCNvx00tzIqo39BKj/ACiMH6858LnHvorclzWGIGgd9ta/6rtJA8lXTuccnJ+dBzPrU9X0lg6c9AOs9i3BFabrebS1peC5RQZMQmYMRGzjuXIbBxjOsnSyZJ50sHh2o/OqOxn56kfRIlfknQjtzpckmh2bnVXFOsamM4OdPJJpoga9HByNUBpFq0akng+day2dNsfqj0D2Htqk3dDtjcOy6ieqnpqq0S1sNV3zBxMTGp4yFBDcckY8ZyIr/wB9dBtreW59oVVRU7ZvldapamL0JpKOUxmSPIbtYjyMgHH21Y6peSMkaLYXUDrnsDpjuCzV20do7L3Bv2nEv9Wu0Nomt8cE2O1SiEhu8gt3A/3GcCptkfiQbY0aV9s6b7Tm3Gvrsb/PHJ+ZdpWYsxAYDw5XAxwANUbdLzc77e6q8Xiumra+rkM09TOxZ5XPlmJ8k6F9T7agY2qKHyzutJP+KmGTbibdfo5sM2UVTVz2/wBCX02qTj/FH1/S3ke/Bxo6t/GReLiLn/UemWzKk3UxrcPUhlP5qKPPpxv9fPbnhvt41l/1DpJkPzqeBvZdEau7d34k9zbute/KK4WW1xrvBqMztF3g0q02AixjPOQoyWz76o+STOkvJxpln13RuyKyOl876Zzk5OvSCTk6+A1Qo4FL/9k=" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v8.8</span></strong><small>التكنولوجيا للجميع</small></div>
+  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v9.1</span></strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
   <span class="cp-user-pill" id="headerUserPill" aria-live="polite"></span><button class="icon-btn" type="button" id="openCategoryPortalBtn" aria-label="تغيير القسم أو الفئة">🔀 القسم</button><span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
@@ -2601,7 +2601,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
  <div class="drawer-head">
   <div class="logo">
 <div class="logo-icon" style="width:36px;height:36px;padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v8.8</span></small></div>
+   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v9.1</span></small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
  </div>
@@ -3865,7 +3865,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
  </div>
 </section>
 
-<!-- اسندني v8.8: وحدات الوصول والتواصل الشامل -->
+<!-- اسندني v9.1: وحدات الوصول والتواصل الشامل -->
 <section class="page" id="inclusive_hub" aria-label="أنا أقدر - أدوات الوصول الشامل">
  <button class="back" type="button" data-home>→ ارجع للرئيسية</button>
  <div class="panel-title"><h2>💜 أنا أقدر – أدوات لكل القدرات</h2><p>مساحة قابلة للتخصيص للتواصل والتعلم والروتين اليومي والمساندة. اختار الأداة المناسبة.</p></div>
@@ -4232,7 +4232,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
  <p class="note" style="margin:0;line-height:1.8"><strong>اسندني</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
  <div class="btn-row" style="margin-top:10px"><button class="action secondary" type="button" id="openTermsBtn">🛡️ عرض نقاط السلامة والشروط</button></div>
 </div>
-<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v8.8 · 2026-12-25 · أدوات الوصول والتواصل الشامل (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
+<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v9.1 · 2026-12-25 · أدوات الوصول والتواصل الشامل (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
 
 </main>
 
@@ -4308,7 +4308,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const APP_VERSION = "v8.8";
+const APP_VERSION = "v9.1";
 const APP_BUILD_DATE = "2026-12-25";
 try { window.ASNIDNI_VERSION = APP_VERSION; } catch (e) {}
 /* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
@@ -8206,7 +8206,7 @@ termsAcceptBtn?.addEventListener("click", () => {
 
 document.getElementById("openTermsBtn")?.addEventListener("click", openTermsModal);
 
-// v8.8: تم دمج نقاط السلامة والشروط داخل شاشة الإعداد الموحدة (#unifiedSetupGate) — لا توجد نافذة منفصلة تلقائياً
+// v9.1: تم دمج نقاط السلامة والشروط داخل شاشة الإعداد الموحدة (#unifiedSetupGate) — لا توجد نافذة منفصلة تلقائياً
 
 
 /* ====== ميزات مصر: قارئ النصوص OCR + دليل العملات + مترو القاهرة + بنك الإشارات المجتمعي ====== */
@@ -8659,7 +8659,7 @@ const I18N_MAP = {
 
 function applyUiLang(code) {
  const d = I18N_MAP[code] || I18N_MAP.ar;
- const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v8.8");
+ const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v9.1");
  document.documentElement.dir = d.dir;
  document.documentElement.lang = d.lang;
  document.title = d.title;
@@ -10003,7 +10003,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v8.8) ======
+// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v9.1) ======
 (function () {
  window.labClip = null;
  let lastStudioSample = null;
@@ -10124,7 +10124,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v8.8) ======
+// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v9.1) ======
 (function () {
  document.getElementById("drawerShareBtn")?.addEventListener("click", async () => {
   const shareUrl = window.location.href.split("?")[0].split("#")[0];
@@ -10157,7 +10157,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    modal.classList.add("open");
    modal.setAttribute("aria-hidden", "false");
   } else {
-   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v8.8") + " — التكنولوجيا للجميع.", "success");
+   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v9.1") + " — التكنولوجيا للجميع.", "success");
   }
  });
 
@@ -10184,7 +10184,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v8.8 ======
+// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v9.1 ======
 (function () {
  const EN_EXACT = {
   "اسندني — التكنولوجيا للجميع": "Asnidni — Tech for Everyone",
@@ -10420,7 +10420,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   const isEn = code === "en";
   if (typeof prevApply === "function") prevApply(code);
   walkAndTranslate(isEn);
-  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v8.8");
+  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v9.1");
   const brandStrong = document.querySelector("header .logo strong");
   if (brandStrong) {
    brandStrong.innerHTML = (isEn ? "Asnidni" : "اسندني") + ' <span class="app-version-badge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin:0 4px">' + ver + '</span>';
@@ -10443,7 +10443,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v8.8) ======
+// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v9.1) ======
 (function () {
  const labSec = document.getElementById("avatar_lab");
  const studioSec = document.getElementById("sign_studio");
@@ -10505,7 +10505,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v8.8 ======
+// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v9.1 ======
 (function () {
  const KEY_STORE = "asnidni_gemini_tts_key";
  const keyInput = document.getElementById("googleTtsKeyInput");
@@ -10580,17 +10580,51 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  let __lastSpokenText = "";
  let __lastSpokenAt = 0;
  const __ttsAudioCache = new Map();
- // v8.8: Permanent IndexedDB cache for Gemini Egyptian TTS WAV clips (persists across app restarts & offline)
- // v8.8: Pre-generated offline Egyptian audio clips (drop MP3/WAV files in ./audio/ for 0ms instant playback & 0 API quota!)
+ // v9.1: Permanent IndexedDB cache for Gemini Egyptian TTS WAV clips (persists across app restarts & offline)
+ // v9.1: Pre-generated offline Egyptian audio clips (drop MP3/WAV files in ./audio/ for 0ms instant playback & 0 API quota!)
  const __PRELOADED_AUDIO_MAP = {
+  "أهلاً بيك في اسندني!": "./audio/welcome.mp3",
+  "بنود الخدمة والخصوصية في اسندني. كل بياناتك ومفتاح الصوت محفوظة على جهازك فقط. الكاميرا والميكروفون والموقع لا تُستخدم إلا لما تشغّلهم بنفسك. اسندني أداة مساعدة فقط وليس بديلاً عن الطبيب أو العصا البيضاء أو الطوارئ الرسمية. لو موافق اضغط على مربع الموافقة ثم زر اختار احتياجك.": "./audio/terms_full.mp3",
   "مساعد البصر والتنقل": "./audio/card_blind.mp3",
   "مساعد لغة الإشارة": "./audio/card_sign.mp3",
   "السمع والكلام": "./audio/card_hearing.mp3",
   "محادثة للجميع": "./audio/card_chat.mp3",
   "ذوو الهمم الحركية": "./audio/card_mobility.mp3",
   "التعافي والعادات الصحية": "./audio/card_recovery.mp3",
-  "أهلاً بيك في اسندني!": "./audio/welcome.mp3",
-  "بنود الخدمة والخصوصية في اسندني. كل بياناتك ومفتاح الصوت محفوظة على جهازك فقط. الكاميرا والميكروفون والموقع لا تُستخدم إلا لما تشغّلهم بنفسك. اسندني أداة مساعدة فقط وليس بديلاً عن الطبيب أو العصا البيضاء أو الطوارئ الرسمية. لو موافق اضغط على مربع الموافقة ثم زر اختار احتياجك.": "./audio/terms_full.mp3"
+  "التواصل بالصور (AAC)": "./audio/card_aac.mp3",
+  "أقول أنا حاسس بإيه؟": "./audio/card_feelings.mp3",
+  "روتيني اليومي المصوّر": "./audio/card_routine.mp3",
+  "تعلّم مبسّط وبطاقات": "./audio/card_learn.mp3",
+  "التحكم بالمفتاح": "./audio/card_switch.mp3",
+  "تنبيه صوتي للمحيط": "./audio/card_sound_alert.mp3",
+  "سجل التمارين والمتابعة": "./audio/card_exercise.mp3",
+  "طوارئ ومساعدة": "./audio/card_emergency.mp3",
+  "تم تفعيل اللمس والقراءة الصوتية. المس أي قسم عشان أقرأهولك.": "./audio/mode_touch.mp3",
+  "تم تفعيل وضع النظر والتثبيت. ثبّت على أي كارت ثانية ونص للاختيار التلقائي.": "./audio/mode_dwell.mp3",
+  "تم تفعيل التباين العالي.": "./audio/mode_contrast_on.mp3",
+  "تم إلغاء التباين العالي.": "./audio/mode_contrast_off.mp3",
+  "تم تشغيل التحكم بحركة الرأس. حرّك راسك يمين للتالي، وشمال للسابق، ولتحت للدخول.": "./audio/mode_head.mp3",
+  "تم تشغيل وضع رمش العين. التطبيق هيعدّي على الأقسام، وارمش رمشة طويلة شوية عشان تدخل.": "./audio/mode_blink.mp3",
+  "من فضلك احفظ وجهة أولاً قبل بدء التوجيه": "./audio/ui_save_dest.mp3",
+  "تم إيقاف التوجيه الصوتي": "./audio/ui_stop_nav.mp3",
+  "ارسم نقطتين على الأقل أولاً": "./audio/ui_two_points.mp3",
+  "تم تفعيل البوصلة الحية": "./audio/ui_compass_on.mp3",
+  "تم ربط التليفونين بنجاح": "./audio/ui_phones_linked.mp3",
+  "مرحباً بك في تطبيق اسندني": "./audio/ui_welcome_alt.mp3",
+  "تم فتح صفحة الطوارئ والمساعدة": "./audio/ui_emergency_opened.mp3",
+  "لم أجد نصاً واضحاً في الصورة": "./audio/ui_no_ocr_text.mp3",
+  "تم فتح المحادثة الحية. جارٍ تشغيل الميكروفون، تكلّم الآن ليصل كلامك كنص وإشارات للطرف الآخر.": "./audio/ui_live_chat_on.mp3",
+  "جارٍ تحديد موقعك الحالي": "./audio/ui_locating.mp3",
+  "تم تحديد موقعك. يمكنك الآن الضغط على اكتشف الأماكن حولي أو بدء التوجيه الصوتي.": "./audio/ui_located.mp3",
+  "أهلاً بيك في اسندني! أنا جاهز أساعدك دلوقتي.": "./audio/ui_ready_help.mp3",
+  "تنبيه: مستوى الصوت مرتفع": "./audio/ui_loud_sound.mp3",
+  "تم فتح كاميرا الإشارة. استخدم أزرار أعلى وأسفل للتمرير.": "./audio/ui_sign_cam_scroll.mp3",
+  "أهلاً بيك في اسندني. أي لمسة في الشاشة بتقرألك الكلام، وتقدر توافق تحت عشان تختار احتياجك.": "./audio/ui_touch_hint.mp3",
+  "أهلاً بيك في اسندني! كده الصوت المصري العامي شغّال على البرنامج كله.": "./audio/ui_voice_ready.mp3",
+  "تم فتح كاميرا الإشارة. استخدم أزرار أعلى وأسفل للتصفح واختيار القسم.": "./audio/ui_sign_cam_nav.mp3",
+  "تم إيقاف المسح التلقائي.": "./audio/ui_scan_stopped.mp3",
+  "تم إيقاف التحكم بالرأس.": "./audio/ui_head_stopped.mp3",
+  "تم إيقاف وضع رمش العين.": "./audio/ui_blink_stopped.mp3"
  };
  const __preloadedChecked = new Map();
  const __tryPlayPreloaded = async (cleanText, reqId) => {
@@ -10673,7 +10707,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   } catch (_) {}
  }
 
- // v8.8: Single reusable Audio element unlocked on user gesture so mobile Chrome/Safari never block async TTS playback
+ // v9.1: Single reusable Audio element unlocked on user gesture so mobile Chrome/Safari never block async TTS playback
  const __SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
  const __sharedAudio = new Audio();
  __sharedAudio.playsInline = true;
@@ -10712,7 +10746,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  const origSpeak = window.speak;
  const __fallbackSpeak = function (txt, reqId) {
   if (typeof reqId === "number" && reqId !== __ttsReqId) return;
-  // v8.8: STRICT Egyptian Gemini mode — NEVER fall back to browser voice if user saved a Gemini key!
+  // v9.1: STRICT Egyptian Gemini mode — NEVER fall back to browser voice if user saved a Gemini key!
   const kNow = getKey();
   if (kNow && kNow.length >= 20) {
    const errTxt = (window.__asnidniLastTtsResult && window.__asnidniLastTtsResult.error) || "";
@@ -10753,9 +10787,64 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   __stopAllAudio();
   const myReqId = __ttsReqId;
 
-  // v8.8: Play bundled offline Egyptian clip first (0ms latency, 0 API quota usage!)
+  // v9.1: Play bundled offline Egyptian clip first (0ms latency, 0 API quota usage!)
   if (await __tryPlayPreloaded(clean, myReqId)) return;
   if (myReqId !== __ttsReqId) return;
+
+  // v9.1: Try Microsoft Azure Speech F0 (500k chars/mo free, official Egyptian ar-EG Salma/Shakir) if key configured!
+  const azKey = (function(){ try { return (localStorage.getItem("asnidni_azure_tts_key") || "").trim(); } catch(_) { return ""; } })();
+  const azRegion = (function(){ try { return (localStorage.getItem("asnidni_azure_tts_region") || "eastus").trim() || "eastus"; } catch(_) { return "eastus"; } })();
+  const azVoice = (function(){ try { return localStorage.getItem("asnidni_azure_tts_voice") || "ar-EG-SalmaNeural"; } catch(_) { return "ar-EG-SalmaNeural"; } })();
+  if (azKey && azKey.length >= 16) {
+   const azCacheKey = "az::" + azVoice + "::" + clean.slice(0, 180);
+   if (__ttsAudioCache.has(azCacheKey)) {
+    try {
+     await __playCachedAudio(__ttsAudioCache.get(azCacheKey), myReqId);
+     if (myReqId === __ttsReqId) window.__asnidniLastTtsResult = { engine: "azure", model: "memory-cache", voice: azVoice, error: null };
+     return;
+    } catch (_) { __ttsAudioCache.delete(azCacheKey); }
+   }
+   const azDisk = await __idbGetClip(azCacheKey);
+   if (myReqId !== __ttsReqId) return;
+   if (azDisk) {
+    try {
+     const azUrl = URL.createObjectURL(new Blob([azDisk], { type: "audio/mpeg" }));
+     __ttsAudioCache.set(azCacheKey, azUrl);
+     await __playCachedAudio(azUrl, myReqId);
+     if (myReqId === __ttsReqId) window.__asnidniLastTtsResult = { engine: "azure", model: "disk-cache", voice: azVoice, error: null };
+     return;
+    } catch (_) {}
+   }
+   try {
+    const safeXml = clean.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const ssml = `<speak version="1.0" xml:lang="ar-EG"><voice name="${azVoice}">${safeXml}</voice></speak>`;
+    const azEndpoint = window.ASNIDNI_AZURE_PROXY_URL
+     ? window.ASNIDNI_AZURE_PROXY_URL
+     : `https://${encodeURIComponent(azRegion)}.tts.speech.microsoft.com/cognitiveservices/v1`;
+    const azHeaders = {
+     "Content-Type": "application/ssml+xml",
+     "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3"
+    };
+    if (!window.ASNIDNI_AZURE_PROXY_URL) azHeaders["Ocp-Apim-Subscription-Key"] = azKey;
+    const acAz = ("AbortController" in window) ? new AbortController() : null;
+    __ttsAbort = acAz;
+    const azRes = await fetch(azEndpoint, { method: "POST", headers: azHeaders, body: ssml, signal: acAz ? acAz.signal : undefined });
+    if (myReqId !== __ttsReqId) return;
+    if (!azRes.ok) throw new Error("Azure HTTP " + azRes.status);
+    const mp3Buf = await azRes.arrayBuffer();
+    if (myReqId !== __ttsReqId) return;
+    __idbPutClip(azCacheKey, mp3Buf.slice(0));
+    const azBlobUrl = URL.createObjectURL(new Blob([mp3Buf], { type: "audio/mpeg" }));
+    __ttsAudioCache.set(azCacheKey, azBlobUrl);
+    await __playCachedAudio(azBlobUrl, myReqId);
+    window.__asnidniLastTtsResult = { engine: "azure", model: "azure-f0", voice: azVoice, error: null };
+    return;
+   } catch (azErr) {
+    if (azErr && azErr.name === "AbortError") return;
+    window.__asnidniLastTtsResult = { engine: "azure-error", model: "azure-f0", voice: azVoice, error: String((azErr && azErr.message) || azErr) };
+    // Continue to Gemini if user also has a Gemini key
+   }
+  }
 
   const key = getKey();
   if (!key || key.length < 20) {
@@ -10858,7 +10947,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   window.__asnidniLastTtsResult = { engine: "fallback", model: null, voice: chosenVoice, error: lastErr };
   __fallbackSpeak(clean, myReqId);
  };
- // v8.8: Global interceptor on BOTH SpeechSynthesis.prototype.speak AND speechSynthesis.speak
+ // v9.1: Global interceptor on BOTH SpeechSynthesis.prototype.speak AND speechSynthesis.speak
  // Strictly routes ALL app speech to Gemini Egyptian TTS & blocks browser voice when a key is saved!
  const __interceptedSpeak = function (utterance) {
   const k = getKey();
@@ -10888,7 +10977,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 
-// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v8.8 ======
+// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v9.1 ======
 (function () {
  const video = document.getElementById("lwVideo");
  const canvas = document.getElementById("lwOverlay");
@@ -11444,7 +11533,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* اسندني v8.8 — محادثة للجميع */
+/* اسندني v9.1 — محادثة للجميع */
 (function(){
  'use strict';
  const $ = id => document.getElementById(id);
@@ -11599,11 +11688,11 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 </script>
 
-<!-- ===== v8.8: شاشة التصنيف واختيار القسم (أنا أقدر) ===== -->
-<!-- privacyConsentModal removed in v8.8 (merged into #unifiedSetupGate) -->
+<!-- ===== v9.1: شاشة التصنيف واختيار القسم (أنا أقدر) ===== -->
+<!-- privacyConsentModal removed in v9.1 (merged into #unifiedSetupGate) -->
 
 
-<!-- ===== v8.8: خطوة إعدادات البرنامج والصوت (بعد موافقة الخصوصية وقبل التصنيفات) ===== -->
+<!-- ===== v9.1: خطوة إعدادات البرنامج والصوت (بعد موافقة الخصوصية وقبل التصنيفات) ===== -->
 <div class="qs-backdrop" id="quickSetupModal" role="dialog" aria-modal="true" aria-labelledby="qsTitle">
  <div class="qs-shell">
   <div class="qs-head">
@@ -11766,7 +11855,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 <script>
-/* ===== v8.8: شاشة حدّد احتياجاتك — نطق + صوت + مسح تلقائي + ثبات ===== */
+/* ===== v9.1: شاشة حدّد احتياجاتك — نطق + صوت + مسح تلقائي + ثبات ===== */
 (function(){
  'use strict';
  const KEY_SEC = 'asnidni_selected_section';
@@ -12243,7 +12332,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 <script>
-/* ===== v8.8: شاشة افتتاحية بخوارزمية مصفوفة عصبية + 8 ثوانٍ + نغمة ترحيب ===== */
+/* ===== v9.1: شاشة افتتاحية بخوارزمية مصفوفة عصبية + 8 ثوانٍ + نغمة ترحيب ===== */
 (function(){
  'use strict';
  const el = document.getElementById('splashShowcase');
@@ -12373,7 +12462,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* ===== v8.8: منطق قسم التعافي وبناء عادات صحية (محلي بالكامل) ===== */
+/* ===== v9.1: منطق قسم التعافي وبناء عادات صحية (محلي بالكامل) ===== */
 (function(){
  'use strict';
  const root = document.getElementById('recovery_hub');
@@ -12510,7 +12599,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* ===== v8.8: وصول سريع + اهتزاز + نسخة احتياطية JSON + قفل PIN وخطة 30 يوم ===== */
+/* ===== v9.1: وصول سريع + اهتزاز + نسخة احتياطية JSON + قفل PIN وخطة 30 يوم ===== */
 (function(){
  'use strict';
  function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms || 35); } catch(e) {} }
@@ -12542,7 +12631,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
  exportBtn?.addEventListener('click', () => {
   try {
-   const dump = { app: 'Asnidni', schemaVersion: 2, version: 'v8.8', exportedAt: new Date().toISOString(), data: {} };
+   const dump = { app: 'Asnidni', schemaVersion: 2, version: 'v9.1', exportedAt: new Date().toISOString(), data: {} };
    for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (!k) continue;
@@ -12687,7 +12776,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 <script>
-/* ===== v8.8: محرّك التسهيل التلقائي الكامل حسب القسم المختار ===== */
+/* ===== v9.1: محرّك التسهيل التلقائي الكامل حسب القسم المختار ===== */
 (function(){
  'use strict';
  const bar = document.getElementById('adaptiveAssistBar');
@@ -12866,7 +12955,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script id="asnidniV67CompatJs">
-/* ===== v8.8: WakeLock + بديل الاهتزاز لـ iOS + مزامنة aria-pressed ===== */
+/* ===== v9.1: WakeLock + بديل الاهتزاز لـ iOS + مزامنة aria-pressed ===== */
 (function () {
   let wakeLockRef = null;
   async function requestWakeLock() {
@@ -12927,9 +13016,9 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 
-<!-- ===== v8.8: شاشة واحدة للإعدادات + الصوت المصري + طرق التحكم + بنود الخدمة ===== -->
+<!-- ===== v9.1: شاشة واحدة للإعدادات + الصوت المصري + طرق التحكم + بنود الخدمة ===== -->
 
-<!-- ===== v8.8: صفحة كاملة لإعداد الصوت المصري العامي بعد شاشة المصفوفة ===== -->
+<!-- ===== v9.1: صفحة كاملة لإعداد الصوت المصري العامي بعد شاشة المصفوفة ===== -->
 <div class="vsp-backdrop" id="voiceSetupFullPage" role="dialog" aria-modal="true" aria-labelledby="vspTitle">
  <div class="vsp-shell">
   <div class="vsp-badge">الخطوة 1 • تفعيل الصوت المصري للبرنامج كله</div>
@@ -12972,13 +13061,31 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    <div class="vsp-status" id="vspStatus">الوضع الحالي: جاهز لإدخال مفتاح الصوت المصري.</div>
   </div>
 
+  <div class="vsp-card" style="border-color:rgba(56,189,248,0.4)">
+   <div style="font-weight:700;font-size:13.5px;color:#38bdf8;margin-bottom:6px">⭐ أو: صوت Microsoft Azure المصري المجاني (500,000 حرف/شهر)</div>
+   <div style="font-size:12px;color:#cbd5e1;line-height:1.65;margin-bottom:8px">أصوات مصرية رسمية (<strong>سلمى</strong> و<strong>شاكر</strong>) بحصة مجانية ضخمة (F0). لو أضفت مفتاح Azure تحت، التطبيق هيستخدمه تلقائياً الأول قبل Gemini.</div>
+   <input type="password" class="vsp-input" id="vspAzureKey" dir="ltr" placeholder="مفتاح Azure Speech (اختياري)" autocomplete="off" style="margin-bottom:7px">
+   <div class="vsp-row" style="margin-bottom:7px">
+    <input type="text" class="vsp-input" id="vspAzureRegion" dir="ltr" placeholder="المنطقة (مثلاً: eastus)" value="eastus" style="flex:1;min-width:120px">
+    <select id="vspAzureVoice" class="vsp-input" style="flex:1.2;min-width:150px">
+     <option value="ar-EG-SalmaNeural">سلمى — صوت مصري نسائي</option>
+     <option value="ar-EG-ShakirNeural">شاكر — صوت مصري رجالي</option>
+    </select>
+   </div>
+   <div class="vsp-row">
+    <button type="button" class="vsp-btn" id="vspAzureSaveBtn">💾 حفظ Azure</button>
+    <button type="button" class="vsp-btn" id="vspAzureTestBtn">🎧 جرّب صوت سلمى/شاكر</button>
+   </div>
+   <div class="vsp-status" id="vspAzureStatus">الحالة: اختياري — شغّال بدونه أيضاً.</div>
+  </div>
+
   <button type="button" class="vsp-btn primary" id="vspContinueBtn" style="width:100%;font-size:15px">التالي ← بنود الخدمة واختيار الاحتياج</button>
   <button type="button" class="vsp-btn ghost" id="vspSkipBtn">تخطّي الآن (استخدام صوت الجهاز مؤقتاً)</button>
  </div>
 </div>
 
 
-<!-- ===== v8.8: شاشة بنود الخدمة والموافقة فقط (بعد إعداد الصوت وقبل اختيار الاحتياج) ===== -->
+<!-- ===== v9.1: شاشة بنود الخدمة والموافقة فقط (بعد إعداد الصوت وقبل اختيار الاحتياج) ===== -->
 <div class="ctg-backdrop" id="cleanTermsGate" role="dialog" aria-modal="true" aria-labelledby="ctgTitle">
  <div class="ctg-shell">
   <div class="ctg-badge">الخطوة 2 • بنود الخدمة والخصوصية</div>
@@ -13091,7 +13198,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  </div>
 </div>
 
-<!-- ===== v8.8: معاينة باقي الاحتياجات للاطلاع فقط ===== -->
+<!-- ===== v9.1: معاينة باقي الاحتياجات للاطلاع فقط ===== -->
 <div class="epv-backdrop" id="explorePreviewModal" role="dialog" aria-modal="true" aria-labelledby="epvTitle">
  <div class="epv-shell">
   <h3 id="epvTitle" style="margin:0 0 8px;text-align:center;color:#ffffff">باقي الاحتياجات (للاطلاع فقط)</h3>
@@ -13105,7 +13212,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 <script id="asnidniV70ArchJs">
-/* ===== v8.8: منطق الإعداد الموحّد + قفل الاختصاص + التواصل المتقاطع ===== */
+/* ===== v9.1: منطق الإعداد الموحّد + قفل الاختصاص + التواصل المتقاطع ===== */
 (function () {
   const sGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const sSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
@@ -13382,7 +13489,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
       }
     });
 
-    // v8.8: Welcome speech fires cleanly right after #splashShowcase opens #unifiedSetupGate
+    // v9.1: Welcome speech fires cleanly right after #splashShowcase opens #unifiedSetupGate
     window.addEventListener("asnidni:unified-gate-opened", () => {
       speakShort("أهلاً بيك في اسندني. أي لمسة في الشاشة بتقرألك الكلام، وتقدر توافق تحت عشان تختار احتياجك.");
     });
@@ -13402,7 +13509,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 <script id="asnidniKeyVaultJs">
-/* ===== v8.8: حفظ دائم لمفتاح صوت Gemini محلياً (localStorage + IndexedDB + Persistent Storage) ===== */
+/* ===== v9.1: حفظ دائم لمفتاح صوت Gemini محلياً (localStorage + IndexedDB + Persistent Storage) ===== */
 (function () {
   const KEYS = ["asnidni_gemini_tts_key", "asnidni_gemini_key", "gemini_api_key"];
   const DB_NAME = "asnidni_local_vault";
@@ -13675,7 +13782,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     }
 
 
-    // v8.8: Wire 4-mode interaction strip directly on #categoryPortal
+    // v9.1: Wire 4-mode interaction strip directly on #categoryPortal
     const cpTouch = document.getElementById("cpModeTouchBtn");
     const cpDwell = document.getElementById("cpModeDwellBtn");
     const cpGest = document.getElementById("cpModeGestureBtn");
@@ -13744,7 +13851,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     });
 
 
-    // v8.8: Voice-driven Auto-Scan (cycles 14 cards, speaks each, selects on voice word OR Space/Enter switch)
+    // v9.1: Voice-driven Auto-Scan (cycles 14 cards, speaks each, selects on voice word OR Space/Enter switch)
     const cpScanBtn = document.getElementById("cpModeAutoScanBtn");
     const cpScanSt = document.getElementById("cpScanStatus");
     let scanTimer = null;
@@ -13867,7 +13974,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     enterPortalBtn?.addEventListener("click", () => { if (scanActive) stopAutoScan(true); });
 
 
-    // v8.8: Hands-free Head-Movement Tracking via front camera (zero external weights, works offline!)
+    // v9.1: Hands-free Head-Movement Tracking via front camera (zero external weights, works offline!)
     const cpHeadBtn = document.getElementById("cpModeHeadBtn");
     const cpHeadPanel = document.getElementById("cpHeadPanel");
     const cpHeadVid = document.getElementById("cpHeadVideo");
@@ -13990,7 +14097,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     });
 
 
-    // v8.8: Real Eye-Blink Detection via MediaPipe FaceLandmarker blendshapes (lazy-loaded)
+    // v9.1: Real Eye-Blink Detection via MediaPipe FaceLandmarker blendshapes (lazy-loaded)
     const cpBlinkBtn = document.getElementById("cpModeBlinkBtn");
     let blinkActive = false;
     let blinkStream = null;
@@ -14115,6 +14222,67 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
       if (blinkActive && e.key === "Escape") stopBlinkMode(false);
     });
 
+    // v9.1: Wire Azure Speech F0 UI controls (500k chars/month free, ar-EG Salma & Shakir)
+    const azKeyIn = document.getElementById("vspAzureKey");
+    const azRegIn = document.getElementById("vspAzureRegion");
+    const azVoiceSel = document.getElementById("vspAzureVoice");
+    const azStatus = document.getElementById("vspAzureStatus");
+    const setAzStatus = (msg, ok) => {
+      if (!azStatus) return;
+      azStatus.textContent = msg;
+      azStatus.style.color = ok === false ? "#fda4af" : ok === true ? "#6ee7b7" : "#cbd5e1";
+    };
+    try {
+      const sk = localStorage.getItem("asnidni_azure_tts_key") || "";
+      const sr = localStorage.getItem("asnidni_azure_tts_region") || "eastus";
+      const sv = localStorage.getItem("asnidni_azure_tts_voice") || "ar-EG-SalmaNeural";
+      if (azKeyIn && sk) azKeyIn.value = sk;
+      if (azRegIn) azRegIn.value = sr;
+      if (azVoiceSel) azVoiceSel.value = sv;
+      if (sk) setAzStatus("✅ مفتاح Azure محفوظ ومفعّل على البرنامج كله (" + sv + ").", true);
+    } catch (_) {}
+    document.getElementById("vspAzureSaveBtn")?.addEventListener("click", () => {
+      const k = (azKeyIn?.value || "").trim();
+      const r = (azRegIn?.value || "eastus").trim() || "eastus";
+      const v = azVoiceSel?.value || "ar-EG-SalmaNeural";
+      if (!k || k.length < 16) {
+        setAzStatus("⚠️ الصق مفتاح Azure Speech كامل الأول.", false);
+        return;
+      }
+      try {
+        localStorage.setItem("asnidni_azure_tts_key", k);
+        localStorage.setItem("asnidni_azure_tts_region", r);
+        localStorage.setItem("asnidni_azure_tts_voice", v);
+      } catch (_) {}
+      setAzStatus("✅ تم حفظ وتفعيل صوت Azure المصري (" + v + " • " + r + ").", true);
+    });
+    azVoiceSel?.addEventListener("change", () => {
+      try { localStorage.setItem("asnidni_azure_tts_voice", azVoiceSel.value); } catch (_) {}
+    });
+    azRegIn?.addEventListener("change", () => {
+      try { localStorage.setItem("asnidni_azure_tts_region", (azRegIn.value || "eastus").trim()); } catch (_) {}
+    });
+    document.getElementById("vspAzureTestBtn")?.addEventListener("click", async () => {
+      const k = (azKeyIn?.value || "").trim();
+      const r = (azRegIn?.value || "eastus").trim() || "eastus";
+      const v = azVoiceSel?.value || "ar-EG-SalmaNeural";
+      if (k && k.length >= 16) {
+        try {
+          localStorage.setItem("asnidni_azure_tts_key", k);
+          localStorage.setItem("asnidni_azure_tts_region", r);
+          localStorage.setItem("asnidni_azure_tts_voice", v);
+        } catch (_) {}
+      }
+      setAzStatus("⏳ جاري تجربة صوت Azure المصري...", null);
+      await window.speak("أهلاً بيك في اسندني! أنا صوت مصري شغّال من مايكروسوفت أزور بنصف مليون حرف مجاناً كل شهر.");
+      const info = window.__asnidniLastTtsResult || {};
+      if (info.engine === "azure") {
+        setAzStatus("✅ شغّال بنجاح بصوت Azure المصري (" + info.voice + ")!", true);
+      } else {
+        setAzStatus("⚠️ تعذر التشغيل: " + (info.error || "تأكد من المفتاح والمنطقة (Region)"), false);
+      }
+    });
+
     restoreKey();
   });
 })();
@@ -14122,7 +14290,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 <div id="asnidniGlobalSafetyBar" style="margin:18px auto 12px;max-width:760px;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.8);border:1px solid rgba(251,191,36,0.35);color:#fde68a;font-size:12px;line-height:1.65;text-align:center">
- ⚖️ <strong>تنويه سلامة v8.8:</strong> «اسندني» أداة مساعدة تقنية تجريبية. ميزات <strong>وصف المشهد، تتبع لغة الإشارة، قارئ الدواء (OCR)، ومساعد المشي</strong> إرشادية فقط وليست بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب/الصيدلي أو خدمات الطوارئ الرسمية.
+ ⚖️ <strong>تنويه سلامة v9.1:</strong> «اسندني» أداة مساعدة تقنية تجريبية. ميزات <strong>وصف المشهد، تتبع لغة الإشارة، قارئ الدواء (OCR)، ومساعد المشي</strong> إرشادية فقط وليست بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب/الصيدلي أو خدمات الطوارئ الرسمية.
 </div>
 </body>
 </html>
