@@ -1449,7 +1449,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
 .button-row input,.button-row textarea{flex:1 1 180px;min-width:0}
 .notice{padding:13px 14px;border:1px solid rgba(56,189,248,.32);border-radius:13px;background:rgba(14,116,144,.12);color:var(--text);line-height:1.75}
-/* ===== اسندني v9.5: أدوات الوصول الشامل ===== */
+/* ===== اسندني v9.8: أدوات الوصول الشامل ===== */
 .ia-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .ia-check-grid label{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);font-size:14px}
 .ia-check-grid input{width:20px;height:20px;accent-color:#35d9ee;flex-shrink:0}
@@ -1470,7 +1470,7 @@ body.high-contrast .one-tap-btn{background:#000 !important;color:#ffe600 !import
 .ia-sound-meter>div{height:100%;width:0;background:#22c55e;transition:width .1s}
 @media(max-width:420px){.ia-check-grid{grid-template-columns:1fr}.ia-phrase-grid{gap:8px}.ia-phrase-grid button{min-height:78px}}
 
-/* ===== v9.5: تنسيق إضافي + دعم الوضع الفاتح والتباين العالي ===== */
+/* ===== v9.8: تنسيق إضافي + دعم الوضع الفاتح والتباين العالي ===== */
 .one-tap-row{grid-column:1/-1}
 .place-item{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .place-item .place-coords{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
@@ -1520,8 +1520,10 @@ body.high-contrast .cp-sec-label{color:#ffe600 !important}
 #inclusive_hub.ia-focus-mode [data-ia-tool]{display:none !important}
 #inclusive_hub.ia-focus-mode [data-ia-tool].ia-focused{display:block !important}
 #inclusive_hub.ia-focus-mode > .notice{display:none}
+#inclusive_hub.ia-focus-mode > .panel-title{display:none !important}
+#inclusive_hub.ia-focus-mode > #iaFocusBar{display:none !important}
 
-/* ===== v9.5: شاشة اختيار القسم (أنا أقدر) ===== */
+/* ===== v9.8: شاشة اختيار القسم (أنا أقدر) ===== */
 .cp-backdrop{
  position:fixed;inset:0;z-index:220;
  background:radial-gradient(circle at 50% 0%,#162a4a 0%,#070c17 65%);
@@ -1623,7 +1625,7 @@ body.high-contrast .cp-head p,body.high-contrast .cp-card small,body.high-contra
 body.high-contrast .cp-all-btn{background:#ffe600 !important;color:#000000 !important;border:2px solid #ffe600 !important}
 body.high-contrast .cp-close-btn{color:#ffe600 !important;border-color:#ffe600 !important}
 
-/* ===== v9.5: شاشة افتتاحية بشكل مصفوفة وخوارزميات عصبية + رموز 3D حرة ===== */
+/* ===== v9.8: شاشة افتتاحية بشكل مصفوفة وخوارزميات عصبية + رموز 3D حرة ===== */
 .sp-overlay{
  position:fixed;inset:0;width:100vw;height:100dvh;min-height:100vh;z-index:300;
  background:radial-gradient(circle at 50% 48%,#132c54 0%,#071022 56%,#02050b 100%);
@@ -1723,7 +1725,7 @@ body.light-mode .sp-w{background:none;-webkit-background-clip:initial;background
 body.high-contrast .sp-w{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;color:#ffe600 !important}
 body.high-contrast .sp-slogan{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;color:#ffe600 !important;filter:none !important}
 
-/* ===== v9.5: تحديد الاحتياج ثم زر دخول ===== */
+/* ===== v9.8: تحديد الاحتياج ثم زر دخول ===== */
 .cp-card{position:relative}
 .cp-card .cp-chk{
  position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;
@@ -1762,7 +1764,7 @@ body.light-mode .cp-hint{color:#0369a1}
 body.high-contrast .cp-card.active-sec .cp-chk{background:#ffe600 !important;border-color:#ffe600 !important;color:#000 !important}
 body.high-contrast .cp-enter-btn{background:#ffe600 !important;color:#000 !important;border:2px solid #ffe600 !important}
 
-/* ===== v9.5: وسائل الاختيار المتعددة (نطق / صوت / مسح تلقائي / ثبات للمؤشر) ===== */
+/* ===== v9.8: وسائل الاختيار المتعددة (نطق / صوت / مسح تلقائي / ثبات للمؤشر) ===== */
 .cp-mm-bar{
  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
  margin:10px 0 6px;padding:10px;border-radius:16px;
@@ -1800,7 +1802,7 @@ body.high-contrast .cp-mm-bar,
 body.high-contrast .cp-mm-btn{background:#000 !important;color:#fff !important;border:2px solid #ffe600 !important}
 body.high-contrast .cp-mm-btn.on{background:#ffe600 !important;color:#000 !important}
 
-/* ===== v9.5: كروت جنب بعض على الموبايل والكمبيوتر ===== */
+/* ===== v9.8: كروت جنب بعض على الموبايل والكمبيوتر ===== */
 #categoryPortal .cp-grid{
  display:grid !important;
  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
@@ -1847,7 +1849,7 @@ body.high-contrast .cp-mm-btn.on{background:#ffe600 !important;color:#000 !impor
  width:100% !important;
 }
 
-/* ===== v9.5: قسم التعافي وبناء عادات صحية ===== */
+/* ===== v9.8: قسم التعافي وبناء عادات صحية ===== */
 .rc-streak-box{
  text-align:center;padding:22px 16px;border-radius:20px;margin:12px 0;
  background:linear-gradient(155deg,#102a43,#091929);
@@ -1873,7 +1875,7 @@ body.high-contrast .rc-tip-list li,
 body.high-contrast .rc-log-item{background:#000 !important;border:2px solid #ffe600 !important}
 body.high-contrast .rc-days{color:#ffe600 !important}
 
-/* ===== v9.5: خطة 30 يوم + قفل PIN + أزرار وصول سريعة + نسخة احتياطية ===== */
+/* ===== v9.8: خطة 30 يوم + قفل PIN + أزرار وصول سريعة + نسخة احتياطية ===== */
 .rc-plan-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:10px}
 @media(max-width:460px){.rc-plan-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .rc-day-btn{
@@ -1899,7 +1901,7 @@ body.light-mode .rc-pin-input{background:#ffffff;color:#0f172a;border-color:#94a
 body.high-contrast .rc-day-btn.done{background:#ffe600 !important;color:#000 !important;border-color:#ffe600 !important}
 body.high-contrast .rc-pin-gate{background:#000 !important;border:2px solid #ffe600 !important}
 
-/* ===== v9.5: شاشة الترحيب بالأعضاء والموافقة على بنود الخصوصية ===== */
+/* ===== v9.8: شاشة الترحيب بالأعضاء والموافقة على بنود الخصوصية ===== */
 .pv-backdrop{
  position:fixed;inset:0;z-index:260;
  background:radial-gradient(circle at 50% 10%,#172f52 0%,#070e1c 68%);
@@ -1945,7 +1947,7 @@ body.high-contrast .pv-backdrop{background:#000}
 body.high-contrast .pv-card,body.high-contrast .pv-list li,body.high-contrast .pv-check-row{background:#000 !important;border:2px solid #ffe600 !important;color:#fff !important}
 body.high-contrast .pv-agree-btn{background:#ffe600 !important;color:#000 !important;border:2px solid #ffe600 !important}
 
-/* ===== v9.5: طبقة التسهيل التلقائي حسب احتياج المستخدم ===== */
+/* ===== v9.8: طبقة التسهيل التلقائي حسب احتياج المستخدم ===== */
 #adaptiveAssistBar{
  position:fixed;left:12px;right:12px;bottom:14px;z-index:85;
  max-width:560px;margin:auto;
@@ -2003,10 +2005,10 @@ body.high-contrast .aa-label{color:#ffe600 !important}
 body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;border:2px solid #ffe600 !important}
 
 
-/* v9.5: منع ظهور شاشة الخصوصية أو الإعداد القديم المنفصل نهائياً */
+/* v9.8: منع ظهور شاشة الخصوصية أو الإعداد القديم المنفصل نهائياً */
 #privacyConsentModal, #quickSetupModal, #termsConsentModal, .pv-backdrop, .qs-backdrop, .terms-modal { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 
-/* ===== v9.5: صفحة إعداد الصوت المصري العامي الكاملة بعد شاشة الافتتاح ===== */
+/* ===== v9.8: صفحة إعداد الصوت المصري العامي الكاملة بعد شاشة الافتتاح ===== */
 .vsp-backdrop {
   position: fixed; inset: 0; z-index: 295;
   display: none; flex-direction: column;
@@ -2063,7 +2065,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
   background: rgba(15,23,42,0.7); color: #94a3b8;
 }
 
-/* ===== v9.5: شاشة بنود الخدمة النظيفة فقط (بدون إعدادات) ===== */
+/* ===== v9.8: شاشة بنود الخدمة النظيفة فقط (بدون إعدادات) ===== */
 .ctg-backdrop {
   position: fixed; inset: 0; z-index: 294;
   display: none; flex-direction: column;
@@ -2117,7 +2119,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
   color: #f8fafc; font-size: 13.5px; font-weight: 700; cursor: pointer;
 }
 
-/* ===== v9.5: شريط أساليب التفاعل السريع أعلى شاشة حدّد احتياجاتك ===== */
+/* ===== v9.8: شريط أساليب التفاعل السريع أعلى شاشة حدّد احتياجاتك ===== */
 .cp-modes-wrap { margin: 8px 0 12px; }
 .cp-modes-label { font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 6px; font-weight: 600; }
 .cp-modes-strip {
@@ -2154,7 +2156,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
 }
 #categoryPortal .cp-shell { padding-bottom: 136px !important; }
 
-/* ===== v9.5: وضع المسح التلقائي بالصوت للي مش بيحرك إيديه ===== */
+/* ===== v9.8: وضع المسح التلقائي بالصوت للي مش بيحرك إيديه ===== */
 .cp-mode-pill.scan-full { grid-column: 1 / -1; min-height: 46px; font-size: 13px; border-color: rgba(52,211,153,0.45); background: rgba(6,78,59,0.32); color: #d1fae5; }
 .cp-mode-pill.scan-full.on { background: rgba(16,185,129,0.28); border-color: #34d399; color: #fff; box-shadow: 0 0 0 2px rgba(52,211,153,0.35); }
 .cp-scan-status {
@@ -2171,7 +2173,7 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
   transition: transform .18s, box-shadow .18s;
 }
 
-/* ===== v9.5: التحكم بحركة الرأس عبر الكاميرا الأمامية ===== */
+/* ===== v9.8: التحكم بحركة الرأس عبر الكاميرا الأمامية ===== */
 .cp-mode-pill.head-full { grid-column: 1 / -1; min-height: 46px; font-size: 13px; border-color: rgba(167,139,250,0.5); background: rgba(76,29,149,0.28); color: #ede9fe; }
 .cp-mode-pill.head-full.on { background: rgba(139,92,246,0.34); border-color: #a78bfa; color: #fff; box-shadow: 0 0 0 2px rgba(167,139,250,0.35); }
 .cp-head-panel {
@@ -2189,13 +2191,13 @@ body.high-contrast .aa-btn{background:#000 !important;color:#fff !important;bord
 .cp-head-info { flex: 1; font-size: 12px; color: #e2e8f0; line-height: 1.5; }
 .cp-head-dir { font-weight: 800; color: #c4b5fd; font-size: 12.5px; margin-bottom: 2px; }
 
-/* ===== v9.5: الاختيار برمش العين (MediaPipe FaceLandmarker) ===== */
+/* ===== v9.8: الاختيار برمش العين (MediaPipe FaceLandmarker) ===== */
 .cp-mode-pill.blink-full { grid-column: 1 / -1; min-height: 46px; font-size: 13px; border-color: rgba(251,191,36,0.5); background: rgba(120,53,15,0.28); color: #fef3c7; }
 .cp-mode-pill.blink-full.on { background: rgba(245,158,11,0.3); border-color: #fbbf24; color: #fff; box-shadow: 0 0 0 2px rgba(251,191,36,0.35); }
 </style>
 
 <style id="asnidniV67Compat">
-/* ===== v9.5: توافق أندرويد و iOS الكامل ===== */
+/* ===== v9.8: توافق أندرويد و iOS الكامل ===== */
 html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: contain;
@@ -2241,7 +2243,51 @@ button {
 
 
 <style id="asnidniV68SimplePortal">
-/* ===== v9.5: تبسيط شاشة «حدّد احتياجاتك» وإزالة التكدّس ===== */
+
+
+/* ===== v9.8: إخفاء شريط وضع التجربة العلوي المزعج لتنظيف الشاشة ===== */
+#focusBar{display:none !important}
+
+.feel-big-v98{margin:10px 0 8px!important;font-size:22px!important;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center}
+.feel-actions-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.feel-act-btn{flex:1;min-width:130px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(148,163,184,.38);background:rgba(15,23,42,.65);color:#f1f5f9;font-size:14px;font-weight:700;cursor:pointer}
+.feel-act-btn.primary{background:#0284c7;border-color:#38bdf8;color:#fff}
+.feel-sub-lbl{font-size:13px;font-weight:700;color:#bae6fd;margin:10px 0 6px}
+.feel-opt-card{margin-top:12px;padding:11px 12px;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.42)}
+.feel-chips-row{display:flex;gap:8px;flex-wrap:wrap}
+.feel-chip{padding:9px 13px;border-radius:999px;border:1.5px solid rgba(148,163,184,.35);background:rgba(30,41,59,.75);color:#e2e8f0;font-size:13.5px;font-weight:700;cursor:pointer}
+.feel-chip.active{border-color:#38bdf8;background:rgba(2,132,199,.38);color:#fff}
+.feel-breath-card{margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(52,211,153,.35);background:rgba(6,78,59,.2)}
+.feel-breath-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.feel-breath-stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 8px 6px}
+.feel-breath-circle{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#34d399,#0284c7);box-shadow:0 0 24px rgba(52,211,153,.45);transition:transform 3.6s ease-in-out}
+.feel-breath-circle.inhale{transform:scale(1.42)}
+.feel-breath-txt{font-size:16px;font-weight:700;color:#d1fae5}
+.feel-copy-btn{padding:6px 10px;border-radius:10px;border:1px solid rgba(56,189,248,.45);background:rgba(2,132,199,.25);color:#bae6fd;font-size:12px;font-weight:700;cursor:pointer}
+.feel-full-modal{position:fixed;inset:0;z-index:99999;background:#020617;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.feel-full-modal[hidden]{display:none !important}
+.feel-full-text{font-size:clamp(30px,8vw,54px);font-weight:800;line-height:1.45;color:#fff;max-width:680px}
+/* ===== v9.8: تطوير قسم «أقول أنا حاسس بإيه؟» ===== */
+.feel-intensity-row{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.feel-lvl{flex:1;min-width:90px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(148,163,184,.35);background:rgba(15,23,42,.55);color:#e2e8f0;font-weight:700;font-size:14px;cursor:pointer}
+.feel-lvl.active{border-color:#38bdf8;background:rgba(2,132,199,.32);color:#fff;box-shadow:0 0 0 2px rgba(56,189,248,.28)}
+.feel-grid-v96{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:10px!important}
+.feel-btn{min-height:86px!important;font-size:26px!important;border-width:2px!important}
+.feel-btn span{font-size:14px!important;font-weight:700}
+.feel-happy{border-color:rgba(34,197,94,.55)!important;background:rgba(20,83,45,.28)!important}
+.feel-sad,.feel-quiet{border-color:rgba(56,189,248,.5)!important;background:rgba(12,74,110,.28)!important}
+.feel-stressed,.feel-confused,.feel-tired{border-color:rgba(250,204,21,.55)!important;background:rgba(113,63,18,.28)!important}
+.feel-help{border-color:rgba(167,139,250,.55)!important;background:rgba(76,29,149,.28)!important}
+.feel-angry,.feel-scared,.feel-pain{border-color:rgba(248,113,113,.6)!important;background:rgba(127,29,29,.28)!important}
+.feel-tip-card{margin-top:12px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(56,189,248,.45);background:rgba(2,132,199,.16);color:#e0f2fe;line-height:1.6}
+.feel-log-wrap{margin-top:14px;padding:12px;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.45)}
+.feel-log-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.feel-clear-btn{padding:6px 10px;border-radius:10px;border:1px solid rgba(248,113,113,.45);background:rgba(127,29,29,.25);color:#fecaca;font-size:12px;font-weight:700;cursor:pointer}
+.feel-log-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto}
+.feel-log-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(30,41,59,.7);font-size:13px}
+.feel-log-meta{color:#94a3b8;font-size:12px;white-space:nowrap}
+
+/* ===== v9.8: تبسيط شاشة «حدّد احتياجاتك» وإزالة التكدّس ===== */
 #categoryPortal .cp-shell {
   padding: 16px 14px 20px !important;
 }
@@ -2342,7 +2388,7 @@ button {
 
 
 <style id="asnidniV69SetupFlow">
-/* ===== v9.5: شاشة إعدادات البرنامج والصوت قبل التصنيفات ===== */
+/* ===== v9.8: شاشة إعدادات البرنامج والصوت قبل التصنيفات ===== */
 .qs-backdrop {
   position: fixed;
   inset: 0;
@@ -2416,7 +2462,7 @@ button {
 
 
 <style id="asnidniV70ArchCss">
-/* ===== v9.5: الهيكل الموحّد (الإعدادات + الشروط + قفل الاختصاص + المعاينة) ===== */
+/* ===== v9.8: الهيكل الموحّد (الإعدادات + الشروط + قفل الاختصاص + المعاينة) ===== */
 .usg-backdrop {
   position: fixed; inset: 0; z-index: 265; display: none;
   align-items: flex-start; justify-content: center; overflow-y: auto;
@@ -2595,7 +2641,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
 <header>
  <div class="logo">
 <div class="logo-icon" style="padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v9.5</span></strong><small>التكنولوجيا للجميع</small></div>
+  <div><strong>اسندني <span id="appVersionBadge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin-right:4px">v9.8</span></strong><small>التكنولوجيا للجميع</small></div>
  </div>
  <div class="header-actions">
   <span class="cp-user-pill" id="headerUserPill" aria-live="polite"></span><button class="icon-btn" type="button" id="openCategoryPortalBtn" aria-label="تغيير القسم أو الفئة">🔀 القسم</button><span class="status" id="systemStatus" role="status" aria-live="polite">● جاهز</span>
@@ -2608,7 +2654,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
  <div class="drawer-head">
   <div class="logo">
 <div class="logo-icon" style="width:36px;height:36px;padding:0;overflow:hidden;border:1px solid rgba(56,189,248,.35)" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="شعار اسندني" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v9.5</span></small></div>
+   <div><strong style="font-size:16px">اسندني</strong><small>القائمة والإعدادات · <span style="color:#7dd3fc;font-weight:700">v9.8</span></small></div>
   </div>
   <button class="drawer-close" type="button" id="menuCloseBtn" aria-label="إغلاق القائمة">✕</button>
  </div>
@@ -3872,7 +3918,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
  </div>
 </section>
 
-<!-- اسندني v9.5: وحدات الوصول والتواصل الشامل -->
+<!-- اسندني v9.8: وحدات الوصول والتواصل الشامل -->
 <section class="page" id="inclusive_hub" aria-label="أنا أقدر - أدوات الوصول الشامل">
  <button class="back" type="button" data-home>→ ارجع للرئيسية</button>
  <div class="panel-title"><h2>💜 أنا أقدر – أدوات لكل القدرات</h2><p>مساحة قابلة للتخصيص للتواصل والتعلم والروتين اليومي والمساندة. اختار الأداة المناسبة.</p></div>
@@ -3932,16 +3978,96 @@ body.v7-locked #asnidniFocusBar { display: flex; }
   <button class="action secondary" type="button" id="iaResetRoutine">إعادة ضبط إنجاز اليوم</button>
  </div>
 
- <div class="box" data-ia-tool="feelings" style="margin-top:14px">
+ <div class="box" data-ia-tool="feelings" id="feelingsUpgradeBox" style="margin-top:8px">
   <h3>🙂 أقول أنا حاسس بإيه؟</h3>
-  <p class="note">اختار شعورك لعرضه أو نطقه للمرافق.</p>
-  <div class="ia-phrase-grid">
-   <button type="button" data-feeling="أنا سعيد">😊<span>سعيد</span></button>
-   <button type="button" data-feeling="أنا حزين">😢<span>حزين</span></button>
-   <button type="button" data-feeling="أنا متوتر وعايز هدوء">😟<span>متوتر</span></button>
-   <button type="button" data-feeling="أنا محتاج وقت لوحدي">🎧<span>محتاج هدوء</span></button>
-   <button type="button" data-feeling="أنا مش فاهم، اشرح لي تاني">❓<span>مش فاهم</span></button>
-   <button type="button" data-feeling="أنا محتاج مساعدة">🤝<span>محتاج مساعدة</span></button>
+  <p class="note">كل اللي محتاجه عشان توصل شعورك للمرافق أو الطبيب في شاشة واحدة هادية وبصوت مصري جاهز.</p>
+
+  <div class="ia-big-message feel-big-v98" id="feelingBigMessage" aria-live="assertive">اختار شعورك عشان يتعرض بخط كبير ويتنطق للمرافق</div>
+  <div class="feel-actions-row">
+   <button type="button" class="feel-act-btn" id="feelingReplayBtn">🔊 اسمع تاني</button>
+   <button type="button" class="feel-act-btn primary" id="feelingFullscreenBtn">📺 عرض كبير للمرافق</button>
+  </div>
+
+  <div class="feel-sub-lbl">1. درجة الشعور</div>
+  <div class="feel-intensity-row" role="group" aria-label="درجة الشعور">
+   <button type="button" class="feel-lvl" data-feel-lvl="خفيف" aria-pressed="false">🟢 خفيف</button>
+   <button type="button" class="feel-lvl active" data-feel-lvl="متوسط" aria-pressed="true">🟡 متوسط</button>
+   <button type="button" class="feel-lvl" data-feel-lvl="شديد" aria-pressed="false">🔴 شديد</button>
+  </div>
+
+  <div class="feel-sub-lbl">2. اختار شعورك</div>
+  <div class="ia-phrase-grid feel-grid-v96">
+   <button type="button" class="feel-btn feel-happy" data-feeling="أنا سعيد" data-feel-short="سعيد" data-feel-emoji="😊" data-feel-tip="شارك اللحظة الحلوة وكملوا النشاط المريح ده مع بعض.">😊<span>سعيد</span></button>
+   <button type="button" class="feel-btn feel-sad" data-feeling="أنا حزين" data-feel-short="حزين" data-feel-emoji="😢" data-feel-tip="اسمع بهدوء من غير ضغط، واعرض كلمة طمأنينة أو كوب مياه.">😢<span>حزين</span></button>
+   <button type="button" class="feel-btn feel-stressed" data-feeling="أنا متوتر وعايز هدوء" data-feel-short="متوتر" data-feel-emoji="😟" data-feel-tip="قلّل الضوضاء والإضاءة، وابدأوا تمرين التهدئة تحت مع بعض.">😟<span>متوتر</span></button>
+   <button type="button" class="feel-btn feel-quiet" data-feeling="أنا محتاج وقت لوحدي" data-feel-short="محتاج هدوء" data-feel-emoji="🎧" data-feel-tip="اديله مساحة آمنة وهادية لبضع دقايق وارجع اطمن عليه بلطف.">🎧<span>محتاج هدوء</span></button>
+   <button type="button" class="feel-btn feel-confused" data-feeling="أنا مش فاهم، اشرح لي تاني" data-feel-short="مش فاهم" data-feel-emoji="❓" data-feel-tip="اشرح تاني بجملة أقصر وأبسط، أو استخدم صورة أو إشارة.">❓<span>مش فاهم</span></button>
+   <button type="button" class="feel-btn feel-help" data-feeling="أنا محتاج مساعدة" data-feel-short="محتاج مساعدة" data-feel-emoji="🤝" data-feel-tip="قرّب منه بهدوء واسأله: تحب أساعدك في إيه دلوقتي؟">🤝<span>محتاج مساعدة</span></button>
+   <button type="button" class="feel-btn feel-angry" data-feeling="أنا متضايق وغضبان" data-feel-short="غضبان" data-feel-emoji="😠" data-feel-tip="حافظ على نبرة صوت هادية، وتجنب الجدال لحد ما يهدى.">😠<span>غضبان</span></button>
+   <button type="button" class="feel-btn feel-scared" data-feeling="أنا خايف ومحتاج حد جنبي" data-feel-short="خايف" data-feel-emoji="😨" data-feel-tip="خليك قريب منه وطمّنه إن المكان آمن وإنك معاه.">😨<span>خايف</span></button>
+   <button type="button" class="feel-btn feel-tired" data-feeling="أنا تعبان ومرهق جداً" data-feel-short="تعبان" data-feel-emoji="😴" data-feel-tip="اقترح راحة قصيرة في مكان مريح واعرض مياه أو أكل خفيف.">😴<span>تعبان</span></button>
+   <button type="button" class="feel-btn feel-pain" data-feeling="أنا موجوع وعندي ألم" data-feel-short="عندي ألم" data-feel-emoji="🤕" data-feel-tip="اسأل بهدوء مكان الألم فين (اختاره تحت) وتابع الدواء أو الطبيب لو استمر.">🤕<span>عندي ألم</span></button>
+  </div>
+
+  <div class="feel-opt-card" id="feelBodyWrap" hidden>
+   <div class="feel-sub-lbl" style="margin-top:0">📍 مكان الألم فين؟ (اختياري)</div>
+   <div class="feel-chips-row">
+    <button type="button" class="feel-chip" data-feel-body="الرأس">🧠 الرأس</button>
+    <button type="button" class="feel-chip" data-feel-body="البطن">🤰 البطن</button>
+    <button type="button" class="feel-chip" data-feel-body="الصدر">💓 الصدر</button>
+    <button type="button" class="feel-chip" data-feel-body="الظهر">🔙 الظهر</button>
+    <button type="button" class="feel-chip" data-feel-body="الذراع أو اليد">💪 الذراع/اليد</button>
+    <button type="button" class="feel-chip" data-feel-body="الرجل">🦵 الرجل</button>
+    <button type="button" class="feel-chip" data-feel-body="الأسنان">🦷 الأسنان</button>
+    <button type="button" class="feel-chip" data-feel-body="مكان تاني">📍 مكان تاني</button>
+   </div>
+  </div>
+
+  <div class="feel-opt-card">
+   <div class="feel-sub-lbl" style="margin-top:0">🌿 اللي هيريّحني دلوقتي (اختياري)</div>
+   <div class="feel-chips-row">
+    <button type="button" class="feel-chip" data-feel-need="هدوء">🤫 هدوء</button>
+    <button type="button" class="feel-chip" data-feel-need="مياه">💧 مياه</button>
+    <button type="button" class="feel-chip" data-feel-need="راحة">🛋️ راحة</button>
+    <button type="button" class="feel-chip" data-feel-need="حد يقعد جنبي">🫂 حد يقعد جنبي</button>
+    <button type="button" class="feel-chip" data-feel-need="الدواء">💊 الدواء</button>
+    <button type="button" class="feel-chip" data-feel-need="هوا نقي">🌬️ هوا نقي</button>
+   </div>
+  </div>
+
+  <div class="feel-tip-card" id="feelingTipCard" aria-live="polite" hidden>
+   <strong id="feelingTipTitle">💡 نصيحة سريعة للمرافق</strong>
+   <p id="feelingTipBody" style="margin:6px 0 0"></p>
+  </div>
+
+  <div class="feel-breath-card">
+   <div class="feel-breath-head">
+    <strong>🫁 تمرين تهدئة سريع (دقيقة واحدة)</strong>
+    <button type="button" class="feel-act-btn" id="feelBreathToggleBtn">▶️ ابدأ التهدئة</button>
+   </div>
+   <div class="feel-breath-stage" id="feelBreathStage" hidden>
+    <div class="feel-breath-circle" id="feelBreathCircle"></div>
+    <div class="feel-breath-txt" id="feelBreathTxt">خد نفس عميق بهدوء...</div>
+   </div>
+  </div>
+
+  <div class="feel-log-wrap">
+   <div class="feel-log-head">
+    <strong>🗓️ سجل مشاعر النهاردة (على جهازك فقط)</strong>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button type="button" class="feel-copy-btn" id="feelingCopyLogBtn">📋 نسخ للمرافق/الطبيب</button>
+     <button type="button" class="feel-clear-btn" id="feelingClearLogBtn">مسح السجل</button>
+    </div>
+   </div>
+   <div id="feelingLogList" class="feel-log-list"><span class="note">لم يتم تسجيل مشاعر بعد اليوم.</span></div>
+  </div>
+ </div>
+
+ <div id="feelingFullModal" class="feel-full-modal" role="dialog" aria-modal="true" aria-label="عرض الشعور للمرافق" hidden>
+  <div class="feel-full-text" id="feelingFullText"></div>
+  <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center">
+   <button type="button" class="feel-act-btn primary" id="feelingFullReplayBtn" style="font-size:18px;padding:14px 22px">🔊 اسمع</button>
+   <button type="button" class="feel-act-btn" id="feelingFullCloseBtn" style="font-size:18px;padding:14px 22px">✕ إغلاق</button>
   </div>
  </div>
 
@@ -3994,23 +4120,6 @@ body.v7-locked #asnidniFocusBar { display: flex; }
 
  <div class="notice" style="margin-top:14px">
   <strong>للتواصل اللمسي وبرايل:</strong> يمكن تجهيز النصوص لتُقرأ بقارئ الشاشة، أو إرسالها إلى شاشة برايل إلكترونية متوافقة عند توصيلها. الهاتف وحده لا يتحول إلى شاشة برايل حقيقية دون ملحق مناسب.
- </div>
- <div class="box" style="margin-top:14px">
-  <h3>5. 🗓️ خطة 30 يوم للثبات</h3>
-  <p class="note">اضغط على رقم كل يوم عدّيته عشان تعلّم إنجازك وتبني عادة جديدة خطوة بخطوة.</p>
-  <div class="rc-plan-grid" id="rcPlanGrid" aria-label="خطة 30 يوم"></div>
-  <div class="note" id="rcPlanSummary" aria-live="polite" style="margin-top:8px"></div>
- </div>
-
- <div class="box" style="margin-top:14px">
-  <h3>6. 🔐 قفل سري للخصوصية (اختياري)</h3>
-  <p class="note">حط رقم سري من 4 أرقام عشان محدش غيرك على نفس الموبايل يفتح مفكّرتك أو عدّاد التعافي.</p>
-  <div class="button-row">
-   <input class="rc-pin-input" type="password" inputmode="numeric" maxlength="4" id="rcPinSetInput" placeholder="4 أرقام" aria-label="تعيين رقم سري">
-   <button class="action" type="button" id="rcPinSaveBtn">💾 حفظ القفل</button>
-   <button class="action secondary" type="button" id="rcPinRemoveBtn">إلغاء القفل</button>
-  </div>
-  <div class="note" id="rcPinStatus" aria-live="polite" style="margin-top:6px"></div>
  </div>
  </div>
   <button class="back" type="button" data-home style="margin-top:16px">→ ارجع للرئيسية</button>
@@ -4231,7 +4340,26 @@ body.v7-locked #asnidniFocusBar { display: flex; }
   <div id="rcLogList" aria-live="polite"></div>
  </div>
 
- <button class="back" type="button" data-home style="margin-top:16px">→ ارجع للرئيسية</button>
+ 
+ <div class="box" style="margin-top:14px">
+  <h3>5. 🗓️ خطة 30 يوم للثبات</h3>
+  <p class="note">اضغط على رقم كل يوم عدّيته عشان تعلّم إنجازك وتبني عادة جديدة خطوة بخطوة.</p>
+  <div class="rc-plan-grid" id="rcPlanGrid" aria-label="خطة 30 يوم"></div>
+  <div class="note" id="rcPlanSummary" aria-live="polite" style="margin-top:8px"></div>
+ </div>
+
+ <div class="box" style="margin-top:14px">
+  <h3>6. 🔐 قفل سري للخصوصية (اختياري)</h3>
+  <p class="note">حط رقم سري من 4 أرقام عشان محدش غيرك على نفس الموبايل يفتح مفكّرتك أو عدّاد التعافي.</p>
+  <div class="button-row">
+   <input class="rc-pin-input" type="password" inputmode="numeric" maxlength="4" id="rcPinSetInput" placeholder="4 أرقام" aria-label="تعيين رقم سري">
+   <button class="action" type="button" id="rcPinSaveBtn">💾 حفظ القفل</button>
+   <button class="action secondary" type="button" id="rcPinRemoveBtn">إلغاء القفل</button>
+  </div>
+  <div class="note" id="rcPinStatus" aria-live="polite" style="margin-top:6px"></div>
+ </div>
+
+<button class="back" type="button" data-home style="margin-top:16px">→ ارجع للرئيسية</button>
 </section>
 
 <div class="box" style="max-width:760px;margin:0 auto 14px">
@@ -4239,7 +4367,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
  <p class="note" style="margin:0;line-height:1.8"><strong>اسندني</strong> أداة مساعدة وتقنية مساندة فقط، وليس بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب أو خدمات الطوارئ الرسمية. بياناتك (الأماكن المحفوظة، جهات الطوارئ، منبّه الأدوية، وعينات لغة الإشارة) تُحفظ محلياً داخل جهازك فقط ولا تُرفع لأي سيرفر خاص بنا. خرائط الأماكن القريبة تعتمد على بيانات OpenStreetMap العامة.</p>
  <div class="btn-row" style="margin-top:10px"><button class="action secondary" type="button" id="openTermsBtn">🛡️ عرض نقاط السلامة والشروط</button></div>
 </div>
-<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v9.5 · 2026-12-25 · أدوات الوصول والتواصل الشامل (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
+<footer>اسندني © 2026 — التكنولوجيا للجميع<br><span style="display:inline-block;margin-top:5px;font-size:11px;color:#7dd3fc">الإصدار v9.8 · 2026-12-25 · أدوات الوصول والتواصل الشامل (كاميرا كشف عوائق + GPS + بوصلة + أماكن المرافق)</span></footer>
 
 </main>
 
@@ -4315,7 +4443,7 @@ body.v7-locked #asnidniFocusBar { display: flex; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const APP_VERSION = "v9.5";
+const APP_VERSION = "v9.8";
 const APP_BUILD_DATE = "2026-12-25";
 try { window.ASNIDNI_VERSION = APP_VERSION; } catch (e) {}
 /* ====== إنشاء Manifest ديناميكي لتعريف التطبيق (PWA) ====== */
@@ -8213,7 +8341,7 @@ termsAcceptBtn?.addEventListener("click", () => {
 
 document.getElementById("openTermsBtn")?.addEventListener("click", openTermsModal);
 
-// v9.5: تم دمج نقاط السلامة والشروط داخل شاشة الإعداد الموحدة (#unifiedSetupGate) — لا توجد نافذة منفصلة تلقائياً
+// v9.8: تم دمج نقاط السلامة والشروط داخل شاشة الإعداد الموحدة (#unifiedSetupGate) — لا توجد نافذة منفصلة تلقائياً
 
 
 /* ====== ميزات مصر: قارئ النصوص OCR + دليل العملات + مترو القاهرة + بنك الإشارات المجتمعي ====== */
@@ -8666,7 +8794,7 @@ const I18N_MAP = {
 
 function applyUiLang(code) {
  const d = I18N_MAP[code] || I18N_MAP.ar;
- const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v9.5");
+ const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v9.8");
  document.documentElement.dir = d.dir;
  document.documentElement.lang = d.lang;
  document.title = d.title;
@@ -10010,7 +10138,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v9.5) ======
+// ====== جسر دمج استوديو الإشارة الذكي مع معمل الشخصيات 3D (v9.8) ======
 (function () {
  window.labClip = null;
  let lastStudioSample = null;
@@ -10131,7 +10259,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v9.5) ======
+// ====== إجراءات القائمة الجانبية: مشاركة، عن التطبيق، مسح الجلسة (v9.8) ======
 (function () {
  document.getElementById("drawerShareBtn")?.addEventListener("click", async () => {
   const shareUrl = window.location.href.split("?")[0].split("#")[0];
@@ -10164,7 +10292,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
    modal.classList.add("open");
    modal.setAttribute("aria-hidden", "false");
   } else {
-   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v9.5") + " — التكنولوجيا للجميع.", "success");
+   showToast("اسندني الإصدار " + (window.ASNIDNI_VERSION || "v9.8") + " — التكنولوجيا للجميع.", "success");
   }
  });
 
@@ -10191,7 +10319,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v9.5 ======
+// ====== محرك الترجمة الشاملة القابل للعكس (AR <-> EN) v9.8 ======
 (function () {
  const EN_EXACT = {
   "اسندني — التكنولوجيا للجميع": "Asnidni — Tech for Everyone",
@@ -10427,7 +10555,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   const isEn = code === "en";
   if (typeof prevApply === "function") prevApply(code);
   walkAndTranslate(isEn);
-  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v9.5");
+  const ver = (typeof APP_VERSION !== "undefined" ? APP_VERSION : "v9.8");
   const brandStrong = document.querySelector("header .logo strong");
   if (brandStrong) {
    brandStrong.innerHTML = (isEn ? "Asnidni" : "اسندني") + ' <span class="app-version-badge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(53,217,238,.18);border:1px solid rgba(53,217,238,.45);color:#7dd3fc;vertical-align:middle;margin:0 4px">' + ver + '</span>';
@@ -10450,7 +10578,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v9.5) ======
+// ====== توحيد معمل الشخصيات 3D مع استوديو الإشارة الذكي في صفحة واحدة (v9.8) ======
 (function () {
  const labSec = document.getElementById("avatar_lab");
  const studioSec = document.getElementById("sign_studio");
@@ -10512,7 +10640,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 
 
-// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v9.5 ======
+// ====== صوت جوجل الذكي (Gemini TTS اختياري بمفتاح محلي + Fallback لصوت Google) v9.8 ======
 (function () {
  const KEY_STORE = "asnidni_gemini_tts_key";
  const keyInput = document.getElementById("googleTtsKeyInput");
@@ -10587,8 +10715,8 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  let __lastSpokenText = "";
  let __lastSpokenAt = 0;
  const __ttsAudioCache = new Map();
- // v9.5: Permanent IndexedDB cache for Gemini Egyptian TTS WAV clips (persists across app restarts & offline)
- // v9.5: Pre-generated offline Egyptian audio clips (drop MP3/WAV files in ./audio/ for 0ms instant playback & 0 API quota!)
+ // v9.8: Permanent IndexedDB cache for Gemini Egyptian TTS WAV clips (persists across app restarts & offline)
+ // v9.8: Pre-generated offline Egyptian audio clips (drop MP3/WAV files in ./audio/ for 0ms instant playback & 0 API quota!)
  const __PRELOADED_AUDIO_MAP = {
   "أهلاً بيك في اسندني!": "./audio/welcome.mp3",
   "بنود الخدمة والخصوصية في اسندني. كل بياناتك ومفتاح الصوت محفوظة على جهازك فقط. الكاميرا والميكروفون والموقع لا تُستخدم إلا لما تشغّلهم بنفسك. اسندني أداة مساعدة فقط وليس بديلاً عن الطبيب أو العصا البيضاء أو الطوارئ الرسمية. لو موافق اضغط على مربع الموافقة ثم زر اختار احتياجك.": "./audio/terms_full.mp3",
@@ -10759,6 +10887,16 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   "باقي الاحتياجات للاطلاع فقط": "./audio/hd_other_needs.mp3",
   "باقي الاحتياجات (للاطلاع فقط)": "./audio/hd_other_needs.mp3",
   "أهلاً بيك في اسندني! أنا صوت مصري شغّال من مايكروسوفت أزور بنصف مليون حرف مجاناً كل شهر.": "./audio/hd_azure_test.mp3",
+  "أنا سعيد": "./audio/feel_happy.mp3",
+  "أنا حزين": "./audio/feel_sad.mp3",
+  "أنا متوتر وعايز هدوء": "./audio/feel_stressed.mp3",
+  "أنا محتاج وقت لوحدي": "./audio/feel_quiet.mp3",
+  "أنا مش فاهم، اشرح لي تاني": "./audio/feel_confused.mp3",
+  "أنا محتاج مساعدة": "./audio/feel_help.mp3",
+  "أنا متضايق وغضبان": "./audio/feel_angry.mp3",
+  "أنا خايف ومحتاج حد جنبي": "./audio/feel_scared.mp3",
+  "أنا تعبان ومرهق جداً": "./audio/feel_tired.mp3",
+  "أنا موجوع وعندي ألم": "./audio/feel_pain.mp3",
   "محادثة 3D لايف": "./audio/sub_sign_3d_chat.mp3",
   "محادثة 3D": "./audio/sub_sign_3d_chat.mp3",
   "محادثة حية 3D": "./audio/sub_sign_3d_chat.mp3",
@@ -10847,7 +10985,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   } catch (_) {}
  }
 
- // v9.5: Single reusable Audio element unlocked on user gesture so mobile Chrome/Safari never block async TTS playback
+ // v9.8: Single reusable Audio element unlocked on user gesture so mobile Chrome/Safari never block async TTS playback
  const __SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
  const __sharedAudio = new Audio();
  __sharedAudio.playsInline = true;
@@ -10886,7 +11024,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  const origSpeak = window.speak;
  const __fallbackSpeak = function (txt, reqId) {
   if (typeof reqId === "number" && reqId !== __ttsReqId) return;
-  // v9.5: STRICT Egyptian Gemini mode — NEVER fall back to browser voice if user saved a Gemini key!
+  // v9.8: STRICT Egyptian Gemini mode — NEVER fall back to browser voice if user saved a Gemini key!
   const kNow = getKey();
   if (kNow && kNow.length >= 20) {
    const errTxt = (window.__asnidniLastTtsResult && window.__asnidniLastTtsResult.error) || "";
@@ -10938,14 +11076,14 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   __stopAllAudio();
   const myReqId = __ttsReqId;
 
-  // v9.5: Play bundled offline Egyptian clip first (0ms latency, 0 API quota usage!)
+  // v9.8: Play bundled offline Egyptian clip first (0ms latency, 0 API quota usage!)
   if (await __tryPlayPreloaded(clean, myReqId)) return;
   if (myReqId !== __ttsReqId) return;
   if (window.__asnidniQuotaCooldownUntil && Date.now() < window.__asnidniQuotaCooldownUntil) {
    return;
   }
 
-  // v9.5: Try Microsoft Azure Speech F0 (500k chars/mo free, official Egyptian ar-EG Salma/Shakir) if key configured!
+  // v9.8: Try Microsoft Azure Speech F0 (500k chars/mo free, official Egyptian ar-EG Salma/Shakir) if key configured!
   const azKey = (function(){ try { return (localStorage.getItem("asnidni_azure_tts_key") || "").trim(); } catch(_) { return ""; } })();
   const azRegion = (function(){ try { return (localStorage.getItem("asnidni_azure_tts_region") || "eastus").trim() || "eastus"; } catch(_) { return "eastus"; } })();
   const azVoice = (function(){ try { return localStorage.getItem("asnidni_azure_tts_voice") || "ar-EG-SalmaNeural"; } catch(_) { return "ar-EG-SalmaNeural"; } })();
@@ -11101,7 +11239,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
   window.__asnidniLastTtsResult = { engine: "fallback", model: null, voice: chosenVoice, error: lastErr };
   __fallbackSpeak(clean, myReqId);
  };
- // v9.5: Global interceptor on BOTH SpeechSynthesis.prototype.speak AND speechSynthesis.speak
+ // v9.8: Global interceptor on BOTH SpeechSynthesis.prototype.speak AND speechSynthesis.speak
  // Strictly routes ALL app speech to Gemini Egyptian TTS & blocks browser voice when a key is saved!
  const __interceptedSpeak = function (utterance) {
   const k = getKey();
@@ -11131,7 +11269,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 
-// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v9.5 ======
+// ====== مساعد المشي الحي (كاميرا كشف عوائق COCO-SSD + GPS + بوصلة + أماكن المرافق) v9.8 ======
 (function () {
  const video = document.getElementById("lwVideo");
  const canvas = document.getElementById("lwOverlay");
@@ -11598,7 +11736,214 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  $("iaPhraseGrid").addEventListener("click",e=>{
   const b=e.target.closest("[data-say]"); if(b) say(b.dataset.say);
  });
- document.querySelectorAll("[data-feeling]").forEach(b=>b.addEventListener("click",()=>say(b.dataset.feeling)));
+ (function initFeelingsV98(){
+  const LOG_KEY = "asnidni_feelings_log_v1";
+  let curLvl = "متوسط";
+  let curPhrase = "";
+  let curShort = "";
+  let curEmoji = "🙂";
+  let curBody = "";
+  let curNeed = "";
+  let breathTimer = null;
+  let breathStep = 0;
+
+  const bigEl = document.getElementById("feelingBigMessage");
+  const tipCard = document.getElementById("feelingTipCard");
+  const tipTitle = document.getElementById("feelingTipTitle");
+  const tipBody = document.getElementById("feelingTipBody");
+  const bodyWrap = document.getElementById("feelBodyWrap");
+  const logList = document.getElementById("feelingLogList");
+  const clearBtn = document.getElementById("feelingClearLogBtn");
+  const copyBtn = document.getElementById("feelingCopyLogBtn");
+  const replayBtn = document.getElementById("feelingReplayBtn");
+  const fullBtn = document.getElementById("feelingFullscreenBtn");
+  const fullModal = document.getElementById("feelingFullModal");
+  const fullText = document.getElementById("feelingFullText");
+  const fullReplay = document.getElementById("feelingFullReplayBtn");
+  const fullClose = document.getElementById("feelingFullCloseBtn");
+  const breathBtn = document.getElementById("feelBreathToggleBtn");
+  const breathStage = document.getElementById("feelBreathStage");
+  const breathCircle = document.getElementById("feelBreathCircle");
+  const breathTxt = document.getElementById("feelBreathTxt");
+
+  function todayKey() {
+   const d = new Date();
+   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function readLog() {
+   try {
+    const arr = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    return Array.isArray(arr) ? arr.filter(x => x && x.day === todayKey()) : [];
+   } catch (_) { return []; }
+  }
+  function saveLog(arr) {
+   try { localStorage.setItem(LOG_KEY, JSON.stringify(arr.slice(0, 40))); } catch (_) {}
+  }
+  function composeDisplay() {
+   if (!curPhrase) return "اختار شعورك عشان يتعرض بخط كبير ويتنطق للمرافق";
+   let s = curEmoji + " " + curPhrase + " — " + curLvl;
+   if (curBody) s += " · المكان: " + curBody;
+   if (curNeed) s += " · محتاج: " + curNeed;
+   return s;
+  }
+  function refreshBig() {
+   const txt = composeDisplay();
+   if (bigEl) bigEl.textContent = txt;
+   if (fullText) fullText.textContent = txt;
+  }
+  function renderLog() {
+   if (!logList) return;
+   const items = readLog();
+   logList.innerHTML = "";
+   if (!items.length) {
+    const sp = document.createElement("span");
+    sp.className = "note";
+    sp.textContent = "لم يتم تسجيل مشاعر بعد اليوم.";
+    logList.appendChild(sp);
+    return;
+   }
+   items.slice(0, 15).forEach(it => {
+    const row = document.createElement("div");
+    row.className = "feel-log-item";
+    const main = document.createElement("span");
+    let label = (it.emoji || "🙂") + " " + it.short + " (" + it.level + ")";
+    if (it.body) label += " · " + it.body;
+    if (it.need) label += " · " + it.need;
+    main.textContent = label;
+    const meta = document.createElement("span");
+    meta.className = "feel-log-meta";
+    meta.textContent = it.time;
+    row.appendChild(main);
+    row.appendChild(meta);
+    logList.appendChild(row);
+   });
+  }
+
+  function stopBreath() {
+   if (breathTimer) { clearInterval(breathTimer); breathTimer = null; }
+   if (breathStage) breathStage.hidden = true;
+   if (breathCircle) breathCircle.classList.remove("inhale");
+   if (breathBtn) breathBtn.textContent = "▶️ ابدأ التهدئة";
+  }
+
+  if (breathBtn && breathStage && breathCircle && breathTxt) {
+   breathBtn.addEventListener("click", () => {
+    if (breathTimer) { stopBreath(); return; }
+    breathStage.hidden = false;
+    breathBtn.textContent = "⏹️ إيقاف";
+    breathStep = 0;
+    const steps = [
+     { txt: "خد نفس عميق بهدوء (4 ثواني)...", cls: true },
+     { txt: "طلّع النفس بالراحة (4 ثواني)...", cls: false }
+    ];
+    let count = 0;
+    const tick = () => {
+     const st = steps[breathStep % 2];
+     breathTxt.textContent = st.txt;
+     breathCircle.classList.toggle("inhale", st.cls);
+     breathStep++;
+     count++;
+     if (count > 16) stopBreath();
+    };
+    tick();
+    breathTimer = setInterval(tick, 3800);
+   });
+  }
+
+  document.querySelectorAll("[data-feel-lvl]").forEach(btn => {
+   btn.addEventListener("click", () => {
+    curLvl = btn.dataset.feelLvl || "متوسط";
+    document.querySelectorAll("[data-feel-lvl]").forEach(x => {
+     const on = x === btn;
+     x.classList.toggle("active", on);
+     x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (curPhrase) refreshBig();
+   });
+  });
+
+  document.querySelectorAll("[data-feel-body]").forEach(chip => {
+   chip.addEventListener("click", () => {
+    const val = chip.dataset.feelBody || "";
+    curBody = (curBody === val) ? "" : val;
+    document.querySelectorAll("[data-feel-body]").forEach(x => x.classList.toggle("active", x.dataset.feelBody === curBody));
+    if (curPhrase) refreshBig();
+   });
+  });
+
+  document.querySelectorAll("[data-feel-need]").forEach(chip => {
+   chip.addEventListener("click", () => {
+    const val = chip.dataset.feelNeed || "";
+    curNeed = (curNeed === val) ? "" : val;
+    document.querySelectorAll("[data-feel-need]").forEach(x => x.classList.toggle("active", x.dataset.feelNeed === curNeed));
+    if (curPhrase) refreshBig();
+   });
+  });
+
+  document.querySelectorAll("[data-feeling]").forEach(b => {
+   b.addEventListener("click", () => {
+    curPhrase = b.dataset.feeling || "";
+    curShort = b.dataset.feelShort || curPhrase;
+    curEmoji = b.dataset.feelEmoji || "🙂";
+    const tip = b.dataset.feelTip || "";
+    if (bodyWrap) bodyWrap.hidden = (curShort !== "عندي ألم");
+    if (curShort !== "عندي ألم") {
+     curBody = "";
+     document.querySelectorAll("[data-feel-body]").forEach(x => x.classList.remove("active"));
+    }
+    refreshBig();
+    if (typeof window.speak === "function") window.speak(curPhrase);
+    if (tipCard && tipBody && tipTitle) {
+     tipTitle.textContent = "💡 نصيحة للمرافق (" + curShort + " — " + curLvl + ")";
+     tipBody.textContent = tip;
+     tipCard.hidden = false;
+    }
+    const d = new Date();
+    const tStr = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const arr = readLog();
+    arr.unshift({ day: todayKey(), time: tStr, emoji: curEmoji, short: curShort, level: curLvl, body: curBody, need: curNeed });
+    saveLog(arr);
+    renderLog();
+   });
+  });
+
+  if (replayBtn) replayBtn.addEventListener("click", () => {
+   if (curPhrase && typeof window.speak === "function") window.speak(curPhrase);
+  });
+  if (fullBtn && fullModal) fullBtn.addEventListener("click", () => {
+   refreshBig();
+   fullModal.hidden = false;
+  });
+  if (fullReplay) fullReplay.addEventListener("click", () => {
+   if (curPhrase && typeof window.speak === "function") window.speak(curPhrase);
+  });
+  if (fullClose && fullModal) fullClose.addEventListener("click", () => { fullModal.hidden = true; });
+
+  if (copyBtn) copyBtn.addEventListener("click", () => {
+   const items = readLog();
+   if (!items.length) {
+    if (typeof showToast === "function") showToast("مفيش مشاعر متسجلة النهاردة لسه.");
+    return;
+   }
+   const txt = "سجل مشاعر اليوم (" + todayKey() + "):\n" + items.map(it =>
+    "- " + it.time + " | " + it.short + " (" + it.level + ")" + (it.body ? " · المكان: " + it.body : "") + (it.need ? " · محتاج: " + it.need : "")
+   ).join("\n");
+   if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+     if (typeof showToast === "function") showToast("اتنسخ ملخص اليوم بنجاح!", "success");
+    }).catch(() => {});
+   }
+  });
+
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+   if (!confirm("مسح سجل مشاعر النهاردة من جهازك؟")) return;
+   try { localStorage.removeItem(LOG_KEY); } catch (_) {}
+   if (tipCard) tipCard.hidden = true;
+   renderLog();
+  });
+
+  renderLog();
+ })();
  $("iaSpeakCustom").addEventListener("click",()=>say($("iaCustomMessage").value));
  $("iaClearCustom").addEventListener("click",()=>{$("iaCustomMessage").value="";$("iaBigMessage").textContent="اختار عبارة لعرضها هنا";});
  // الروتين اليومي
@@ -11687,7 +12032,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* اسندني v9.5 — محادثة للجميع */
+/* اسندني v9.8 — محادثة للجميع */
 (function(){
  'use strict';
  const $ = id => document.getElementById(id);
@@ -11842,11 +12187,11 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 })();
 </script>
 
-<!-- ===== v9.5: شاشة التصنيف واختيار القسم (أنا أقدر) ===== -->
-<!-- privacyConsentModal removed in v9.5 (merged into #unifiedSetupGate) -->
+<!-- ===== v9.8: شاشة التصنيف واختيار القسم (أنا أقدر) ===== -->
+<!-- privacyConsentModal removed in v9.8 (merged into #unifiedSetupGate) -->
 
 
-<!-- ===== v9.5: خطوة إعدادات البرنامج والصوت (بعد موافقة الخصوصية وقبل التصنيفات) ===== -->
+<!-- ===== v9.8: خطوة إعدادات البرنامج والصوت (بعد موافقة الخصوصية وقبل التصنيفات) ===== -->
 <div class="qs-backdrop" id="quickSetupModal" role="dialog" aria-modal="true" aria-labelledby="qsTitle">
  <div class="qs-shell">
   <div class="qs-head">
@@ -12009,7 +12354,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 <script>
-/* ===== v9.5: شاشة حدّد احتياجاتك — نطق + صوت + مسح تلقائي + ثبات ===== */
+/* ===== v9.8: شاشة حدّد احتياجاتك — نطق + صوت + مسح تلقائي + ثبات ===== */
 (function(){
  'use strict';
  const KEY_SEC = 'asnidni_selected_section';
@@ -12486,7 +12831,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 <script>
-/* ===== v9.5: شاشة افتتاحية بخوارزمية مصفوفة عصبية + 8 ثوانٍ + نغمة ترحيب ===== */
+/* ===== v9.8: شاشة افتتاحية بخوارزمية مصفوفة عصبية + 8 ثوانٍ + نغمة ترحيب ===== */
 (function(){
  'use strict';
  const el = document.getElementById('splashShowcase');
@@ -12616,7 +12961,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* ===== v9.5: منطق قسم التعافي وبناء عادات صحية (محلي بالكامل) ===== */
+/* ===== v9.8: منطق قسم التعافي وبناء عادات صحية (محلي بالكامل) ===== */
 (function(){
  'use strict';
  const root = document.getElementById('recovery_hub');
@@ -12753,7 +13098,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script>
-/* ===== v9.5: وصول سريع + اهتزاز + نسخة احتياطية JSON + قفل PIN وخطة 30 يوم ===== */
+/* ===== v9.8: وصول سريع + اهتزاز + نسخة احتياطية JSON + قفل PIN وخطة 30 يوم ===== */
 (function(){
  'use strict';
  function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms || 35); } catch(e) {} }
@@ -12785,7 +13130,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
  exportBtn?.addEventListener('click', () => {
   try {
-   const dump = { app: 'Asnidni', schemaVersion: 2, version: 'v9.5', exportedAt: new Date().toISOString(), data: {} };
+   const dump = { app: 'Asnidni', schemaVersion: 2, version: 'v9.8', exportedAt: new Date().toISOString(), data: {} };
    for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (!k) continue;
@@ -12930,7 +13275,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 <script>
-/* ===== v9.5: محرّك التسهيل التلقائي الكامل حسب القسم المختار ===== */
+/* ===== v9.8: محرّك التسهيل التلقائي الكامل حسب القسم المختار ===== */
 (function(){
  'use strict';
  const bar = document.getElementById('adaptiveAssistBar');
@@ -13175,7 +13520,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 <script id="asnidniV67CompatJs">
-/* ===== v9.5: WakeLock + بديل الاهتزاز لـ iOS + مزامنة aria-pressed ===== */
+/* ===== v9.8: WakeLock + بديل الاهتزاز لـ iOS + مزامنة aria-pressed ===== */
 (function () {
   let wakeLockRef = null;
   async function requestWakeLock() {
@@ -13236,9 +13581,9 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </script>
 
 
-<!-- ===== v9.5: شاشة واحدة للإعدادات + الصوت المصري + طرق التحكم + بنود الخدمة ===== -->
+<!-- ===== v9.8: شاشة واحدة للإعدادات + الصوت المصري + طرق التحكم + بنود الخدمة ===== -->
 
-<!-- ===== v9.5: صفحة كاملة لإعداد الصوت المصري العامي بعد شاشة المصفوفة ===== -->
+<!-- ===== v9.8: صفحة كاملة لإعداد الصوت المصري العامي بعد شاشة المصفوفة ===== -->
 <div class="vsp-backdrop" id="voiceSetupFullPage" role="dialog" aria-modal="true" aria-labelledby="vspTitle">
  <div class="vsp-shell">
   <div class="vsp-badge">الخطوة 1 • تفعيل الصوت المصري للبرنامج كله</div>
@@ -13305,7 +13650,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 
-<!-- ===== v9.5: شاشة بنود الخدمة والموافقة فقط (بعد إعداد الصوت وقبل اختيار الاحتياج) ===== -->
+<!-- ===== v9.8: شاشة بنود الخدمة والموافقة فقط (بعد إعداد الصوت وقبل اختيار الاحتياج) ===== -->
 <div class="ctg-backdrop" id="cleanTermsGate" role="dialog" aria-modal="true" aria-labelledby="ctgTitle">
  <div class="ctg-shell">
   <div class="ctg-badge">الخطوة 2 • بنود الخدمة والخصوصية</div>
@@ -13418,7 +13763,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
  </div>
 </div>
 
-<!-- ===== v9.5: معاينة باقي الاحتياجات للاطلاع فقط ===== -->
+<!-- ===== v9.8: معاينة باقي الاحتياجات للاطلاع فقط ===== -->
 <div class="epv-backdrop" id="explorePreviewModal" role="dialog" aria-modal="true" aria-labelledby="epvTitle">
  <div class="epv-shell">
   <h3 id="epvTitle" style="margin:0 0 8px;text-align:center;color:#ffffff">باقي الاحتياجات (للاطلاع فقط)</h3>
@@ -13432,7 +13777,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 </div>
 
 <script id="asnidniV70ArchJs">
-/* ===== v9.5: منطق الإعداد الموحّد + قفل الاختصاص + التواصل المتقاطع ===== */
+/* ===== v9.8: منطق الإعداد الموحّد + قفل الاختصاص + التواصل المتقاطع ===== */
 (function () {
   const sGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const sSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
@@ -13709,7 +14054,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
       }
     });
 
-    // v9.5: Welcome speech fires cleanly right after #splashShowcase opens #unifiedSetupGate
+    // v9.8: Welcome speech fires cleanly right after #splashShowcase opens #unifiedSetupGate
     window.addEventListener("asnidni:unified-gate-opened", () => {
       speakShort("أهلاً بيك في اسندني. أي لمسة في الشاشة بتقرألك الكلام، وتقدر توافق تحت عشان تختار احتياجك.");
     });
@@ -13729,7 +14074,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 <script id="asnidniKeyVaultJs">
-/* ===== v9.5: حفظ دائم لمفتاح صوت Gemini محلياً (localStorage + IndexedDB + Persistent Storage) ===== */
+/* ===== v9.8: حفظ دائم لمفتاح صوت Gemini محلياً (localStorage + IndexedDB + Persistent Storage) ===== */
 (function () {
   const KEYS = ["asnidni_gemini_tts_key", "asnidni_gemini_key", "gemini_api_key"];
   const DB_NAME = "asnidni_local_vault";
@@ -14002,7 +14347,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     }
 
 
-    // v9.5: Wire 4-mode interaction strip directly on #categoryPortal
+    // v9.8: Wire 4-mode interaction strip directly on #categoryPortal
     const cpTouch = document.getElementById("cpModeTouchBtn");
     const cpDwell = document.getElementById("cpModeDwellBtn");
     const cpGest = document.getElementById("cpModeGestureBtn");
@@ -14071,7 +14416,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     });
 
 
-    // v9.5: Voice-driven Auto-Scan (cycles 14 cards, speaks each, selects on voice word OR Space/Enter switch)
+    // v9.8: Voice-driven Auto-Scan (cycles 14 cards, speaks each, selects on voice word OR Space/Enter switch)
     const cpScanBtn = document.getElementById("cpModeAutoScanBtn");
     const cpScanSt = document.getElementById("cpScanStatus");
     let scanTimer = null;
@@ -14194,7 +14539,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     enterPortalBtn?.addEventListener("click", () => { if (scanActive) stopAutoScan(true); });
 
 
-    // v9.5: Hands-free Head-Movement Tracking via front camera (zero external weights, works offline!)
+    // v9.8: Hands-free Head-Movement Tracking via front camera (zero external weights, works offline!)
     const cpHeadBtn = document.getElementById("cpModeHeadBtn");
     const cpHeadPanel = document.getElementById("cpHeadPanel");
     const cpHeadVid = document.getElementById("cpHeadVideo");
@@ -14317,7 +14662,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
     });
 
 
-    // v9.5: Real Eye-Blink Detection via MediaPipe FaceLandmarker blendshapes (lazy-loaded)
+    // v9.8: Real Eye-Blink Detection via MediaPipe FaceLandmarker blendshapes (lazy-loaded)
     const cpBlinkBtn = document.getElementById("cpModeBlinkBtn");
     let blinkActive = false;
     let blinkStream = null;
@@ -14442,7 +14787,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
       if (blinkActive && e.key === "Escape") stopBlinkMode(false);
     });
 
-    // v9.5: Wire Azure Speech F0 UI controls (500k chars/month free, ar-EG Salma & Shakir)
+    // v9.8: Wire Azure Speech F0 UI controls (500k chars/month free, ar-EG Salma & Shakir)
     const azKeyIn = document.getElementById("vspAzureKey");
     const azRegIn = document.getElementById("vspAzureRegion");
     const azVoiceSel = document.getElementById("vspAzureVoice");
@@ -14510,7 +14855,7 @@ document.getElementById("labExportGlbBtn")?.addEventListener("click", async () =
 
 
 <div id="asnidniGlobalSafetyBar" style="margin:18px auto 12px;max-width:760px;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.8);border:1px solid rgba(251,191,36,0.35);color:#fde68a;font-size:12px;line-height:1.65;text-align:center">
- ⚖️ <strong>تنويه سلامة v9.5:</strong> «اسندني» أداة مساعدة تقنية تجريبية. ميزات <strong>وصف المشهد، تتبع لغة الإشارة، قارئ الدواء (OCR)، ومساعد المشي</strong> إرشادية فقط وليست بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب/الصيدلي أو خدمات الطوارئ الرسمية.
+ ⚖️ <strong>تنويه سلامة v9.8:</strong> «اسندني» أداة مساعدة تقنية تجريبية. ميزات <strong>وصف المشهد، تتبع لغة الإشارة، قارئ الدواء (OCR)، ومساعد المشي</strong> إرشادية فقط وليست بديلاً عن العصا البيضاء أو المرافق البشري أو الطبيب/الصيدلي أو خدمات الطوارئ الرسمية.
 </div>
 </body>
 </html>
